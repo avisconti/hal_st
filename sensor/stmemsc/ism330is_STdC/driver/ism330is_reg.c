@@ -315,11 +315,11 @@ int32_t ism330is_data_ready_mode_get(const stmdev_ctx_t *ctx,
 
   switch ((drdy_pulsed_reg.drdy_pulsed))
   {
-    case ISM330IS_DRDY_LATCHED:
+    case 0x00:
       *val = ISM330IS_DRDY_LATCHED;
       break;
 
-    case ISM330IS_DRDY_PULSED:
+    case 0x01:
       *val = ISM330IS_DRDY_PULSED;
       break;
 
@@ -473,11 +473,11 @@ int32_t ism330is_xl_hm_mode_get(const stmdev_ctx_t *ctx, ism330is_hm_mode_t *val
 
   switch ((ctrl6_c.xl_hm_mode))
   {
-    case ISM330IS_HIGH_PERFOMANCE_MODE_ENABLED:
+    case 0x00:
       *val = ISM330IS_HIGH_PERFOMANCE_MODE_ENABLED;
       break;
 
-    case ISM330IS_HIGH_PERFOMANCE_MODE_DISABLED:
+    case 0x01:
       *val = ISM330IS_HIGH_PERFOMANCE_MODE_DISABLED;
       break;
 
@@ -536,19 +536,19 @@ int32_t ism330is_xl_full_scale_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl1_xl.fs_xl))
   {
-    case ISM330IS_2g:
+    case 0x00:
       *val = ISM330IS_2g;
       break;
 
-    case ISM330IS_4g:
+    case 0x02:
       *val = ISM330IS_4g;
       break;
 
-    case ISM330IS_8g:
+    case 0x03:
       *val = ISM330IS_8g;
       break;
 
-    case ISM330IS_16g:
+    case 0x01:
       *val = ISM330IS_16g;
       break;
 
@@ -597,7 +597,13 @@ int32_t ism330is_xl_data_rate_set(const stmdev_ctx_t *ctx,
   * @brief  Accelerometer output data rate (ODR) selection.[get]
   *
   * @param  ctx      read / write interface definitions
-  * @param  val      XL_ODR_OFF, XL_ODR_AT_1Hz875, XL_ODR_AT_7Hz5, XL_ODR_AT_15Hz, XL_ODR_AT_30Hz, XL_ODR_AT_60Hz, XL_ODR_AT_120Hz, XL_ODR_AT_240Hz, XL_ODR_AT_480Hz, XL_ODR_AT_960Hz, XL_ODR_AT_1920Hz, XL_ODR_AT_3840Hz, XL_ODR_AT_7680Hz,
+  * @param  val      XL_ODR_OFF, XL_ODR_AT_12Hz5_HP, XL_ODR_AT_26Hz_HP,
+  *                  XL_ODR_AT_52Hz_HP, XL_ODR_AT_104Hz_HP, XL_ODR_AT_208Hz_HP,
+  *                  XL_ODR_AT_416Hz_HP, XL_ODR_AT_833Hz_HP, XL_ODR_AT_1667Hz_HP,
+  *                  XL_ODR_AT_3333Hz_HP, XL_ODR_AT_6667Hz_HP, XL_ODR_AT_12Hz5_LP,
+  *                  XL_ODR_AT_26Hz_LP, XL_ODR_AT_52Hz_LP, XL_ODR_AT_104Hz_LP,
+  *                  XL_ODR_AT_208Hz_LP, XL_ODR_AT_1Hz6_LP
+  *
   * @retval          interface status (MANDATORY: return 0 -> no Error)
   *
   */
@@ -618,91 +624,78 @@ int32_t ism330is_xl_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl6_c.xl_hm_mode << 4) | (ctrl1_xl.odr_xl))
   {
-    case ISM330IS_XL_ODR_OFF:
+    case 0x0:
+    case 0x10:
       *val = ISM330IS_XL_ODR_OFF;
       break;
 
-    case ISM330IS_XL_ODR_AT_12Hz5_HP:
+    case 0x0b:
+    case 0x01:
       *val = ISM330IS_XL_ODR_AT_12Hz5_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_26H_HP:
-      *val = ISM330IS_XL_ODR_AT_26H_HP;
+    case 0x02:
+      *val = ISM330IS_XL_ODR_AT_26Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_52Hz_HP:
+    case 0x03:
       *val = ISM330IS_XL_ODR_AT_52Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_104Hz_HP:
+    case 0x04:
       *val = ISM330IS_XL_ODR_AT_104Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_208Hz_HP:
+    case 0x05:
       *val = ISM330IS_XL_ODR_AT_208Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_416Hz_HP:
+    case 0x06:
+    case 0x16:
       *val = ISM330IS_XL_ODR_AT_416Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_833Hz_HP:
+    case 0x07:
+    case 0x17:
       *val = ISM330IS_XL_ODR_AT_833Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_1667Hz_HP:
+    case 0x08:
+    case 0x18:
       *val = ISM330IS_XL_ODR_AT_1667Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_3333Hz_HP:
+    case 0x09:
+    case 0x19:
       *val = ISM330IS_XL_ODR_AT_3333Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_6667Hz_HP:
+    case 0x0a:
+    case 0x1a:
       *val = ISM330IS_XL_ODR_AT_6667Hz_HP;
       break;
 
-    case ISM330IS_XL_ODR_AT_12Hz5_LP:
+    case 0x11:
       *val = ISM330IS_XL_ODR_AT_12Hz5_LP;
       break;
 
-    case ISM330IS_XL_ODR_AT_26H_LP:
-      *val = ISM330IS_XL_ODR_AT_26H_LP;
+    case 0x12:
+      *val = ISM330IS_XL_ODR_AT_26Hz_LP;
       break;
 
-    case ISM330IS_XL_ODR_AT_52Hz_LP:
+    case 0x13:
       *val = ISM330IS_XL_ODR_AT_52Hz_LP;
       break;
 
-    case ISM330IS_XL_ODR_AT_104Hz_LP:
+    case 0x14:
       *val = ISM330IS_XL_ODR_AT_104Hz_LP;
       break;
 
-    case ISM330IS_XL_ODR_AT_208Hz_LP:
+    case 0x15:
       *val = ISM330IS_XL_ODR_AT_208Hz_LP;
       break;
 
-    case ISM330IS_XL_ODR_AT_416Hz_LP:
-      *val = ISM330IS_XL_ODR_AT_416Hz_LP;
-      break;
-
-    case ISM330IS_XL_ODR_AT_833Hz_LP:
-      *val = ISM330IS_XL_ODR_AT_833Hz_LP;
-      break;
-
-    case ISM330IS_XL_ODR_AT_1667Hz_LP:
-      *val = ISM330IS_XL_ODR_AT_1667Hz_LP;
-      break;
-
-    case ISM330IS_XL_ODR_AT_3333Hz_LP:
-      *val = ISM330IS_XL_ODR_AT_3333Hz_LP;
-      break;
-
-    case ISM330IS_XL_ODR_AT_6667Hz_LP:
-      *val = ISM330IS_XL_ODR_AT_6667Hz_LP;
-      break;
-
-    case ISM330IS_XL_ODR_AT_1Hz6_LP:
+    case 0x1b:
       *val = ISM330IS_XL_ODR_AT_1Hz6_LP;
       break;
 
@@ -760,11 +753,11 @@ int32_t ism330is_gy_hm_mode_get(const stmdev_ctx_t *ctx, ism330is_hm_mode_t *val
 
   switch ((ctrl7_g.g_hm_mode))
   {
-    case ISM330IS_HIGH_PERFOMANCE_MODE_ENABLED:
+    case 0x00:
       *val = ISM330IS_HIGH_PERFOMANCE_MODE_ENABLED;
       break;
 
-    case ISM330IS_HIGH_PERFOMANCE_MODE_DISABLED:
+    case 0x01:
       *val = ISM330IS_HIGH_PERFOMANCE_MODE_DISABLED;
       break;
 
@@ -824,23 +817,23 @@ int32_t ism330is_gy_full_scale_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl2_g.fs_125 << 4) | (ctrl2_g.fs_g))
   {
-    case ISM330IS_125dps:
+    case 0x10:
       *val = ISM330IS_125dps;
       break;
 
-    case ISM330IS_250dps:
+    case 0x00:
       *val = ISM330IS_250dps;
       break;
 
-    case ISM330IS_500dps:
+    case 0x01:
       *val = ISM330IS_500dps;
       break;
 
-    case ISM330IS_1000dps:
+    case 0x02:
       *val = ISM330IS_1000dps;
       break;
 
-    case ISM330IS_2000dps:
+    case 0x03:
       *val = ISM330IS_2000dps;
       break;
 
@@ -855,7 +848,11 @@ int32_t ism330is_gy_full_scale_get(const stmdev_ctx_t *ctx,
   * @brief  Gyroscope output data rate (ODR) selection.[set]
   *
   * @param  ctx      read / write interface definitions
-  * @param  val      GY_ODR_OFF, GY_ODR_AT_7Hz5, GY_ODR_AT_15Hz, GY_ODR_AT_30Hz, GY_ODR_AT_60Hz, GY_ODR_AT_120Hz, GY_ODR_AT_240Hz, GY_ODR_AT_480Hz, GY_ODR_AT_960Hz, GY_ODR_AT_1920Hz, GY_ODR_AT_3840Hz, GY_ODR_AT_7680Hz,
+  * @param  val      GY_ODR_OFF, GY_ODR_AT_12Hz5_HP, GY_ODR_AT_26Hz_HP, GY_ODR_AT_52Hz_HP,
+  *                  GY_ODR_AT_104Hz_HP, GY_ODR_AT_208Hz_HP, GY_ODR_AT_416Hz_HP,
+  *                  GY_ODR_AT_833Hz_HP, GY_ODR_AT_1667Hz_HP, GY_ODR_AT_3333Hz_HP,
+  *                  GY_ODR_AT_6667Hz_HP, GY_ODR_AT_12Hz5_LP, GY_ODR_AT_26Hz_LP,
+  *                  GY_ODR_AT_52Hz_LP, GY_ODR_AT_104Hz_LP, GY_ODR_AT_208Hz_LP
   * @retval          interface status (MANDATORY: return 0 -> no Error)
   *
   */
@@ -889,7 +886,12 @@ int32_t ism330is_gy_data_rate_set(const stmdev_ctx_t *ctx,
   * @brief  Gyroscope output data rate (ODR) selection.[get]
   *
   * @param  ctx      read / write interface definitions
-  * @param  val      GY_ODR_OFF, GY_ODR_AT_7Hz5, GY_ODR_AT_15Hz, GY_ODR_AT_30Hz, GY_ODR_AT_60Hz, GY_ODR_AT_120Hz, GY_ODR_AT_240Hz, GY_ODR_AT_480Hz, GY_ODR_AT_960Hz, GY_ODR_AT_1920Hz, GY_ODR_AT_3840Hz, GY_ODR_AT_7680Hz,
+  * @param  val      GY_ODR_OFF, GY_ODR_AT_12Hz5_HP, GY_ODR_AT_26Hz_HP, GY_ODR_AT_52Hz_HP,
+  *                  GY_ODR_AT_104Hz_HP, GY_ODR_AT_208Hz_HP, GY_ODR_AT_416Hz_HP,
+  *                  GY_ODR_AT_833Hz_HP, GY_ODR_AT_1667Hz_HP, GY_ODR_AT_3333Hz_HP,
+  *                  GY_ODR_AT_6667Hz_HP, GY_ODR_AT_12Hz5_LP, GY_ODR_AT_26Hz_LP,
+  *                  GY_ODR_AT_52Hz_LP, GY_ODR_AT_104Hz_LP, GY_ODR_AT_208Hz_LP
+  *
   * @retval          interface status (MANDATORY: return 0 -> no Error)
   *
   */
@@ -910,88 +912,74 @@ int32_t ism330is_gy_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl7_g.g_hm_mode << 4) | (ctrl2_g.odr_g))
   {
-    case ISM330IS_GY_ODR_OFF:
+    case 0x00:
+    case 0x10:
       *val = ISM330IS_GY_ODR_OFF;
       break;
 
-    case ISM330IS_GY_ODR_AT_12Hz5_HP:
+    case 0x01:
       *val = ISM330IS_GY_ODR_AT_12Hz5_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_26H_HP:
-      *val = ISM330IS_GY_ODR_AT_26H_HP;
+    case 0x02:
+      *val = ISM330IS_GY_ODR_AT_26Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_52Hz_HP:
+    case 0x03:
       *val = ISM330IS_GY_ODR_AT_52Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_104Hz_HP:
+    case 0x04:
       *val = ISM330IS_GY_ODR_AT_104Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_208Hz_HP:
+    case 0x05:
       *val = ISM330IS_GY_ODR_AT_208Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_416Hz_HP:
+    case 0x06:
+    case 0x16:
       *val = ISM330IS_GY_ODR_AT_416Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_833Hz_HP:
+    case 0x07:
+    case 0x17:
       *val = ISM330IS_GY_ODR_AT_833Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_1667Hz_HP:
+    case 0x08:
+    case 0x18:
       *val = ISM330IS_GY_ODR_AT_1667Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_3333Hz_HP:
+    case 0x09:
+    case 0x19:
       *val = ISM330IS_GY_ODR_AT_3333Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_6667Hz_HP:
+    case 0x0a:
+    case 0x1a:
       *val = ISM330IS_GY_ODR_AT_6667Hz_HP;
       break;
 
-    case ISM330IS_GY_ODR_AT_12Hz5_LP:
+    case 0x11:
       *val = ISM330IS_GY_ODR_AT_12Hz5_LP;
       break;
 
-    case ISM330IS_GY_ODR_AT_26H_LP:
-      *val = ISM330IS_GY_ODR_AT_26H_LP;
+    case 0x12:
+      *val = ISM330IS_GY_ODR_AT_26Hz_LP;
       break;
 
-    case ISM330IS_GY_ODR_AT_52Hz_LP:
+    case 0x13:
       *val = ISM330IS_GY_ODR_AT_52Hz_LP;
       break;
 
-    case ISM330IS_GY_ODR_AT_104Hz_LP:
+    case 0x14:
       *val = ISM330IS_GY_ODR_AT_104Hz_LP;
       break;
 
-    case ISM330IS_GY_ODR_AT_208Hz_LP:
+    case 0x15:
       *val = ISM330IS_GY_ODR_AT_208Hz_LP;
-      break;
-
-    case ISM330IS_GY_ODR_AT_416Hz_LP:
-      *val = ISM330IS_GY_ODR_AT_416Hz_LP;
-      break;
-
-    case ISM330IS_GY_ODR_AT_833Hz_LP:
-      *val = ISM330IS_GY_ODR_AT_833Hz_LP;
-      break;
-
-    case ISM330IS_GY_ODR_AT_1667Hz_LP:
-      *val = ISM330IS_GY_ODR_AT_1667Hz_LP;
-      break;
-
-    case ISM330IS_GY_ODR_AT_3333Hz_LP:
-      *val = ISM330IS_GY_ODR_AT_3333Hz_LP;
-      break;
-
-    case ISM330IS_GY_ODR_AT_6667Hz_LP:
-      *val = ISM330IS_GY_ODR_AT_6667Hz_LP;
       break;
 
     default:
@@ -1146,11 +1134,11 @@ int32_t ism330is_sleep_get(const stmdev_ctx_t *ctx, ism330is_sleep_t *val)
 
   switch ((ctrl4_c.sleep_g))
   {
-    case ISM330IS_SLEEP_G_ENABLE:
+    case 0x00:
       *val = ISM330IS_SLEEP_G_ENABLE;
       break;
 
-    case ISM330IS_SLEEP_G_DISABLE:
+    case 0x01:
       *val = ISM330IS_SLEEP_G_DISABLE;
       break;
 
@@ -1209,15 +1197,15 @@ int32_t ism330is_xl_self_test_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl5_c.st_xl))
   {
-    case ISM330IS_XL_ST_DISABLE:
+    case 0x00:
       *val = ISM330IS_XL_ST_DISABLE;
       break;
 
-    case ISM330IS_XL_ST_POSITIVE:
+    case 0x01:
       *val = ISM330IS_XL_ST_POSITIVE;
       break;
 
-    case ISM330IS_XL_ST_NEGATIVE:
+    case 0x02:
       *val = ISM330IS_XL_ST_NEGATIVE;
       break;
 
@@ -1276,15 +1264,15 @@ int32_t ism330is_gy_self_test_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl5_c.st_g))
   {
-    case ISM330IS_GY_ST_DISABLE:
+    case 0x00:
       *val = ISM330IS_GY_ST_DISABLE;
       break;
 
-    case ISM330IS_GY_ST_POSITIVE:
+    case 0x01:
       *val = ISM330IS_GY_ST_POSITIVE;
       break;
 
-    case ISM330IS_GY_ST_NEGATIVE:
+    case 0x03:
       *val = ISM330IS_GY_ST_NEGATIVE;
       break;
 
@@ -1396,11 +1384,11 @@ int32_t ism330is_spi_mode_get(const stmdev_ctx_t *ctx, ism330is_spi_mode_t *val)
 
   switch ((ctrl3_c.sim))
   {
-    case ISM330IS_SPI_4_WIRE:
+    case 0x00:
       *val = ISM330IS_SPI_4_WIRE;
       break;
 
-    case ISM330IS_SPI_3_WIRE:
+    case 0x01:
       *val = ISM330IS_SPI_3_WIRE;
       break;
 
@@ -1457,11 +1445,11 @@ int32_t ism330is_ui_i2c_mode_get(const stmdev_ctx_t *ctx, ism330is_ui_i2c_mode_t
 
   switch ((ctrl4_c.i2c_disable))
   {
-    case ISM330IS_I2C_ENABLE:
+    case 0x00:
       *val = ISM330IS_I2C_ENABLE;
       break;
 
-    case ISM330IS_I2C_DISABLE:
+    case 0x01:
       *val = ISM330IS_I2C_DISABLE;
       break;
 
@@ -1987,11 +1975,11 @@ int32_t ism330is_int_pin_mode_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl3_c.pp_od))
   {
-    case ISM330IS_PUSH_PULL:
+    case 0x00:
       *val = ISM330IS_PUSH_PULL;
       break;
 
-    case ISM330IS_OPEN_DRAIN:
+    case 0x01:
       *val = ISM330IS_OPEN_DRAIN;
       break;
 
@@ -2050,11 +2038,11 @@ int32_t ism330is_pin_polarity_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl3_c.h_lactive))
   {
-    case ISM330IS_ACTIVE_HIGH:
+    case 0x00:
       *val = ISM330IS_ACTIVE_HIGH;
       break;
 
-    case ISM330IS_ACTIVE_LOW:
+    case 0x01:
       *val = ISM330IS_ACTIVE_LOW;
       break;
 
@@ -2155,19 +2143,19 @@ int32_t ism330is_sh_slave_connected_get(const stmdev_ctx_t *ctx,
 
   switch (master_config.aux_sens_on)
   {
-    case ISM330IS_SLV_0:
+    case 0x00:
       *val = ISM330IS_SLV_0;
       break;
 
-    case ISM330IS_SLV_0_1:
+    case 0x01:
       *val = ISM330IS_SLV_0_1;
       break;
 
-    case ISM330IS_SLV_0_1_2:
+    case 0x02:
       *val = ISM330IS_SLV_0_1_2;
       break;
 
-    case ISM330IS_SLV_0_1_2_3:
+    case 0x03:
       *val = ISM330IS_SLV_0_1_2_3;
       break;
 
@@ -2397,11 +2385,11 @@ int32_t ism330is_sh_syncro_mode_get(const stmdev_ctx_t *ctx,
 
   switch (master_config.start_config)
   {
-    case ISM330IS_SH_TRG_XL_GY_DRDY:
+    case 0x00:
       *val = ISM330IS_SH_TRG_XL_GY_DRDY;
       break;
 
-    case ISM330IS_SH_TRIG_INT2:
+    case 0x01:
       *val = ISM330IS_SH_TRIG_INT2;
       break;
 
@@ -2467,11 +2455,11 @@ int32_t ism330is_sh_write_mode_get(const stmdev_ctx_t *ctx,
 
   switch (master_config.write_once)
   {
-    case ISM330IS_EACH_SH_CYCLE:
+    case 0x00:
       *val = ISM330IS_EACH_SH_CYCLE;
       break;
 
-    case ISM330IS_ONLY_FIRST_CYCLE:
+    case 0x01:
       *val = ISM330IS_ONLY_FIRST_CYCLE;
       break;
 
@@ -2561,7 +2549,7 @@ int32_t ism330is_sh_cfg_write(const stmdev_ctx_t *ctx,
     goto exit;
   }
 
-  reg.slave0_add = val->slv0_add;
+  reg.slave0_add = (uint8_t)(val->slv0_add >> 1);
   reg.rw_0 = 0;
   ret = ism330is_write_reg(ctx, ISM330IS_SLV0_ADD, (uint8_t *)&reg, 1);
   if (ret != 0)
@@ -2639,19 +2627,19 @@ int32_t ism330is_sh_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch (slv0_config.shub_odr)
   {
-    case ISM330IS_SH_12_5Hz:
+    case 0x03:
       *val = ISM330IS_SH_12_5Hz;
       break;
 
-    case ISM330IS_SH_26Hz:
+    case 0x02:
       *val = ISM330IS_SH_26Hz;
       break;
 
-    case ISM330IS_SH_52Hz:
+    case 0x01:
       *val = ISM330IS_SH_52Hz;
       break;
 
-    case ISM330IS_SH_104Hz:
+    case 0x00:
       *val = ISM330IS_SH_104Hz;
       break;
 
@@ -2687,7 +2675,7 @@ int32_t ism330is_sh_slv_cfg_read(const stmdev_ctx_t *ctx, uint8_t idx,
     goto exit;
   }
 
-  slv_add.slave0_add = val->slv_add;
+  slv_add.slave0_add = (uint8_t)(val->slv_add >> 1);
   slv_add.rw_0 = 1;
   ret = ism330is_write_reg(ctx, ISM330IS_SLV0_ADD + idx * 3U,
                            (uint8_t *)&slv_add, 1);
@@ -2895,47 +2883,47 @@ int32_t ism330is_ispu_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl9_c.ispu_rate))
   {
-    case ISM330IS_ISPU_ODR_OFF:
+    case 0x00:
       *val = ISM330IS_ISPU_ODR_OFF;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_12Hz5:
+    case 0x01:
       *val = ISM330IS_ISPU_ODR_AT_12Hz5;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_26Hz:
+    case 0x02:
       *val = ISM330IS_ISPU_ODR_AT_26Hz;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_52Hz:
+    case 0x03:
       *val = ISM330IS_ISPU_ODR_AT_52Hz;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_104Hz:
+    case 0x04:
       *val = ISM330IS_ISPU_ODR_AT_104Hz;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_208Hz:
+    case 0x05:
       *val = ISM330IS_ISPU_ODR_AT_208Hz;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_416Hz:
+    case 0x06:
       *val = ISM330IS_ISPU_ODR_AT_416Hz;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_833Hz:
+    case 0x07:
       *val = ISM330IS_ISPU_ODR_AT_833Hz;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_1667Hz:
+    case 0x08:
       *val = ISM330IS_ISPU_ODR_AT_1667Hz;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_3333Hz:
+    case 0x09:
       *val = ISM330IS_ISPU_ODR_AT_3333Hz;
       break;
 
-    case ISM330IS_ISPU_ODR_AT_6667Hz:
+    case 0x0A:
       *val = ISM330IS_ISPU_ODR_AT_6667Hz;
       break;
 
@@ -2990,21 +2978,21 @@ int32_t ism330is_ispu_bdu_get(const stmdev_ctx_t *ctx, ism330is_ispu_bdu_t *val)
     return ret;
   }
 
-  switch ((ctrl9_c.ispu_rate))
+  switch ((ctrl9_c.ispu_bdu))
   {
-    case ISM330IS_ISPU_BDU_OFF:
+    case 0x00:
       *val = ISM330IS_ISPU_BDU_OFF;
       break;
 
-    case ISM330IS_ISPU_BDU_ON_2B_4B:
+    case 0x01:
       *val = ISM330IS_ISPU_BDU_ON_2B_4B;
       break;
 
-    case ISM330IS_ISPU_BDU_ON_2B_2B:
+    case 0x02:
       *val = ISM330IS_ISPU_BDU_ON_2B_2B;
       break;
 
-    case ISM330IS_ISPU_BDU_ON_4B_4B:
+    case 0x03:
       *val = ISM330IS_ISPU_BDU_ON_4B_4B;
       break;
 
@@ -3157,10 +3145,10 @@ int32_t ism330is_ispu_boot_get(const stmdev_ctx_t *ctx,
     goto exit;
   }
 
-  *val = ISM330IS_ISPU_TURN_OFF;
+  *val = ISM330IS_ISPU_TURN_ON;
   if (ispu_config.ispu_rst_n == 1U || ispu_config.clk_dis == 1U)
   {
-    *val = ISM330IS_ISPU_TURN_ON;
+    *val = ISM330IS_ISPU_TURN_OFF;
   }
 
 exit:
@@ -3228,11 +3216,11 @@ int32_t ism330is_ispu_int_latched_get(const stmdev_ctx_t *ctx,
 
   switch ((ispu_config.latched))
   {
-    case ISM330IS_ISPU_INT_PULSED:
+    case 0x00:
       *val = ISM330IS_ISPU_INT_PULSED;
       break;
 
-    case ISM330IS_ISPU_INT_LATCHED:
+    case 0x01:
       *val = ISM330IS_ISPU_INT_LATCHED;
       break;
 
@@ -3619,14 +3607,14 @@ int32_t ism330is_ispu_int1_ctrl_set(const stmdev_ctx_t *ctx, uint32_t val)
   ism330is_ispu_int1_ctrl0_t int1_ctrl0;
   ism330is_ispu_int1_ctrl1_t int1_ctrl1;
   ism330is_ispu_int1_ctrl2_t int1_ctrl2;
-  ism330is_ispu_int1_ctrl3_t int1_ctrl3;
+  ism330is_ispu_int1_ctrl3_t int1_ctrl3 = {0};
   int32_t ret;
 
   ret = ism330is_mem_bank_set(ctx, ISM330IS_ISPU_MEM_BANK);
   if (ret == 0)
   {
     /* write the int1_ctrl reg */
-    int1_ctrl3.ispu_int1_ctrl = (uint8_t)((val >> 24) & 0xffU);
+    int1_ctrl3.ispu_int1_ctrl = (uint8_t)((val >> 24) & 0x3fU);
     ret += ism330is_write_reg(ctx, ISM330IS_ISPU_INT1_CTRL3, (uint8_t *)&int1_ctrl3,
                               1);
 
@@ -3694,14 +3682,14 @@ int32_t ism330is_ispu_int2_ctrl_set(const stmdev_ctx_t *ctx, uint32_t val)
   ism330is_ispu_int2_ctrl0_t int2_ctrl0;
   ism330is_ispu_int2_ctrl1_t int2_ctrl1;
   ism330is_ispu_int2_ctrl2_t int2_ctrl2;
-  ism330is_ispu_int2_ctrl3_t int2_ctrl3;
+  ism330is_ispu_int2_ctrl3_t int2_ctrl3 = {0};
   int32_t ret;
 
   ret = ism330is_mem_bank_set(ctx, ISM330IS_ISPU_MEM_BANK);
   if (ret == 0)
   {
     /* write the int2_ctrl reg */
-    int2_ctrl3.ispu_int2_ctrl = (uint8_t)((val >> 24) & 0xffU);
+    int2_ctrl3.ispu_int2_ctrl = (uint8_t)((val >> 24) & 0x3fU);
     ret += ism330is_write_reg(ctx, ISM330IS_ISPU_INT2_CTRL3, (uint8_t *)&int2_ctrl3,
                               1);
 
@@ -3802,14 +3790,14 @@ int32_t ism330is_ispu_algo_set(const stmdev_ctx_t *ctx, uint32_t val)
   ism330is_ispu_algo0_t algo0;
   ism330is_ispu_algo1_t algo1;
   ism330is_ispu_algo2_t algo2;
-  ism330is_ispu_algo3_t algo3;
+  ism330is_ispu_algo3_t algo3 = {0};
   int32_t ret;
 
   ret = ism330is_mem_bank_set(ctx, ISM330IS_ISPU_MEM_BANK);
   if (ret == 0)
   {
     /* write the algo reg */
-    algo3.ispu_algo = (uint8_t)((val >> 24) & 0xffU);
+    algo3.ispu_algo = (uint8_t)((val >> 24) & 0x3fU);
     ret += ism330is_write_reg(ctx, ISM330IS_ISPU_ALGO3, (uint8_t *)&algo3, 1);
 
     algo2.ispu_algo = (uint8_t)((val >> 16) & 0xffU);

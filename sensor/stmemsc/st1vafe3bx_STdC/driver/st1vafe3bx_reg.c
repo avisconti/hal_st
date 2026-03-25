@@ -109,9 +109,54 @@ float_t st1vafe3bx_from_fs16g_to_mg(int16_t lsb)
   return (float_t)lsb * 0.488f;
 }
 
-float_t st1vafe3bx_from_lsb_to_mv(int16_t lsb)
+float_t st1vafe3bx_from_gain2_to_mv(int16_t lsb)
+{
+  return ((float_t)lsb) / 164.0f;
+}
+
+float_t st1vafe3bx_from_gain4_to_mv(int16_t lsb)
+{
+  return ((float_t)lsb) / 328.0f;
+}
+
+float_t st1vafe3bx_from_gain8_to_mv(int16_t lsb)
+{
+  return ((float_t)lsb) / 655.0f;
+}
+
+float_t st1vafe3bx_from_gain16_to_mv(int16_t lsb)
 {
   return ((float_t)lsb) / 1311.0f;
+}
+
+float_t st1vafe3bx_from_lsb_to_mv(int16_t lsb, enum st1vafe3bx_gain gain)
+{
+  float mV;
+
+  switch (gain)
+  {
+    case ST1VAFE3BX_GAIN_2:
+      mV = st1vafe3bx_from_gain2_to_mv(lsb);
+      break;
+
+    case ST1VAFE3BX_GAIN_4:
+      mV = st1vafe3bx_from_gain4_to_mv(lsb);
+      break;
+
+    case ST1VAFE3BX_GAIN_8:
+      mV = st1vafe3bx_from_gain8_to_mv(lsb);
+      break;
+
+    case ST1VAFE3BX_GAIN_16:
+      mV = st1vafe3bx_from_gain16_to_mv(lsb);
+      break;
+
+    default:
+      mV = 0.0f;
+      break;
+  }
+
+  return mV;
 }
 
 /**
@@ -143,171 +188,169 @@ int32_t st1vafe3bx_device_id_get(const stmdev_ctx_t *ctx, uint8_t *val)
 }
 
 /**
-  * @brief  Configures the bus operating mode.[get]
+  * @brief  Initialize the device with optimal settings.[set]
   *
   * @param  ctx   communication interface handler.(ptr)
-  * @param  val   configures the bus operating mode.(ptr)
   * @retval       interface status (MANDATORY: return 0 -> no Error)
   *
   */
-int32_t st1vafe3bx_init_set(const stmdev_ctx_t *ctx, st1vafe3bx_init_t val)
+int32_t st1vafe3bx_init_set(const stmdev_ctx_t *ctx)
 {
   st1vafe3bx_ctrl1_t ctrl1;
   st1vafe3bx_ctrl4_t ctrl4;
-  st1vafe3bx_status_t status;
-  st1vafe3bx_ctrl3_t ctrl3;
-  st1vafe3bx_ah_bio_cfg2_t ah_bio_cfg2;
-  st1vafe3bx_ah_bio_cfg3_t ah_bio_cfg3;
-  uint8_t cnt = 0;
-  uint8_t ret;
+
+  int32_t ret;
 
   ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
   ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
-  ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_AH_BIO_CFG2,
-                             (uint8_t *)&ah_bio_cfg2, 1);
-  ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_AH_BIO_CFG3,
-                             (uint8_t *)&ah_bio_cfg3, 1);
-  ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL3, (uint8_t *)&ctrl3, 1);
 
   if (ret != 0)
   {
-    return ret;
+    goto exit;
   }
 
-  switch (val)
+  ctrl4.bdu = PROPERTY_ENABLE;
+  ctrl1.if_add_inc = PROPERTY_ENABLE;
+
+  ret = st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
+  ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
+
+exit:
+  return ret;
+}
+
+/**
+  * @brief Enables embedded functions
+  *
+  * @param  ctx      read / write interface definitions
+  * @param  state    enables / disables embedded functions
+  * @retval          0: reboot has been performed, -1: error
+  *
+  */
+int32_t st1vafe3bx_embedded_state_set(const stmdev_ctx_t *ctx, uint8_t state)
+{
+  int32_t ret;
+  st1vafe3bx_ctrl4_t ctrl4;
+
+  ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
+
+  if (ret != 0)
   {
-    case ST1VAFE3BX_BOOT:
-      ctrl4.boot = PROPERTY_ENABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
-      if (ret != 0)
-      {
-        break;
-      }
-
-      do
-      {
-        ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
-        if (ret != 0)
-        {
-          break;
-        }
-
-        /* boot procedure ended correctly */
-        if (ctrl4.boot == 0U)
-        {
-          break;
-        }
-
-        if (ctx->mdelay != NULL)
-        {
-          ctx->mdelay(25); /* 25 ms of boot time */
-        }
-      } while (cnt++ < 5U);
-
-      if (cnt >= 5U)
-      {
-        ret = -1;  /* boot procedure failed */
-      }
-      break;
-    case ST1VAFE3BX_RESET:
-      ctrl1.sw_reset = PROPERTY_ENABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
-      if (ret != 0)
-      {
-        break;
-      }
-
-      do
-      {
-        ret = st1vafe3bx_status_get(ctx, &status);
-        if (ret != 0)
-        {
-          break;
-        }
-
-        /* sw-reset procedure ended correctly */
-        if (status.sw_reset == 0U)
-        {
-          break;
-        }
-
-        if (ctx->mdelay != NULL)
-        {
-          ctx->mdelay(1); /* should be 50 us */
-        }
-      } while (cnt++ < 5U);
-
-      if (cnt >= 5U)
-      {
-        ret = -1;  /* sw-reset procedure failed */
-      }
-      break;
-    case ST1VAFE3BX_SENSOR_ONLY_ON:
-      /* no embedded funcs are used */
-      ctrl4.emb_func_en = PROPERTY_DISABLE;
-      ctrl4.bdu = PROPERTY_ENABLE;
-      ctrl1.if_add_inc = PROPERTY_ENABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
-      break;
-    case ST1VAFE3BX_SENSOR_EMB_FUNC_ON:
-      /* complete configuration is used */
-      ctrl4.emb_func_en = PROPERTY_ENABLE;
-      ctrl4.bdu = PROPERTY_ENABLE;
-      ctrl1.if_add_inc = PROPERTY_ENABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
-      break;
-    case ST1VAFE3BX_VAFE_ONLY_LP:
-    case ST1VAFE3BX_VAFE_ONLY_HP:
-      /*
-        * when the device is in the AH / vAFE only state, the embedded low power
-        * features are not available
-        */
-      ctrl4.bdu = PROPERTY_ENABLE;
-      ctrl1.if_add_inc = PROPERTY_ENABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
-
-      ah_bio_cfg2.ah_bio_en = PROPERTY_ENABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_AH_BIO_CFG2,
-                                  (uint8_t *)&ah_bio_cfg2, 1);
-
-      ah_bio_cfg3.ah_bio_active = PROPERTY_ENABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_AH_BIO_CFG3,
-                                  (uint8_t *)&ah_bio_cfg3, 1);
-
-      if (ctx->mdelay != NULL)
-      {
-        ctx->mdelay(10);
-      }
-
-      if (val == ST1VAFE3BX_VAFE_ONLY_HP)
-      {
-        ctrl3.hp_en = PROPERTY_ENABLE;
-      }
-      else
-      {
-        ctrl3.hp_en = PROPERTY_DISABLE;
-      }
-
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL3, (uint8_t *)&ctrl3, 1);
-
-      ah_bio_cfg3.ah_bio_active = PROPERTY_DISABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_AH_BIO_CFG3,
-                                  (uint8_t *)&ah_bio_cfg3, 1);
-
-      if (ctx->mdelay != NULL)
-      {
-        ctx->mdelay(10);
-      }
-      break;
-    default:
-      ctrl1.sw_reset = PROPERTY_ENABLE;
-      ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
-      break;
+    goto exit;
   }
 
+  ctrl4.emb_func_en = state;
+
+  ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
+
+
+exit:
+  return ret;
+}
+
+/**
+  * @brief Perform device reboot (boot time: 25 ms)
+  *
+  * @param  ctx      read / write interface definitions
+  * @retval          0: reboot has been performed, -1: error
+  *
+  */
+int32_t st1vafe3bx_reboot(const stmdev_ctx_t *ctx)
+{
+  st1vafe3bx_ctrl4_t ctrl4;
+  uint8_t cnt = 0;
+  int32_t ret;
+
+  ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
+
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  ctrl4.boot = PROPERTY_ENABLE;
+  ret += st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  do
+  {
+    ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL4, (uint8_t *)&ctrl4, 1);
+    if (ret != 0)
+    {
+      break;
+    }
+
+    /* boot procedure ended correctly */
+    if (ctrl4.boot == 0U)
+    {
+      break;
+    }
+
+    if (ctx->mdelay != NULL)
+    {
+      ctx->mdelay(25); /* 25 ms of boot time */
+    }
+  } while (cnt++ < 5U);
+
+  if (cnt >= 5U)
+  {
+    ret = -1;  /* boot procedure failed */
+  }
+
+exit:
+  return ret;
+}
+
+/**
+  * @brief Software reset: resets configuration registers.
+  *
+  * @param  ctx      read / write interface definitions
+  * @retval          interface status (MANDATORY: return 0 -> no Error)
+  *
+  */
+int32_t st1vafe3bx_sw_reset(const stmdev_ctx_t *ctx)
+{
+  st1vafe3bx_ctrl1_t ctrl1 = {0};
+  int32_t ret;
+  uint8_t cnt = 0;
+
+  ctrl1.sw_reset = PROPERTY_ENABLE;
+
+  ret = st1vafe3bx_write_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  do
+  {
+    ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL1, (uint8_t *)&ctrl1, 1);
+    if (ret != 0)
+    {
+      break;
+    }
+
+    /* sw-reset procedure ended correctly */
+    if (ctrl1.sw_reset == 0U)
+    {
+      break;
+    }
+
+    if (ctx->mdelay != NULL)
+    {
+      ctx->mdelay(1); /* should be 50 us */
+    }
+  } while (cnt++ < 5U);
+
+  if (cnt >= 5U || ret != 0)
+  {
+    ret = -1;  /* sw-reset procedure failed */
+  }
+
+exit:
   return ret;
 }
 
@@ -512,11 +555,11 @@ int32_t st1vafe3bx_data_ready_mode_get(const stmdev_ctx_t *ctx,
 
   switch ((ctrl1.drdy_pulsed))
   {
-    case ST1VAFE3BX_DRDY_LATCHED:
+    case 0x00:
       *val = ST1VAFE3BX_DRDY_LATCHED;
       break;
 
-    case ST1VAFE3BX_DRDY_PULSED:
+    case 0x01:
       *val = ST1VAFE3BX_DRDY_PULSED;
       break;
 
@@ -550,13 +593,15 @@ int32_t st1vafe3bx_mode_set(const stmdev_ctx_t *ctx, const st1vafe3bx_md_t *val)
     return ret;
   }
 
-  if (ctrl3.hp_en != val->hp_en)
+  uint8_t hp_en = (val->odr & 0x10) >> 4;
+
+  if (ctrl3.hp_en != hp_en)
   {
     hp_en_change = 1U;
   }
 
   /* Set the power mode */
-  ctrl3.hp_en = val->hp_en;
+  ctrl3.hp_en = hp_en;
 
   if (hp_en_change == 1U  &&  ctrl5.odr != 0x00)
   {
@@ -784,8 +829,6 @@ int32_t st1vafe3bx_mode_get(const stmdev_ctx_t *ctx, st1vafe3bx_md_t *val)
   ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL5, (uint8_t *)&ctrl5, 1);
   ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_CTRL3, (uint8_t *)&ctrl3, 1);
   ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_AH_BIO_CFG2, (uint8_t *)&ah_bio_cfg2, 1);
-
-  val->hp_en = ctrl3.hp_en;
 
   if (ret != 0)
   {
@@ -1132,7 +1175,8 @@ int32_t st1vafe3bx_ah_bio_data_get(const stmdev_ctx_t *ctx,
     data->raw = (int16_t)buff[1];
     data->raw = (data->raw * 256U) + (int16_t)buff[0];
 
-    data->mv = st1vafe3bx_from_lsb_to_mv(data->raw);
+    data->mv = st1vafe3bx_from_lsb_to_mv(data->raw,
+                                         ((st1vafe3bx_priv_t *)(ctx->priv_data))->gain);
   }
   else
   {
@@ -1146,7 +1190,8 @@ int32_t st1vafe3bx_ah_bio_data_get(const stmdev_ctx_t *ctx,
     data->raw = (int16_t)buff[2];
     data->raw = (data->raw * 256U) + (int16_t)buff[1];
 
-    data->mv = st1vafe3bx_from_lsb_to_mv(data->raw);
+    data->mv = st1vafe3bx_from_lsb_to_mv(data->raw,
+                                         ((st1vafe3bx_priv_t *)(ctx->priv_data))->gain);
   }
 
   return ret;
@@ -1178,19 +1223,19 @@ int32_t st1vafe3bx_self_test_sign_set(const stmdev_ctx_t *ctx,
 
   switch (val)
   {
-    case ST1VAFE3BX_XL_ST_POSITIVE:
+    case 0x01:
       ctrl3.st_sign_x = 1;
       ctrl3.st_sign_y = 1;
       wkup_dur.st_sign_z = 0;
       break;
 
-    case ST1VAFE3BX_XL_ST_NEGATIVE:
+    case 0x02:
       ctrl3.st_sign_x = 0;
       ctrl3.st_sign_y = 0;
       wkup_dur.st_sign_z = 1;
       break;
 
-    case ST1VAFE3BX_XL_ST_DISABLE:
+    case 0x00:
     default:
       ret = -1;
       break;
@@ -1311,19 +1356,19 @@ int32_t st1vafe3bx_i3c_configure_set(const stmdev_ctx_t *ctx,
 
   switch (val->bus_act_sel)
   {
-    case ST1VAFE3BX_I3C_BUS_AVAIL_TIME_20US:
+    case 0x00:
       val->bus_act_sel = ST1VAFE3BX_I3C_BUS_AVAIL_TIME_20US;
       break;
 
-    case ST1VAFE3BX_I3C_BUS_AVAIL_TIME_50US:
+    case 0x01:
       val->bus_act_sel = ST1VAFE3BX_I3C_BUS_AVAIL_TIME_50US;
       break;
 
-    case ST1VAFE3BX_I3C_BUS_AVAIL_TIME_1MS:
+    case 0x02:
       val->bus_act_sel = ST1VAFE3BX_I3C_BUS_AVAIL_TIME_1MS;
       break;
 
-    case ST1VAFE3BX_I3C_BUS_AVAIL_TIME_25MS:
+    case 0x03:
     default:
       val->bus_act_sel = ST1VAFE3BX_I3C_BUS_AVAIL_TIME_25MS;
       break;
@@ -2462,6 +2507,11 @@ int32_t st1vafe3bx_fifo_data_get(const stmdev_ctx_t *ctx,
   uint8_t fifo_raw[6];
   int32_t ret, i;
 
+  if (ctx->priv_data == NULL)
+  {
+    return -1;
+  }
+
   ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_FIFO_DATA_OUT_TAG,
                             (uint8_t *)&fifo_tag, 1);
   if (ret != 0)
@@ -2540,7 +2590,8 @@ int32_t st1vafe3bx_fifo_data_get(const stmdev_ctx_t *ctx,
       }
 
       data->ah_bio.raw = (int16_t)fifo_raw[0] + (int16_t)fifo_raw[1] * 256U;
-      data->ah_bio.mv = st1vafe3bx_from_lsb_to_mv(data->ah_bio.raw);
+      data->ah_bio.mv = st1vafe3bx_from_lsb_to_mv(data->ah_bio.raw,
+                                                  ((st1vafe3bx_priv_t *)(ctx->priv_data))->gain);
       break;
     case ST1VAFE3BX_XL_ONLY:
     case ST1VAFE3BX_XL_AND_AH_VAFE1_TAG:
@@ -2588,7 +2639,8 @@ int32_t st1vafe3bx_fifo_data_get(const stmdev_ctx_t *ctx,
         data->ah_bio.raw = (int16_t)fifo_raw[4] / 16U;
         data->ah_bio.raw = (data->ah_bio.raw +
                             ((int16_t)fifo_raw[5] * 16U)) * 16U;
-        data->ah_bio.mv = st1vafe3bx_from_lsb_to_mv(data->ah_bio.raw);
+        data->ah_bio.mv = st1vafe3bx_from_lsb_to_mv(data->ah_bio.raw,
+                                                    ((st1vafe3bx_priv_t *)(ctx->priv_data))->gain);
       }
       else
       {
@@ -2648,6 +2700,11 @@ int32_t st1vafe3bx_ah_bio_config_set(const stmdev_ctx_t *ctx,
   st1vafe3bx_ah_bio_cfg3_t cfg3;
   int32_t ret;
 
+  if (ctx->priv_data == NULL)
+  {
+    return -1;
+  }
+
   ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_AH_BIO_CFG1, (uint8_t *)&cfg1, 1);
   ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_AH_BIO_CFG2, (uint8_t *)&cfg2, 1);
   ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_AH_BIO_CFG3, (uint8_t *)&cfg3, 1);
@@ -2694,6 +2751,7 @@ int32_t st1vafe3bx_ah_bio_config_set(const stmdev_ctx_t *ctx,
         cfg2.ah_bio_gain = 0x0U;
         break;
     }
+    ((st1vafe3bx_priv_t *)(ctx->priv_data))->gain = (enum st1vafe3bx_gain)cfg2.ah_bio_gain;
 
     switch (val.zin)
     {
@@ -2737,6 +2795,11 @@ int32_t st1vafe3bx_ah_bio_config_get(const stmdev_ctx_t *ctx,
   st1vafe3bx_ah_bio_cfg2_t cfg2;
   st1vafe3bx_ah_bio_cfg3_t cfg3;
   int32_t ret;
+
+  if (ctx->priv_data == NULL)
+  {
+    return -1;
+  }
 
   ret = st1vafe3bx_read_reg(ctx, ST1VAFE3BX_AH_BIO_CFG1, (uint8_t *)&cfg1, 1);
   ret += st1vafe3bx_read_reg(ctx, ST1VAFE3BX_AH_BIO_CFG2, (uint8_t *)&cfg2, 1);
@@ -2805,6 +2868,7 @@ int32_t st1vafe3bx_ah_bio_config_get(const stmdev_ctx_t *ctx,
       val->gain = ST1VAFE3BX_GAIN_2;
       break;
   }
+  ((st1vafe3bx_priv_t *)(ctx->priv_data))->gain = val->gain;
 
   return ret;
 }

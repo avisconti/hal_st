@@ -18,33 +18,6 @@
 
 #include "ism6hg256x_reg.h"
 
-/**
-  * @defgroup  ISM6HG256X
-  * @brief     This file provides a set of functions needed to drive the
-  *            ism6hg256x enhanced inertial module.
-  * @{
-  *
-  */
-
-/**
-  * @defgroup  Interfaces functions
-  * @brief     This section provide a set of functions used to read and
-  *            write a generic register of the device.
-  *            MANDATORY: return 0 -> no Error.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Read generic device register
-  *
-  * @param  ctx   communication interface handler.(ptr)
-  * @param  reg   first register address to read.
-  * @param  data  buffer for data read.(ptr)
-  * @param  len   number of consecutive register to read.
-  * @retval       interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t __weak ism6hg256x_read_reg(const stmdev_ctx_t *ctx, uint8_t reg,
                                    uint8_t *data,
                                    uint16_t len)
@@ -61,16 +34,6 @@ int32_t __weak ism6hg256x_read_reg(const stmdev_ctx_t *ctx, uint8_t reg,
   return ret;
 }
 
-/**
-  * @brief  Write generic device register
-  *
-  * @param  ctx   communication interface handler.(ptr)
-  * @param  reg   first register address to write.
-  * @param  data  the buffer contains data to be written.(ptr)
-  * @param  len   number of consecutive register to write.
-  * @retval       interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t __weak ism6hg256x_write_reg(const stmdev_ctx_t *ctx, uint8_t reg,
                                     uint8_t *data,
                                     uint16_t len)
@@ -87,18 +50,6 @@ int32_t __weak ism6hg256x_write_reg(const stmdev_ctx_t *ctx, uint8_t reg,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
-
-/**
-  * @defgroup  Private functions
-  * @brief     Section collect all the utility functions needed by APIs.
-  * @{
-  *
-  */
-
 static void bytecpy(uint8_t *target, uint8_t *source)
 {
   if ((target != NULL) && (source != NULL))
@@ -107,17 +58,6 @@ static void bytecpy(uint8_t *target, uint8_t *source)
   }
 }
 
-/**
-  * @}
-  *
-  */
-
-/**
-  * @defgroup  Sensitivity
-  * @brief     These functions convert raw-data into engineering units.
-  * @{
-  *
-  */
 float_t ism6hg256x_from_sflp_to_mg(int16_t lsb)
 {
   return ((float_t)lsb) * 0.061f;
@@ -202,11 +142,6 @@ uint64_t ism6hg256x_from_lsb_to_nsec(uint32_t lsb)
   return ((uint64_t)lsb * 21700);
 }
 
-float_t ism6hg256x_from_lsb_to_mv(int16_t lsb)
-{
-  return ((float_t)lsb) / 78.0f;
-}
-
 float_t ism6hg256x_from_gbias_lsb_to_mdps(int16_t lsb)
 {
   return ((float_t)lsb) * 4.375f;
@@ -224,39 +159,12 @@ float_t ism6hg256x_from_quaternion_lsb_to_float(uint16_t lsb)
 }
 
 static uint32_t npy_halfbits_to_floatbits(uint16_t h);
-/**
-  * @brief  Convert from 16-bit to 32-bit float number
-  *
-  * @param  val      Batching in FIFO buffer of SFLP values.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 uint32_t ism6hg256x_from_f16_to_f32(uint16_t val)
 {
   return npy_halfbits_to_floatbits(val);
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Accelerometer user offset correction
-  * @brief      This section groups all the functions concerning the
-  *             usage of Accelerometer user offset correction
-  * @{
-  *
-  */
-
-/**
-  * @brief  Enables accelerometer user offset correction block; it is valid for the low-pass path.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables accelerometer user offset correction block; it is valid for the low-pass path.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_xl_offset_on_out_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl9_t ctrl9;
@@ -272,14 +180,6 @@ int32_t ism6hg256x_xl_offset_on_out_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enables accelerometer user offset correction block; it is valid for the low-pass path.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables accelerometer user offset correction block; it is valid for the low-pass path.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_xl_offset_on_out_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl9_t ctrl9;
@@ -295,14 +195,7 @@ int32_t ism6hg256x_xl_offset_on_out_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Accelerometer user offset correction values in mg.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Accelerometer user offset correction values in mg.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_offset_mg_set(const stmdev_ctx_t *ctx,
                                     ism6hg256x_xl_offset_mg_t val)
 {
@@ -316,6 +209,7 @@ int32_t ism6hg256x_xl_offset_mg_set(const stmdev_ctx_t *ctx,
   ret = ism6hg256x_read_reg(ctx, ISM6HG256X_Z_OFS_USR, (uint8_t *)&z_ofs_usr, 1);
   ret += ism6hg256x_read_reg(ctx, ISM6HG256X_Y_OFS_USR, (uint8_t *)&y_ofs_usr, 1);
   ret += ism6hg256x_read_reg(ctx, ISM6HG256X_X_OFS_USR, (uint8_t *)&x_ofs_usr, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL9, (uint8_t *)&ctrl9, 1);
   if (ret != 0)
   {
     return ret;
@@ -368,14 +262,7 @@ int32_t ism6hg256x_xl_offset_mg_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer user offset correction values in mg.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Accelerometer user offset correction values in mg.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_offset_mg_get(const stmdev_ctx_t *ctx,
                                     ism6hg256x_xl_offset_mg_t *val)
 {
@@ -410,14 +297,7 @@ int32_t ism6hg256x_xl_offset_mg_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  HG Accelerometer user offset correction values in mg.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Accelerometer user offset correction values in mg.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_xl_offset_mg_set(const stmdev_ctx_t *ctx,
                                        ism6hg256x_xl_offset_mg_t val)
 {
@@ -465,14 +345,7 @@ int32_t ism6hg256x_hg_xl_offset_mg_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  HG Accelerometer user offset correction values in mg.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Accelerometer user offset correction values in mg.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_xl_offset_mg_get(const stmdev_ctx_t *ctx,
                                        ism6hg256x_xl_offset_mg_t *val)
 {
@@ -507,22 +380,18 @@ int32_t ism6hg256x_hg_xl_offset_mg_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @brief  Perform reboot of the device.
-  *
-  * @param  ctx      read / write interface definitions
-  * @retval          0: reboot has been performed, -1: error
-  *
-  */
 int32_t ism6hg256x_reboot(const stmdev_ctx_t *ctx)
 {
   ism6hg256x_ctrl3_t ctrl3;
   int32_t ret;
+  /* configuration to restore after reboot */
+  ism6hg256x_data_rate_t xl;
+  ism6hg256x_data_rate_t gy;
+  ism6hg256x_hg_xl_data_rate_t hg_xl;
+  ism6hg256x_xl_mode_t xlm;
+  ism6hg256x_gy_mode_t gym;
+  uint8_t reg_out_en;
 
   if (ctx->mdelay == NULL)
   {
@@ -536,9 +405,26 @@ int32_t ism6hg256x_reboot(const stmdev_ctx_t *ctx)
     goto exit;
   }
 
+  /* Save current data rates */
+  ret = ism6hg256x_xl_data_rate_get(ctx, &xl);
+  ret += ism6hg256x_gy_data_rate_get(ctx, &gy);
+  ret += ism6hg256x_hg_xl_data_rate_get(ctx, &hg_xl, &reg_out_en);
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  /* Save XL/GY current modes */
+  ret = ism6hg256x_xl_mode_get(ctx, &xlm);
+  ret += ism6hg256x_gy_mode_get(ctx, &gym);
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
   /* 1. Set the low-g accelerometer, high-g accelerometer, and gyroscope in power-down mode */
-  ret = ism6hg256x_xl_data_rate_set(ctx, ISM6HG256X_ODR_OFF);
-  ret += ism6hg256x_gy_data_rate_set(ctx, ISM6HG256X_ODR_OFF);
+  ret = ism6hg256x_xl_setup(ctx, ISM6HG256X_ODR_OFF, ISM6HG256X_XL_HIGH_PERFORMANCE_MD);
+  ret += ism6hg256x_gy_setup(ctx, ISM6HG256X_ODR_OFF, ISM6HG256X_GY_HIGH_PERFORMANCE_MD);
   ret += ism6hg256x_hg_xl_data_rate_set(ctx, ISM6HG256X_HG_XL_ODR_OFF, 0);
   if (ret != 0)
   {
@@ -556,17 +442,16 @@ int32_t ism6hg256x_reboot(const stmdev_ctx_t *ctx)
   /* 3. Wait 30 ms. */
   ctx->mdelay(30);
 
+  /* Restore data rates */
+  ret = ism6hg256x_xl_setup(ctx, xl, xlm);
+  ret += ism6hg256x_gy_setup(ctx, gy, gym);
+  ret += ism6hg256x_hg_xl_data_rate_set(ctx, hg_xl, reg_out_en);
+
 exit:
   return ret;
 }
 
-/**
-  * @brief  Perform power-on-reset of the device.
-  *
-  * @param  ctx      read / write interface definitions
-  * @retval          0: power-on-reset has been performed, -1: error
-  *
-  */
+
 int32_t ism6hg256x_sw_por(const stmdev_ctx_t *ctx)
 {
   ism6hg256x_func_cfg_access_t func_cfg_access = {0};
@@ -593,13 +478,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Perform s/w reset of the device.
-  *
-  * @param  ctx      read / write interface definitions
-  * @retval          0: s/w reset has been performed, -1: error
-  *
-  */
+
 int32_t ism6hg256x_sw_reset(const stmdev_ctx_t *ctx)
 {
   ism6hg256x_ctrl3_t ctrl3 = {0};
@@ -613,8 +492,8 @@ int32_t ism6hg256x_sw_reset(const stmdev_ctx_t *ctx)
   }
 
   /* 1. Set the low-g accelerometer, high-g accelerometer, and gyroscope in power-down mode */
-  ret = ism6hg256x_xl_data_rate_set(ctx, ISM6HG256X_ODR_OFF);
-  ret += ism6hg256x_gy_data_rate_set(ctx, ISM6HG256X_ODR_OFF);
+  ret = ism6hg256x_xl_setup(ctx, ISM6HG256X_ODR_OFF, ISM6HG256X_XL_HIGH_PERFORMANCE_MD);
+  ret += ism6hg256x_gy_setup(ctx, ISM6HG256X_ODR_OFF, ISM6HG256X_GY_HIGH_PERFORMANCE_MD);
   ret += ism6hg256x_hg_xl_data_rate_set(ctx, ISM6HG256X_HG_XL_ODR_OFF, 0);
   if (ret != 0)
   {
@@ -643,14 +522,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Change memory bank.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      MAIN_MEM_BANK, EMBED_FUNC_MEM_BANK,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mem_bank_set(const stmdev_ctx_t *ctx, ism6hg256x_mem_bank_t val)
 {
   ism6hg256x_func_cfg_access_t func_cfg_access;
@@ -669,14 +541,7 @@ int32_t ism6hg256x_mem_bank_set(const stmdev_ctx_t *ctx, ism6hg256x_mem_bank_t v
   return ret;
 }
 
-/**
-  * @brief  Change memory bank.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      MAIN_MEM_BANK, SENSOR_HUB_MEM_BANK, EMBED_FUNC_MEM_BANK,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mem_bank_get(const stmdev_ctx_t *ctx, ism6hg256x_mem_bank_t *val)
 {
   ism6hg256x_func_cfg_access_t func_cfg_access;
@@ -690,15 +555,15 @@ int32_t ism6hg256x_mem_bank_get(const stmdev_ctx_t *ctx, ism6hg256x_mem_bank_t *
 
   switch ((func_cfg_access.shub_reg_access << 1) + func_cfg_access.emb_func_reg_access)
   {
-    case ISM6HG256X_MAIN_MEM_BANK:
+    case 0x00:
       *val = ISM6HG256X_MAIN_MEM_BANK;
       break;
 
-    case ISM6HG256X_EMBED_FUNC_MEM_BANK:
+    case 0x01:
       *val = ISM6HG256X_EMBED_FUNC_MEM_BANK;
       break;
 
-    case ISM6HG256X_SENSOR_HUB_MEM_BANK:
+    case 0x02:
       *val = ISM6HG256X_SENSOR_HUB_MEM_BANK;
       break;
 
@@ -710,14 +575,7 @@ int32_t ism6hg256x_mem_bank_get(const stmdev_ctx_t *ctx, ism6hg256x_mem_bank_t *
   return ret;
 }
 
-/**
-  * @brief  Device ID.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Device ID.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_device_id_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   int32_t ret;
@@ -727,14 +585,306 @@ int32_t ism6hg256x_device_id_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Accelerometer output data rate (ODR) selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_data_rate_t enum
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+int32_t ism6hg256x_xl_setup(
+  const stmdev_ctx_t *ctx,
+  ism6hg256x_data_rate_t xl_odr,
+  ism6hg256x_xl_mode_t xl_mode)
+{
+  int32_t ret;
+  ism6hg256x_ctrl1_t ctrl1;
+  ism6hg256x_ctrl2_t ctrl2;
+  ism6hg256x_haodr_cfg_t haodr;
+  uint8_t xl_ha = ((uint8_t) xl_odr >> 4) & 0xFU;
+  uint8_t both_on;
+
+  // Table 10 of AN6353
+  // 1.875 Hz allowed only in Low-power modes
+  if (xl_odr == ISM6HG256X_ODR_AT_1Hz875 &&
+      xl_mode != ISM6HG256X_XL_LOW_POWER_2_AVG_MD &&
+      xl_mode != ISM6HG256X_XL_LOW_POWER_4_AVG_MD &&
+      xl_mode != ISM6HG256X_XL_LOW_POWER_8_AVG_MD)
+  {
+    ret = -1;
+    goto exit;
+  }
+  // 7.5 Hz allowed only in normal or high-performance modes
+  else if (xl_odr == ISM6HG256X_ODR_AT_7Hz5 &&
+           xl_mode != ISM6HG256X_XL_NORMAL_MD && xl_mode != ISM6HG256X_XL_HIGH_PERFORMANCE_MD)
+  {
+    ret = -1;
+    goto exit;
+  }
+  // if odr_xl bits has 4th bit enabled, low-power modes are not allowed
+  else if (
+    // odr >= 480 and low-power and normal mode
+    ((uint8_t)xl_odr & 0x8) != 0 && ((uint8_t)xl_mode & 0x4) != 0 &&
+    (xl_mode != ISM6HG256X_XL_NORMAL_MD || // normal mode is not allowed for some data rates
+     xl_odr == ISM6HG256X_ODR_AT_3840Hz ||
+     xl_odr == ISM6HG256X_ODR_AT_7680Hz))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  // Section 3.5 of AN6353
+  if (xl_mode == ISM6HG256X_XL_ODR_TRIGGERED_MD &&
+      (xl_odr == ISM6HG256X_ODR_AT_1Hz875 ||
+       xl_odr == ISM6HG256X_ODR_AT_7Hz5 ||
+       xl_odr == ISM6HG256X_ODR_AT_7680Hz))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  // if odr is choosed as high-accuracy value, mode should also be set in HAODR mode
+  if ((xl_ha != 0 && xl_mode != ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD) ||
+      (xl_ha == 0 && xl_mode == ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  uint8_t buff[2];
+  ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL1, buff, 2);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_HAODR_CFG, (uint8_t *)&haodr, 1);
+
+  bytecpy((uint8_t *)&ctrl1, &buff[0]);
+  bytecpy((uint8_t *)&ctrl2, &buff[1]);
+
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  // cross-checking haodr mode
+  both_on = ctrl1.odr_xl != (uint8_t)ISM6HG256X_ODR_OFF &&
+            ctrl2.odr_g != (uint8_t)ISM6HG256X_ODR_OFF ? 1 : 0;
+
+  // if both on, then haodr_sel is a shared bit. Could be changed through haodr_set API
+  if (both_on == 1 && (xl_ha != haodr.haodr_sel))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  // if odr is choosed as an high-accuracy value, mode should be set in high-accuracy
+  if ((xl_ha != 0 && xl_mode != ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  // Switching (enable/disable) HAODR mode require that all sensors must be in power-down mode.
+  // Note: if both sensors are ON, ism6hg256x_haodr_set function must be used.
+  if (haodr.haodr_sel != xl_ha &&
+      ctrl1.op_mode_xl != (uint8_t)xl_mode && // check if mode switch is required
+      (xl_mode == ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD || // check if mode to set is HAODR
+       ctrl1.op_mode_xl == (uint8_t)
+       ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD)) // check if previous mode was HAODR
+  {
+    ret += ism6hg256x_haodr_set(ctx, xl_odr, xl_mode, (ism6hg256x_data_rate_t)ctrl2.odr_g,
+                                (ism6hg256x_gy_mode_t)ctrl2.op_mode_g);
+  }
+  else
+  {
+    // if HAODR switch is not required, just set ctrl1 settings
+    ctrl1.op_mode_xl = (uint8_t)xl_mode;
+    ctrl1.odr_xl = (uint8_t)xl_odr;
+    haodr.haodr_sel = xl_ha;
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL1, (uint8_t *)&ctrl1, 1);
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_HAODR_CFG, (uint8_t *)&haodr, 1);
+  }
+
+exit:
+  return ret;
+}
+
+
+int32_t ism6hg256x_gy_setup(
+  const stmdev_ctx_t *ctx,
+  ism6hg256x_data_rate_t gy_odr,
+  ism6hg256x_gy_mode_t gy_mode)
+{
+  int32_t ret;
+  ism6hg256x_ctrl1_t ctrl1;
+  ism6hg256x_ctrl2_t ctrl2;
+  ism6hg256x_haodr_cfg_t haodr;
+  uint8_t gy_ha = ((uint8_t) gy_odr >> 4) & 0xFU;
+  uint8_t both_on;
+
+  // Table 13 of AN6353
+  // 7.5Hz with HAODR mode enable, is already handled by the enum selection
+  if (((uint8_t)gy_odr & 0x8) != 0 && gy_mode == ISM6HG256X_GY_LOW_POWER_MD)
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  // Section 3.5 of AN6353
+  if (gy_mode == ISM6HG256X_GY_ODR_TRIGGERED_MD &&
+      (gy_odr == ISM6HG256X_ODR_AT_7Hz5 ||
+       gy_odr == ISM6HG256X_ODR_AT_7680Hz))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  // if odr is choosed as high-accuracy value, mode should also be set in HAODR mode
+  if ((gy_ha != 0 && gy_mode != ISM6HG256X_GY_HIGH_ACCURACY_ODR_MD) ||
+      (gy_ha == 0 && gy_mode == ISM6HG256X_GY_HIGH_ACCURACY_ODR_MD))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  uint8_t buff[2];
+  ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL1, buff, 2);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_HAODR_CFG, (uint8_t *)&haodr, 1);
+
+  bytecpy((uint8_t *)&ctrl1, &buff[0]);
+  bytecpy((uint8_t *)&ctrl2, &buff[1]);
+
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  // cross-checking haodr mode
+  both_on = ctrl1.odr_xl != (uint8_t)ISM6HG256X_ODR_OFF &&
+            ctrl2.odr_g != (uint8_t)ISM6HG256X_ODR_OFF ? 1 : 0;
+
+  // if both on, then haodr_sel is a shared bit
+  if (both_on == 1 && (gy_ha != haodr.haodr_sel))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  // Switching (enable/disable) HAODR mode require that all sensors must be in power-down mode.
+  // Note: ism6hg256x_haodr_set function should be called first.
+  if (haodr.haodr_sel != gy_ha &&
+      ctrl2.op_mode_g != (uint8_t)gy_mode && // check if mode switch is required (prev. != new)
+      (gy_mode == ISM6HG256X_GY_HIGH_ACCURACY_ODR_MD || // check if mode to set is HAODR
+       ctrl2.op_mode_g == (uint8_t)ISM6HG256X_GY_HIGH_ACCURACY_ODR_MD)) // check if previous mode was HAODR
+  {
+    ret += ism6hg256x_haodr_set(ctx, (ism6hg256x_data_rate_t)ctrl1.odr_xl,
+                                (ism6hg256x_xl_mode_t)ctrl1.op_mode_xl, gy_odr, gy_mode);
+  }
+  else
+  {
+    // if HAODR switch is not required, just set ctrl2 settings
+    ctrl2.op_mode_g = (uint8_t)gy_mode;
+    ctrl2.odr_g = (uint8_t)gy_odr;
+    haodr.haodr_sel = gy_ha;
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_HAODR_CFG, (uint8_t *)&haodr, 1);
+  }
+
+exit:
+  return ret;
+}
+
+
+int32_t ism6hg256x_haodr_set(
+  const stmdev_ctx_t *ctx,
+  ism6hg256x_data_rate_t xl_odr,
+  ism6hg256x_xl_mode_t xl_mode,
+  ism6hg256x_data_rate_t gy_odr,
+  ism6hg256x_gy_mode_t gy_mode)
+{
+  ism6hg256x_ctrl1_t ctrl1;
+  ism6hg256x_ctrl2_t ctrl2;
+  ism6hg256x_haodr_cfg_t haodr;
+  ism6hg256x_ctrl1_xl_hg_t ctrl1_xl_hg;
+  ism6hg256x_xl_mode_t prev_mode;
+  ism6hg256x_ctrl1_xl_hg_t ctrl1_xl_hg_prev;
+  ism6hg256x_ctrl_eis_t ctrl_eis_prev;
+  ism6hg256x_ctrl_eis_t ctrl_eis;
+  int32_t ret;
+
+  uint8_t xl_ha = (((uint8_t)xl_odr) >> 4) & 0xFU;
+  uint8_t gy_ha = (((uint8_t)gy_odr) >> 4) & 0xFU;
+  uint8_t both_on = xl_odr != ISM6HG256X_ODR_OFF && gy_odr != ISM6HG256X_ODR_OFF ? 1 : 0;
+
+  if (ctx->mdelay == NULL)
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  if (both_on == 1 && (xl_ha != gy_ha))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  ret = ism6hg256x_read_reg(ctx, ISM6HG256X_HAODR_CFG, (uint8_t *)&haodr, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL1, (uint8_t *)&ctrl1, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL1_XL_HG, (uint8_t *)&ctrl1_xl_hg, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL_EIS, (uint8_t *)&ctrl_eis, 1);
+
+  prev_mode = (ism6hg256x_xl_mode_t) ctrl1.op_mode_xl;
+  ctrl1_xl_hg_prev = ctrl1_xl_hg;
+  ctrl_eis_prev = ctrl_eis;
+
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  // Enabling/disabling HAODR mode require to have all sensors in power-down mode
+  ctrl1.odr_xl = (uint8_t)ISM6HG256X_ODR_OFF;
+  ctrl2.odr_g = (uint8_t)ISM6HG256X_ODR_OFF;
+  ctrl1_xl_hg.odr_xl_hg = (uint8_t)ISM6HG256X_HG_XL_ODR_OFF;
+  ctrl1_xl_hg.xl_hg_regout_en = 0;
+  ctrl_eis.odr_g_eis = (uint8_t)ISM6HG256X_EIS_ODR_OFF;
+  ret = ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL1, (uint8_t *)&ctrl1, 1);
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+  // avoid turning off if already off
+  if (ctrl1_xl_hg_prev.odr_xl_hg != (uint8_t)ISM6HG256X_HG_XL_ODR_OFF)
+  {
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL1_XL_HG, (uint8_t *)&ctrl1_xl_hg, 1);
+  }
+  if (ctrl_eis_prev.odr_g_eis != (uint8_t)ISM6HG256X_EIS_ODR_OFF)
+  {
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL_EIS, (uint8_t *)&ctrl_eis, 1);
+  }
+
+  // set HAODR
+  haodr.haodr_sel = xl_ha | gy_ha;
+  ctrl1.op_mode_xl = (uint8_t)xl_mode;
+  ctrl2.op_mode_g = (uint8_t)gy_mode;
+
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_HAODR_CFG, (uint8_t *)&haodr, 1);
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL1, (uint8_t *)&ctrl1, 1);
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+
+  if (prev_mode == ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD)
+  {
+    ctx->mdelay(1); // should be at least 500 us; AN6353, section 3.4
+  }
+
+  // set xl and gy data rates and restore high-g xl and eis to their previous data rates
+  ctrl1.odr_xl = (uint8_t)xl_odr;
+  ctrl2.odr_g = (uint8_t)gy_odr;
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL1, (uint8_t *)&ctrl1, 1);
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+  // if off, there is no need to turn them on
+  if (ctrl1_xl_hg_prev.odr_xl_hg != (uint8_t)ISM6HG256X_HG_XL_ODR_OFF)
+  {
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL1_XL_HG, (uint8_t *)&ctrl1_xl_hg_prev, 1);
+  }
+  if (ctrl_eis_prev.odr_g_eis != (uint8_t)ISM6HG256X_EIS_ODR_OFF)
+  {
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL_EIS, (uint8_t *)&ctrl_eis_prev, 1);
+  }
+
+exit:
+  return ret;
+
+}
+
 int32_t ism6hg256x_xl_data_rate_set(const stmdev_ctx_t *ctx,
                                     ism6hg256x_data_rate_t val)
 {
@@ -771,14 +921,7 @@ int32_t ism6hg256x_xl_data_rate_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer output data rate (ODR) selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_data_rate_t enum
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
                                     ism6hg256x_data_rate_t *val)
 {
@@ -798,19 +941,19 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl1.odr_xl)
   {
-    case ISM6HG256X_ODR_OFF:
+    case 0x00:
       *val = ISM6HG256X_ODR_OFF;
       break;
 
-    case ISM6HG256X_ODR_AT_1Hz875:
+    case 0x01:
       *val = ISM6HG256X_ODR_AT_1Hz875;
       break;
 
-    case ISM6HG256X_ODR_AT_7Hz5:
+    case 0x02:
       *val = ISM6HG256X_ODR_AT_7Hz5;
       break;
 
-    case ISM6HG256X_ODR_AT_15Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_15Hz:
       switch (sel)
       {
         default:
@@ -829,7 +972,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_30Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_30Hz:
       switch (sel)
       {
         default:
@@ -848,7 +991,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_60Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_60Hz:
       switch (sel)
       {
         default:
@@ -867,7 +1010,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_120Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_120Hz:
       switch (sel)
       {
         default:
@@ -886,7 +1029,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_240Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_240Hz:
       switch (sel)
       {
         default:
@@ -905,7 +1048,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_480Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_480Hz:
       switch (sel)
       {
         default:
@@ -924,7 +1067,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_960Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_960Hz:
       switch (sel)
       {
         default:
@@ -943,7 +1086,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_1920Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_1920Hz:
       switch (sel)
       {
         default:
@@ -962,7 +1105,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_3840Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_3840Hz:
       switch (sel)
       {
         default:
@@ -981,7 +1124,7 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_7680Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_7680Hz:
       switch (sel)
       {
         default:
@@ -1008,42 +1151,51 @@ int32_t ism6hg256x_xl_data_rate_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  HG Accelerometer output data rate (ODR) selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_hg_xl_data_rate_t enum
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_xl_data_rate_set(const stmdev_ctx_t *ctx,
                                        ism6hg256x_hg_xl_data_rate_t val,
                                        uint8_t reg_out_en)
 {
+  ism6hg256x_ctrl1_t ctrl1;
+  ism6hg256x_ctrl2_t ctrl2;
   ism6hg256x_ctrl1_xl_hg_t ctrl1_xl_hg;
   int32_t ret;
 
-  ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL1_XL_HG, (uint8_t *)&ctrl1_xl_hg, 1);
+  ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL1, (uint8_t *)&ctrl1, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL1_XL_HG, (uint8_t *)&ctrl1_xl_hg, 1);
   if (ret != 0)
   {
-    return ret;
+    goto exit;
+  }
+
+  if (val != ISM6HG256X_HG_XL_ODR_OFF && ctrl1.odr_xl != (uint8_t)ISM6HG256X_ODR_OFF &&
+      ctrl1.op_mode_xl != (uint8_t)ISM6HG256X_XL_HIGH_PERFORMANCE_MD &&
+      ctrl1.op_mode_xl != (uint8_t)ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD)
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  // if xl or gy are ON in odr triggered mode, high-g xl cannot be turned on
+  if ((ctrl1.odr_xl != (uint8_t)ISM6HG256X_ODR_OFF &&
+       ctrl1.op_mode_xl == (uint8_t)ISM6HG256X_XL_ODR_TRIGGERED_MD) ||
+      (ctrl2.odr_g != (uint8_t)ISM6HG256X_ODR_OFF &&
+       ctrl2.op_mode_g == (uint8_t)ISM6HG256X_GY_ODR_TRIGGERED_MD))
+  {
+    ret = -1;
+    goto exit;
   }
 
   ctrl1_xl_hg.odr_xl_hg = (uint8_t)val & 0x07U;
   ctrl1_xl_hg.xl_hg_regout_en = reg_out_en & 0x1U;
   ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL1_XL_HG, (uint8_t *)&ctrl1_xl_hg, 1);
 
+exit:
   return ret;
 }
 
-/**
-  * @brief  Accelerometer output data rate (ODR) selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_hg_xl_data_rate_t enum
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_xl_data_rate_get(const stmdev_ctx_t *ctx,
                                        ism6hg256x_hg_xl_data_rate_t *val,
                                        uint8_t *reg_out_en)
@@ -1061,27 +1213,27 @@ int32_t ism6hg256x_hg_xl_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl1_xl_hg.odr_xl_hg)
   {
-    case ISM6HG256X_HG_XL_ODR_OFF:
+    case 0x00:
       *val = ISM6HG256X_HG_XL_ODR_OFF;
       break;
 
-    case ISM6HG256X_HG_XL_ODR_AT_480Hz:
+    case 0x03:
       *val = ISM6HG256X_HG_XL_ODR_AT_480Hz;
       break;
 
-    case ISM6HG256X_HG_XL_ODR_AT_960Hz:
+    case 0x04:
       *val = ISM6HG256X_HG_XL_ODR_AT_960Hz;
       break;
 
-    case ISM6HG256X_HG_XL_ODR_AT_1920Hz:
+    case 0x05:
       *val = ISM6HG256X_HG_XL_ODR_AT_1920Hz;
       break;
 
-    case ISM6HG256X_HG_XL_ODR_AT_3840Hz:
+    case 0x06:
       *val = ISM6HG256X_HG_XL_ODR_AT_3840Hz;
       break;
 
-    case ISM6HG256X_HG_XL_ODR_AT_7680Hz:
+    case 0x07:
       *val = ISM6HG256X_HG_XL_ODR_AT_7680Hz;
       break;
 
@@ -1093,14 +1245,6 @@ int32_t ism6hg256x_hg_xl_data_rate_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer operating mode selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XL_HIGH_PERFORMANCE_MD, XL_HIGH_ACCURACY_ODR_MD, XL_LOW_POWER_2_AVG_MD, XL_LOW_POWER_4_AVG_MD, XL_LOW_POWER_8_AVG_MD, XL_NORMAL_MD,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_xl_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_xl_mode_t val)
 {
   ism6hg256x_ctrl1_t ctrl1;
@@ -1117,14 +1261,7 @@ int32_t ism6hg256x_xl_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_xl_mode_t val
   return ret;
 }
 
-/**
-  * @brief  Accelerometer operating mode selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XL_HIGH_PERFORMANCE_MD, XL_HIGH_ACCURACY_ODR_MD, XL_LOW_POWER_2_AVG_MD, XL_LOW_POWER_4_AVG_MD, XL_LOW_POWER_8_AVG_MD, XL_NORMAL_MD,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_xl_mode_t *val)
 {
   ism6hg256x_ctrl1_t ctrl1;
@@ -1138,31 +1275,31 @@ int32_t ism6hg256x_xl_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_xl_mode_t *va
 
   switch (ctrl1.op_mode_xl)
   {
-    case ISM6HG256X_XL_HIGH_PERFORMANCE_MD:
+    case 0x00:
       *val = ISM6HG256X_XL_HIGH_PERFORMANCE_MD;
       break;
 
-    case ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD:
+    case 0x01:
       *val = ISM6HG256X_XL_HIGH_ACCURACY_ODR_MD;
       break;
 
-    case ISM6HG256X_XL_ODR_TRIGGERED_MD:
+    case 0x03:
       *val = ISM6HG256X_XL_ODR_TRIGGERED_MD;
       break;
 
-    case ISM6HG256X_XL_LOW_POWER_2_AVG_MD:
+    case 0x04:
       *val = ISM6HG256X_XL_LOW_POWER_2_AVG_MD;
       break;
 
-    case ISM6HG256X_XL_LOW_POWER_4_AVG_MD:
+    case 0x05:
       *val = ISM6HG256X_XL_LOW_POWER_4_AVG_MD;
       break;
 
-    case ISM6HG256X_XL_LOW_POWER_8_AVG_MD:
+    case 0x06:
       *val = ISM6HG256X_XL_LOW_POWER_8_AVG_MD;
       break;
 
-    case ISM6HG256X_XL_NORMAL_MD:
+    case 0x07:
       *val = ISM6HG256X_XL_NORMAL_MD;
       break;
 
@@ -1217,14 +1354,7 @@ int32_t ism6hg256x_gy_data_rate_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope output data rate (ODR) selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_data_rate_t enum
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
                                     ism6hg256x_data_rate_t *val)
 {
@@ -1244,19 +1374,19 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl2.odr_g)
   {
-    case ISM6HG256X_ODR_OFF:
+    case 0x00:
       *val = ISM6HG256X_ODR_OFF;
       break;
 
-    case ISM6HG256X_ODR_AT_1Hz875:
+    case 0x01:
       *val = ISM6HG256X_ODR_AT_1Hz875;
       break;
 
-    case ISM6HG256X_ODR_AT_7Hz5:
+    case 0x02:
       *val = ISM6HG256X_ODR_AT_7Hz5;
       break;
 
-    case ISM6HG256X_ODR_AT_15Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_15Hz:
       switch (sel)
       {
         default:
@@ -1275,7 +1405,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_30Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_30Hz:
       switch (sel)
       {
         default:
@@ -1294,7 +1424,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_60Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_60Hz:
       switch (sel)
       {
         default:
@@ -1313,7 +1443,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_120Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_120Hz:
       switch (sel)
       {
         default:
@@ -1332,7 +1462,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_240Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_240Hz:
       switch (sel)
       {
         default:
@@ -1351,7 +1481,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_480Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_480Hz:
       switch (sel)
       {
         default:
@@ -1370,7 +1500,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_960Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_960Hz:
       switch (sel)
       {
         default:
@@ -1389,7 +1519,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_1920Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_1920Hz:
       switch (sel)
       {
         default:
@@ -1408,7 +1538,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_3840Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_3840Hz:
       switch (sel)
       {
         default:
@@ -1427,7 +1557,7 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
       }
       break;
 
-    case ISM6HG256X_ODR_AT_7680Hz:
+    case (uint8_t)ISM6HG256X_ODR_AT_7680Hz:
       switch (sel)
       {
         default:
@@ -1455,14 +1585,6 @@ int32_t ism6hg256x_gy_data_rate_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope operating mode selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GY_HIGH_PERFORMANCE_MD, GY_HIGH_ACCURACY_ODR_MD, GY_SLEEP_MD, GY_LOW_POWER_MD,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_gy_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_gy_mode_t val)
 {
   ism6hg256x_ctrl2_t ctrl2;
@@ -1478,14 +1600,7 @@ int32_t ism6hg256x_gy_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_gy_mode_t val
   return ret;
 }
 
-/**
-  * @brief  Gyroscope operating mode selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GY_HIGH_PERFORMANCE_MD, GY_HIGH_ACCURACY_ODR_MD, GY_SLEEP_MD, GY_LOW_POWER_MD,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_gy_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_gy_mode_t *val)
 {
   ism6hg256x_ctrl2_t ctrl2;
@@ -1499,23 +1614,23 @@ int32_t ism6hg256x_gy_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_gy_mode_t *va
 
   switch (ctrl2.op_mode_g)
   {
-    case ISM6HG256X_GY_HIGH_PERFORMANCE_MD:
+    case 0x00:
       *val = ISM6HG256X_GY_HIGH_PERFORMANCE_MD;
       break;
 
-    case ISM6HG256X_GY_HIGH_ACCURACY_ODR_MD:
+    case 0x01:
       *val = ISM6HG256X_GY_HIGH_ACCURACY_ODR_MD;
       break;
 
-    case ISM6HG256X_GY_ODR_TRIGGERED_MD:
+    case 0x03:
       *val = ISM6HG256X_GY_ODR_TRIGGERED_MD;
       break;
 
-    case ISM6HG256X_GY_SLEEP_MD:
+    case 0x04:
       *val = ISM6HG256X_GY_SLEEP_MD;
       break;
 
-    case ISM6HG256X_GY_LOW_POWER_MD:
+    case 0x05:
       *val = ISM6HG256X_GY_LOW_POWER_MD;
       break;
 
@@ -1527,14 +1642,7 @@ int32_t ism6hg256x_gy_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_gy_mode_t *va
   return ret;
 }
 
-/**
-  * @brief  Register address automatically incremented during a multiple byte access with a serial interface (enable by default).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Register address automatically incremented during a multiple byte access with a serial interface (enable by default).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_auto_increment_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl3_t ctrl3;
@@ -1550,14 +1658,6 @@ int32_t ism6hg256x_auto_increment_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Register address automatically incremented during a multiple byte access with a serial interface (enable by default).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Register address automatically incremented during a multiple byte access with a serial interface (enable by default).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_auto_increment_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl3_t ctrl3;
@@ -1574,14 +1674,7 @@ int32_t ism6hg256x_auto_increment_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Block Data Update (BDU): output registers are not updated until LSB and MSB have been read). [set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Block Data Update (BDU): output registers are not updated until LSB and MSB have been read).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_block_data_update_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl3_t ctrl3;
@@ -1598,14 +1691,6 @@ int32_t ism6hg256x_block_data_update_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Block Data Update (BDU): output registers are not updated until LSB and MSB have been read). [get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Block Data Update (BDU): output registers are not updated until LSB and MSB have been read).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_block_data_update_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl3_t ctrl3;
@@ -1622,14 +1707,7 @@ int32_t ism6hg256x_block_data_update_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Configure ODR trigger. [set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      number of data in the reference period.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_odr_trig_cfg_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_odr_trig_cfg_t odr_trig;
@@ -1651,14 +1729,7 @@ int32_t ism6hg256x_odr_trig_cfg_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Configure ODR trigger. [get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      number of data in the reference period.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_odr_trig_cfg_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_odr_trig_cfg_t odr_trig;
@@ -1674,14 +1745,7 @@ int32_t ism6hg256x_odr_trig_cfg_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Enables pulsed data-ready mode (~75 us).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      DRDY_LATCHED, DRDY_PULSED,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_data_ready_mode_set(const stmdev_ctx_t *ctx,
                                        ism6hg256x_data_ready_mode_t val)
 {
@@ -1699,14 +1763,7 @@ int32_t ism6hg256x_data_ready_mode_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enables pulsed data-ready mode (~75 us).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      DRDY_LATCHED, DRDY_PULSED,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_data_ready_mode_get(const stmdev_ctx_t *ctx,
                                        ism6hg256x_data_ready_mode_t *val)
 {
@@ -1721,11 +1778,11 @@ int32_t ism6hg256x_data_ready_mode_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl4.drdy_pulsed)
   {
-    case ISM6HG256X_DRDY_LATCHED:
+    case 0x00:
       *val = ISM6HG256X_DRDY_LATCHED;
       break;
 
-    case ISM6HG256X_DRDY_PULSED:
+    case 0x01:
       *val = ISM6HG256X_DRDY_PULSED;
       break;
 
@@ -1737,14 +1794,7 @@ int32_t ism6hg256x_data_ready_mode_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enables interrupt.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      enable/disable, latched/pulsed
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_interrupt_enable_set(const stmdev_ctx_t *ctx,
                                         ism6hg256x_interrupt_mode_t val)
 {
@@ -1773,14 +1823,7 @@ int32_t ism6hg256x_interrupt_enable_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enables latched interrupt mode.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      enable/disable, latched/pulsed
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_interrupt_enable_get(const stmdev_ctx_t *ctx,
                                         ism6hg256x_interrupt_mode_t *val)
 {
@@ -1801,39 +1844,46 @@ int32_t ism6hg256x_interrupt_enable_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope full-scale selection[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      250dps, 500dps, 1000dps, 2000dps, 4000dps,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_gy_full_scale_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_gy_full_scale_t val)
 {
+  ism6hg256x_ctrl2_t ctrl2;
+  ism6hg256x_ctrl2_t prev_ctrl2;
   ism6hg256x_ctrl6_t ctrl6;
   int32_t ret;
 
   ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL6, (uint8_t *)&ctrl6, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+  prev_ctrl2 = ctrl2;
 
-  if (ret == 0)
+  if (ret != 0)
   {
-    ctrl6.fs_g = (uint8_t)val & 0xfu;
-    ret = ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL6, (uint8_t *)&ctrl6, 1);
+    goto exit;
   }
 
+  // For the correct operation of the device, the user must set a
+  // configuration from 001 to 101 when the gyroscope is in power-down mode.
+  if (ctrl2.odr_g != ISM6HG256X_ODR_OFF)
+  {
+    ctrl2.odr_g = ISM6HG256X_ODR_OFF;
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+  }
+
+  ctrl6.fs_g = (uint8_t)val & 0xfu;
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL6, (uint8_t *)&ctrl6, 1);
+
+  // restore previous odr set
+  if (prev_ctrl2.odr_g != ISM6HG256X_ODR_OFF)
+  {
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&prev_ctrl2, 1);
+  }
+
+exit:
   return ret;
 }
 
-/**
-  * @brief  Gyroscope full-scale selection[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      250dps, 500dps, 1000dps, 2000dps, 4000dps,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_gy_full_scale_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_gy_full_scale_t *val)
 {
@@ -1848,23 +1898,23 @@ int32_t ism6hg256x_gy_full_scale_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl6.fs_g)
   {
-    case ISM6HG256X_250dps:
+    case 0x01:
       *val = ISM6HG256X_250dps;
       break;
 
-    case ISM6HG256X_500dps:
+    case 0x02:
       *val = ISM6HG256X_500dps;
       break;
 
-    case ISM6HG256X_1000dps:
+    case 0x03:
       *val = ISM6HG256X_1000dps;
       break;
 
-    case ISM6HG256X_2000dps:
+    case 0x04:
       *val = ISM6HG256X_2000dps;
       break;
 
-    case ISM6HG256X_4000dps:
+    case 0x05:
       *val = ISM6HG256X_4000dps;
       break;
 
@@ -1876,14 +1926,7 @@ int32_t ism6hg256x_gy_full_scale_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer full-scale selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      2g, 4g, 8g, 16g,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_full_scale_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_xl_full_scale_t val)
 {
@@ -1901,14 +1944,7 @@ int32_t ism6hg256x_xl_full_scale_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer full-scale selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      2g, 4g, 8g, 16g,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_full_scale_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_xl_full_scale_t *val)
 {
@@ -1923,19 +1959,19 @@ int32_t ism6hg256x_xl_full_scale_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl8.fs_xl)
   {
-    case ISM6HG256X_2g:
+    case 0x00:
       *val = ISM6HG256X_2g;
       break;
 
-    case ISM6HG256X_4g:
+    case 0x01:
       *val = ISM6HG256X_4g;
       break;
 
-    case ISM6HG256X_8g:
+    case 0x02:
       *val = ISM6HG256X_8g;
       break;
 
-    case ISM6HG256X_16g:
+    case 0x03:
       *val = ISM6HG256X_16g;
       break;
 
@@ -1947,14 +1983,7 @@ int32_t ism6hg256x_xl_full_scale_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer HG full-scale selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_hg_xl_full_scale_t
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_xl_full_scale_set(const stmdev_ctx_t *ctx,
                                         ism6hg256x_hg_xl_full_scale_t val)
 {
@@ -1972,14 +2001,7 @@ int32_t ism6hg256x_hg_xl_full_scale_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer HG full-scale selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_hg_xl_full_scale_t
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_xl_full_scale_get(const stmdev_ctx_t *ctx,
                                         ism6hg256x_hg_xl_full_scale_t *val)
 {
@@ -1994,19 +2016,19 @@ int32_t ism6hg256x_hg_xl_full_scale_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl1.fs_xl_hg)
   {
-    case ISM6HG256X_32g:
+    case 0x00:
       *val = ISM6HG256X_32g;
       break;
 
-    case ISM6HG256X_64g:
+    case 0x01:
       *val = ISM6HG256X_64g;
       break;
 
-    case ISM6HG256X_128g:
+    case 0x02:
       *val = ISM6HG256X_128g;
       break;
 
-    case ISM6HG256X_256g:
+    case 0x03:
       *val = ISM6HG256X_256g;
       break;
 
@@ -2018,14 +2040,7 @@ int32_t ism6hg256x_hg_xl_full_scale_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer self-test selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ST_DISABLE, ST_POSITIVE, ST_NEGATIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_self_test_set(const stmdev_ctx_t *ctx, ism6hg256x_self_test_t val)
 {
   ism6hg256x_ctrl10_t ctrl10;
@@ -2042,14 +2057,7 @@ int32_t ism6hg256x_xl_self_test_set(const stmdev_ctx_t *ctx, ism6hg256x_self_tes
   return ret;
 }
 
-/**
-  * @brief  Accelerometer self-test selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ST_DISABLE, ST_POSITIVE, ST_NEGATIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_test_t *val)
 {
   ism6hg256x_ctrl10_t ctrl10;
@@ -2063,15 +2071,15 @@ int32_t ism6hg256x_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_tes
 
   switch (ctrl10.st_xl)
   {
-    case ISM6HG256X_ST_DISABLE:
+    case 0x00:
       *val = ISM6HG256X_ST_DISABLE;
       break;
 
-    case ISM6HG256X_ST_POSITIVE:
+    case 0x01:
       *val = ISM6HG256X_ST_POSITIVE;
       break;
 
-    case ISM6HG256X_ST_NEGATIVE:
+    case 0x02:
       *val = ISM6HG256X_ST_NEGATIVE;
       break;
 
@@ -2083,14 +2091,7 @@ int32_t ism6hg256x_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_tes
   return ret;
 }
 
-/**
-  * @brief  Gyroscope self-test selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ST_DISABLE, ST_POSITIVE, ST_NEGATIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_gy_self_test_set(const stmdev_ctx_t *ctx, ism6hg256x_self_test_t val)
 {
   ism6hg256x_ctrl10_t ctrl10;
@@ -2107,14 +2108,7 @@ int32_t ism6hg256x_gy_self_test_set(const stmdev_ctx_t *ctx, ism6hg256x_self_tes
   return ret;
 }
 
-/**
-  * @brief  Gyroscope self-test selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ST_DISABLE, ST_POSITIVE, ST_NEGATIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_gy_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_test_t *val)
 {
   ism6hg256x_ctrl10_t ctrl10;
@@ -2128,15 +2122,15 @@ int32_t ism6hg256x_gy_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_tes
 
   switch (ctrl10.st_g)
   {
-    case ISM6HG256X_ST_DISABLE:
+    case 0x00:
       *val = ISM6HG256X_ST_DISABLE;
       break;
 
-    case ISM6HG256X_ST_POSITIVE:
+    case 0x01:
       *val = ISM6HG256X_ST_POSITIVE;
       break;
 
-    case ISM6HG256X_ST_NEGATIVE:
+    case 0x02:
       *val = ISM6HG256X_ST_NEGATIVE;
       break;
 
@@ -2148,14 +2142,7 @@ int32_t ism6hg256x_gy_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_tes
   return ret;
 }
 
-/**
-  * @brief  HG XL self-test selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ST_DISABLE, ST_POSITIVE, ST_NEGATIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_xl_self_test_set(const stmdev_ctx_t *ctx, ism6hg256x_self_test_t val)
 {
   ism6hg256x_ctrl2_xl_hg_t ctrl2_xl_hg;
@@ -2172,14 +2159,7 @@ int32_t ism6hg256x_hg_xl_self_test_set(const stmdev_ctx_t *ctx, ism6hg256x_self_
   return ret;
 }
 
-/**
-  * @brief  HG XL self-test selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ST_DISABLE, ST_POSITIVE, ST_NEGATIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_test_t *val)
 {
   ism6hg256x_ctrl2_xl_hg_t ctrl2_xl_hg;
@@ -2193,15 +2173,15 @@ int32_t ism6hg256x_hg_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_
 
   switch (ctrl2_xl_hg.xl_hg_st)
   {
-    case ISM6HG256X_ST_DISABLE:
+    case 0x00:
       *val = ISM6HG256X_ST_DISABLE;
       break;
 
-    case ISM6HG256X_ST_POSITIVE:
+    case 0x01:
       *val = ISM6HG256X_ST_POSITIVE;
       break;
 
-    case ISM6HG256X_ST_NEGATIVE:
+    case 0x02:
       *val = ISM6HG256X_ST_NEGATIVE;
       break;
 
@@ -2213,14 +2193,6 @@ int32_t ism6hg256x_hg_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_
   return ret;
 }
 
-/**
-  * @brief  IF2 Accelerometer self-test selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ST_DISABLE, ST_POSITIVE, ST_NEGATIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ois_xl_self_test_set(const stmdev_ctx_t *ctx, ism6hg256x_self_test_t val)
 {
   ism6hg256x_if2_int_ois_t if2_int_ois;
@@ -2237,14 +2209,7 @@ int32_t ism6hg256x_ois_xl_self_test_set(const stmdev_ctx_t *ctx, ism6hg256x_self
   return ret;
 }
 
-/**
-  * @brief  IF2 Accelerometer self-test selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ST_DISABLE, ST_POSITIVE, ST_NEGATIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self_test_t *val)
 {
   ism6hg256x_if2_int_ois_t if2_int_ois;
@@ -2258,15 +2223,15 @@ int32_t ism6hg256x_ois_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self
 
   switch (if2_int_ois.st_xl_ois)
   {
-    case ISM6HG256X_ST_DISABLE:
+    case 0x00:
       *val = ISM6HG256X_ST_DISABLE;
       break;
 
-    case ISM6HG256X_ST_POSITIVE:
+    case 0x01:
       *val = ISM6HG256X_ST_POSITIVE;
       break;
 
-    case ISM6HG256X_ST_NEGATIVE:
+    case 0x02:
       *val = ISM6HG256X_ST_NEGATIVE;
       break;
 
@@ -2278,14 +2243,7 @@ int32_t ism6hg256x_ois_xl_self_test_get(const stmdev_ctx_t *ctx, ism6hg256x_self
   return ret;
 }
 
-/**
-  * @brief  IF2 Accelerometer self-test selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GY_ST_DISABLE, GY_ST_POSITIVE, GY_ST_NEGATIVE, ISM6HG256X_OIS_GY_ST_CLAMP_POS, ISM6HG256X_OIS_GY_ST_CLAMP_NEG
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_gy_self_test_set(const stmdev_ctx_t *ctx,
                                         ism6hg256x_ois_gy_self_test_t val)
 {
@@ -2304,14 +2262,7 @@ int32_t ism6hg256x_ois_gy_self_test_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  IF2 Accelerometer self-test selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GY_ST_DISABLE, GY_ST_POSITIVE, GY_ST_NEGATIVE, ISM6HG256X_OIS_GY_ST_CLAMP_POS, ISM6HG256X_OIS_GY_ST_CLAMP_NEG
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_gy_self_test_get(const stmdev_ctx_t *ctx,
                                         ism6hg256x_ois_gy_self_test_t *val)
 {
@@ -2326,16 +2277,16 @@ int32_t ism6hg256x_ois_gy_self_test_get(const stmdev_ctx_t *ctx,
 
   switch (if2_int_ois.st_g_ois)
   {
-    case ISM6HG256X_OIS_GY_ST_DISABLE:
+    case 0x00:
       *val = ISM6HG256X_OIS_GY_ST_DISABLE;
       break;
 
-    case ISM6HG256X_OIS_GY_ST_POSITIVE:
+    case 0x01:
       *val = (if2_int_ois.st_ois_clampdis == 1U) ? ISM6HG256X_OIS_GY_ST_CLAMP_POS :
              ISM6HG256X_OIS_GY_ST_POSITIVE;
       break;
 
-    case ISM6HG256X_OIS_GY_ST_NEGATIVE:
+    case 0x02:
       *val = (if2_int_ois.st_ois_clampdis == 1U) ? ISM6HG256X_OIS_GY_ST_CLAMP_NEG :
              ISM6HG256X_OIS_GY_ST_NEGATIVE;
       break;
@@ -2348,27 +2299,7 @@ int32_t ism6hg256x_ois_gy_self_test_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup   High-g
-  * @brief      This section groups all the functions that manage
-  *             High-g
-  * @{
-  *
-  */
-
-/**
-  * @brief  High-g event configuration.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_hg_wake_up_cfg_t structure
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_hg_wake_up_cfg_set(const stmdev_ctx_t *ctx,
                                       ism6hg256x_hg_wake_up_cfg_t val)
 {
@@ -2392,14 +2323,7 @@ int32_t ism6hg256x_hg_wake_up_cfg_set(const stmdev_ctx_t *ctx,
   return ism6hg256x_write_reg(ctx, ISM6HG256X_HG_FUNCTIONS_ENABLE, reg, 2);
 }
 
-/**
-  * @brief  High-g event configuration.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_hg_wake_up_cfg_t structure
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_wake_up_cfg_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_hg_wake_up_cfg_t *val)
 {
@@ -2423,14 +2347,7 @@ int32_t ism6hg256x_hg_wake_up_cfg_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
- * @brief   High-g wake-up interrupt configuration[set]
- *
- * @param  ctx    Read / write interface definitions.(ptr)
- * @param  val    ism6hg256x_hg_wu_interrupt_cfg_t.
- * @retval        Interface status (MANDATORY: return 0 -> no Error).
- *
- */
+
 int32_t ism6hg256x_hg_wu_interrupt_cfg_set(const stmdev_ctx_t *ctx,
                                            ism6hg256x_hg_wu_interrupt_cfg_t val)
 {
@@ -2450,14 +2367,7 @@ int32_t ism6hg256x_hg_wu_interrupt_cfg_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
- * @brief   High-g wake-up interrupt configuration[get]
- *
- * @param  ctx    Read / write interface definitions.(ptr)
- * @param  val    ism6hg256x_hg_wu_interrupt_cfg_t.
- * @retval        Interface status (MANDATORY: return 0 -> no Error).
- *
- */
+
 int32_t ism6hg256x_hg_wu_interrupt_cfg_get(const stmdev_ctx_t *ctx,
                                            ism6hg256x_hg_wu_interrupt_cfg_t *val)
 {
@@ -2476,14 +2386,7 @@ int32_t ism6hg256x_hg_wu_interrupt_cfg_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
- * @brief   Emable/disable user offset data correction driving to hg embedded functions[set]
- *
- * @param  ctx    Read / write interface definitions.(ptr)
- * @param  val    0: disable, 1: enable
- * @retval        Interface status (MANDATORY: return 0 -> no Error).
- *
- */
+
 int32_t ism6hg256x_hg_emb_usr_off_correction_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_cfg_t emb_func_cfg;
@@ -2500,14 +2403,7 @@ int32_t ism6hg256x_hg_emb_usr_off_correction_set(const stmdev_ctx_t *ctx, uint8_
   return ret;
 }
 
-/**
- * @brief   Emable/disable user offset data correction driving to hg embedded functions[get]
- *
- * @param  ctx    Read / write interface definitions.(ptr)
- * @param  val    0: disable, 1: enable
- * @retval        Interface status (MANDATORY: return 0 -> no Error).
- *
- */
+
 int32_t ism6hg256x_hg_emb_usr_off_correction_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_cfg_t emb_func_cfg;
@@ -2524,14 +2420,7 @@ int32_t ism6hg256x_hg_emb_usr_off_correction_get(const stmdev_ctx_t *ctx, uint8_
   return ret;
 }
 
-/**
- * @brief   Emable/disable user offset data correction driving to hg wake-up[set]
- *
- * @param  ctx    Read / write interface definitions.(ptr)
- * @param  val    0: disable, 1: enable
- * @retval        Interface status (MANDATORY: return 0 -> no Error).
- *
- */
+
 int32_t ism6hg256x_hg_wu_usr_off_correction_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl2_xl_hg_t ctrl2_xl_hg;
@@ -2548,14 +2437,7 @@ int32_t ism6hg256x_hg_wu_usr_off_correction_set(const stmdev_ctx_t *ctx, uint8_t
   return ret;
 }
 
-/**
- * @brief   Emable/disable user offset data correction driving to hg wake-up[get]
- *
- * @param  ctx    Read / write interface definitions.(ptr)
- * @param  val    0: disable, 1: enable
- * @retval        Interface status (MANDATORY: return 0 -> no Error).
- *
- */
+
 int32_t ism6hg256x_hg_wu_usr_off_correction_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl2_xl_hg_t ctrl2_xl_hg;
@@ -2572,14 +2454,7 @@ int32_t ism6hg256x_hg_wu_usr_off_correction_get(const stmdev_ctx_t *ctx, uint8_t
   return ret;
 }
 
-/**
-  * @brief   High-g event handling[get]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    High-g event.
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_hg_event_get(const stmdev_ctx_t *ctx, ism6hg256x_hg_event_t *val)
 {
   ism6hg256x_all_int_src_t          int_src;
@@ -2615,40 +2490,13 @@ int32_t ism6hg256x_hg_event_get(const stmdev_ctx_t *ctx, ism6hg256x_hg_event_t *
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup   interrupt_pins
-  * @brief      This section groups all the functions that manage
-  *             interrupt pins
-  * @{
-  *
-  */
-
-/**
-  * @brief   Select the signals that need to be routed on int1 pad.[set]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals to route on int1 pin.
-  *                (xl/g drdy, fifo, 6d/tap/wu/ff/sleep_change/cnt_bdr)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
 int32_t ism6hg256x_pin_int1_route_set(const stmdev_ctx_t *ctx,
-                                      ism6hg256x_pin_int_route_t *val)
+                                      const ism6hg256x_pin_int_route_t *val)
 {
   ism6hg256x_int1_ctrl_t           int1_ctrl;
   ism6hg256x_md1_cfg_t             md1_cfg;
   int32_t ret;
-
-  /* not available on INT1 */
-  if (val->drdy_temp == 1)
-  {
-    return -1;
-  }
 
   ret = ism6hg256x_read_reg(ctx, ISM6HG256X_INT1_CTRL, (uint8_t *)&int1_ctrl, 1);
   if (ret != 0)
@@ -2688,15 +2536,7 @@ int32_t ism6hg256x_pin_int1_route_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Report the signals that are routed on int1 pad.[get]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals that are routed on int1 pin.(ptr)
-  *                (xl/g drdy, fifo, 6d/tap/wu/ff/sleep_change/cnt_bdr)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int1_route_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_pin_int_route_t *val)
 {
@@ -2734,17 +2574,9 @@ int32_t ism6hg256x_pin_int1_route_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief   Select the signals that need to be routed on int2 pad.[set]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals to route on int1 pin.
-  *                (xl/g drdy, fifo, 6d/tap/wu/ff/sleep_change/cnt_bdr)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int2_route_set(const stmdev_ctx_t *ctx,
-                                      ism6hg256x_pin_int_route_t *val)
+                                      const ism6hg256x_pin_int_route_t *val)
 {
   ism6hg256x_int2_ctrl_t           int2_ctrl;
   ism6hg256x_ctrl4_t               ctrl4;
@@ -2803,15 +2635,7 @@ int32_t ism6hg256x_pin_int2_route_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Report the signals that are routed on int2 pad.[get]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals that are routed on int1 pin.(ptr)
-  *                (xl/g drdy, fifo, 6d/tap/wu/ff/sleep_change/cnt_bdr)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int2_route_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_pin_int_route_t *val)
 {
@@ -2860,17 +2684,9 @@ int32_t ism6hg256x_pin_int2_route_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief   Select the signals that need to be routed on int1 pad.[set]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals to route on int1 pin.
-  *                (HG events only)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int1_route_hg_set(const stmdev_ctx_t *ctx,
-                                         ism6hg256x_pin_int_route_t *val)
+                                         const ism6hg256x_pin_int_route_t *val)
 {
   ism6hg256x_ctrl7_t               ctrl7;
   ism6hg256x_hg_functions_enable_t hg_func;
@@ -2911,15 +2727,7 @@ int32_t ism6hg256x_pin_int1_route_hg_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Report the signals that are routed on int1 pad.[get]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals that are routed on int1 pin.(ptr)
-  *                (HG events only)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int1_route_hg_get(const stmdev_ctx_t *ctx,
                                          ism6hg256x_pin_int_route_t *val)
 {
@@ -2955,17 +2763,9 @@ int32_t ism6hg256x_pin_int1_route_hg_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief   Select the signals that need to be routed on int2 pad.[set]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals to route on int2 pin.
-  *                (HG events only)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int2_route_hg_set(const stmdev_ctx_t *ctx,
-                                         ism6hg256x_pin_int_route_t *val)
+                                         const ism6hg256x_pin_int_route_t *val)
 {
   ism6hg256x_ctrl7_t               ctrl7;
   ism6hg256x_hg_functions_enable_t hg_func;
@@ -3002,15 +2802,7 @@ int32_t ism6hg256x_pin_int2_route_hg_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Report the signals that are routed on int2 pad.[get]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals that are routed on int2 pin.(ptr)
-  *                (HG events only)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int2_route_hg_get(const stmdev_ctx_t *ctx,
                                          ism6hg256x_pin_int_route_t *val)
 {
@@ -3046,17 +2838,9 @@ int32_t ism6hg256x_pin_int2_route_hg_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief   Select the signals that need to be routed on int1 pad.[set]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals to route on int1 pin.
-  *                (embedded events)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int1_route_embedded_set(const stmdev_ctx_t *ctx,
-                                               ism6hg256x_pin_int_route_t *val)
+                                               const ism6hg256x_pin_int_route_t *val)
 {
   ism6hg256x_md1_cfg_t             md1_cfg;
   ism6hg256x_emb_func_int1_t       emb_func_int1;
@@ -3151,15 +2935,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief   Report the signals that are routed on int1 pad.[get]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals to route on int1 pin.
-  *                (embedded events)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int1_route_embedded_get(const stmdev_ctx_t *ctx,
                                                ism6hg256x_pin_int_route_t *val)
 {
@@ -3223,17 +2999,9 @@ exit:
   return ret;
 }
 
-/**
-  * @brief   Select the signals that need to be routed on int2 pad[set]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals to route on int2 pin.
-  *                (embedded events)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int2_route_embedded_set(const stmdev_ctx_t *ctx,
-                                               ism6hg256x_pin_int_route_t *val)
+                                               const ism6hg256x_pin_int_route_t *val)
 {
   ism6hg256x_md2_cfg_t             md2_cfg;
   ism6hg256x_emb_func_int2_t       emb_func_int2;
@@ -3328,15 +3096,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief   Report the signals that are routed on int2 pad.[get]
-  *
-  * @param  ctx    Read / write interface definitions.(ptr)
-  * @param  val    the signals to route on int2 pin.
-  *                (embedded events)
-  * @retval        Interface status (MANDATORY: return 0 -> no Error).
-  *
-  */
+
 int32_t ism6hg256x_pin_int2_route_embedded_get(const stmdev_ctx_t *ctx,
                                                ism6hg256x_pin_int_route_t *val)
 {
@@ -3400,19 +3160,7 @@ exit:
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @brief  Get the status of all the interrupt sources.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Get the status of all the interrupt sources.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_all_sources_get(const stmdev_ctx_t *ctx,
                                    ism6hg256x_all_sources_t *val)
 {
@@ -3602,14 +3350,7 @@ int32_t ism6hg256x_flag_data_ready_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Mask status bit reset[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Mask to prevent status bit being reset
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_int_ack_mask_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   int32_t ret;
@@ -3628,14 +3369,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Mask status bit reset[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Mask to prevent status bit being reset
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_int_ack_mask_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   int32_t ret;
@@ -3654,14 +3388,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Temperature data output register[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Temperature data output register
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_temperature_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[2];
@@ -3679,14 +3406,7 @@ int32_t ism6hg256x_temperature_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
   return ret;
 }
 
-/**
-  * @brief  Angular rate sensor.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Angular rate sensor.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_angular_rate_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[6];
@@ -3708,14 +3428,6 @@ int32_t ism6hg256x_angular_rate_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
   return ret;
 }
 
-/**
-  * @brief  Angular rate sensor.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS Angular rate sensor (thru IF2).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ois_angular_rate_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[6];
@@ -3737,14 +3449,7 @@ int32_t ism6hg256x_ois_angular_rate_raw_get(const stmdev_ctx_t *ctx, int16_t *va
   return ret;
 }
 
-/**
-  * @brief  Angular rate sensor for OIS gyro or the EIS gyro channel.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Angular rate sensor for OIS gyro or the EIS gyro channel.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_eis_angular_rate_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[6];
@@ -3766,14 +3471,7 @@ int32_t ism6hg256x_ois_eis_angular_rate_raw_get(const stmdev_ctx_t *ctx, int16_t
   return ret;
 }
 
-/**
-  * @brief  Linear acceleration sensor.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Linear acceleration sensor.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_acceleration_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[6];
@@ -3795,14 +3493,7 @@ int32_t ism6hg256x_acceleration_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
   return ret;
 }
 
-/**
-  * @brief  Linear acceleration sensor for hg channel mode.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Linear acceleration sensor or High-G channel mode.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_hg_acceleration_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[6];
@@ -3824,14 +3515,6 @@ int32_t ism6hg256x_hg_acceleration_raw_get(const stmdev_ctx_t *ctx, int16_t *val
   return ret;
 }
 
-/**
-  * @brief  Linear acceleration sensor for OIS channel mode.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Linear acceleration sensor or OIS channel mode.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ois_acceleration_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[6];
@@ -3853,14 +3536,7 @@ int32_t ism6hg256x_ois_acceleration_raw_get(const stmdev_ctx_t *ctx, int16_t *va
   return ret;
 }
 
-/**
-  * @brief  SFLP gbias.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SFLP gbias raw array.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_gbias_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[6];
@@ -3884,14 +3560,7 @@ int32_t ism6hg256x_sflp_gbias_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
   return ret;
 }
 
-/**
-  * @brief  SFLP gravity.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SFLP gravity raw array.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_gravity_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
 {
   uint8_t buff[6];
@@ -3915,14 +3584,7 @@ int32_t ism6hg256x_sflp_gravity_raw_get(const stmdev_ctx_t *ctx, int16_t *val)
   return ret;
 }
 
-/**
-  * @brief  SFLP raw quaternions.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      pointer to SFLP quaternions raw array.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_quaternion_raw_get(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[8];
@@ -3948,14 +3610,7 @@ int32_t ism6hg256x_sflp_quaternion_raw_get(const stmdev_ctx_t *ctx, uint16_t *va
   return ret;
 }
 
-/**
-  * @brief  SFLP quaternions.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      pointer to SFLP quaternions raw array.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_quaternion_get(const stmdev_ctx_t *ctx, ism6hg256x_quaternion_t *quat)
 {
   uint16_t val[4];
@@ -3975,14 +3630,7 @@ int32_t ism6hg256x_sflp_quaternion_get(const stmdev_ctx_t *ctx, ism6hg256x_quate
   return ret;
 }
 
-/**
-  * @brief  Difference in percentage of the effective ODR (and timestamp rate) with respect to the typical. Step: 0.13%. 8-bit format, 2's complement.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Difference in percentage of the effective ODR (and timestamp rate) with respect to the typical. Step: 0.13%. 8-bit format, 2's complement.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_odr_cal_reg_get(const stmdev_ctx_t *ctx, int8_t *val)
 {
   ism6hg256x_internal_freq_t internal_freq;
@@ -3999,21 +3647,6 @@ int32_t ism6hg256x_odr_cal_reg_get(const stmdev_ctx_t *ctx, int8_t *val)
   return ret;
 }
 
-/**
-  * @defgroup Common
-  * @brief     This section groups common useful functions.
-  * @{/
-  *
-  */
-
-/**
-  * @brief  Disable Embedded functions.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      1 (disable) or 0 (enable) embedded functions
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_disable_embedded_function_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_cfg_t emb_func_cfg;
@@ -4031,14 +3664,7 @@ int32_t ism6hg256x_disable_embedded_function_set(const stmdev_ctx_t *ctx, uint8_
   return ret;
 }
 
-/**
-  * @brief  Disable Embedded functions.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      1 (disable) or 0 (enable) embedded functions
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_disable_embedded_function_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_cfg_t emb_func_cfg;
@@ -4055,14 +3681,7 @@ int32_t ism6hg256x_disable_embedded_function_get(const stmdev_ctx_t *ctx, uint8_
   return ret;
 }
 
-/**
-  * @brief  Enable/Disable embedded function sensor conversion.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0 (disable) or 1 (enable) embedded functions sensor conversion
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_emb_func_conv_set(const stmdev_ctx_t *ctx, ism6hg256x_emb_func_conv_t val)
 {
   ism6hg256x_emb_func_sensor_conv_en_t conv_reg;
@@ -4091,14 +3710,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enable/Disable embedded function sensor conversion.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0 (disable) or 1 (enable) embedded functions sensor conversion
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_emb_func_conv_get(const stmdev_ctx_t *ctx, ism6hg256x_emb_func_conv_t *val)
 {
   ism6hg256x_emb_func_sensor_conv_en_t conv_reg;
@@ -4126,14 +3738,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Write buffer in a page.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Write buffer in a page.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ln_pg_write(const stmdev_ctx_t *ctx, uint16_t address,
                                uint8_t *buf, uint8_t len)
 {
@@ -4241,14 +3846,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Read buffer in a page.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Write buffer in a page.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ln_pg_read(const stmdev_ctx_t *ctx, uint16_t address, uint8_t *buf,
                               uint8_t len)
 {
@@ -4360,14 +3958,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enable debug mode for embedded functions [set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0, 1
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_emb_function_dbg_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl10_t ctrl10;
@@ -4384,14 +3975,7 @@ int32_t ism6hg256x_emb_function_dbg_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enable debug mode for embedded functions [get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0, 1
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_emb_function_dbg_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl10_t ctrl10;
@@ -4408,27 +3992,7 @@ int32_t ism6hg256x_emb_function_dbg_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Data ENable (DEN)
-  * @brief     This section groups all the functions concerning
-  *            DEN functionality.
-  * @{
-  *
-  */
-
-/**
-  * @brief  It changes the polarity of INT2 pin input trigger for data enable (DEN) or embedded functions.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      DEN_ACT_LOW, DEN_ACT_HIGH,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_den_polarity_set(const stmdev_ctx_t *ctx,
                                     ism6hg256x_den_polarity_t val)
 {
@@ -4446,14 +4010,7 @@ int32_t ism6hg256x_den_polarity_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  It changes the polarity of INT2 pin input trigger for data enable (DEN) or embedded functions.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      DEN_ACT_LOW, DEN_ACT_HIGH,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_den_polarity_get(const stmdev_ctx_t *ctx,
                                     ism6hg256x_den_polarity_t *val)
 {
@@ -4468,11 +4025,11 @@ int32_t ism6hg256x_den_polarity_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl4.int2_in_lh)
   {
-    case ISM6HG256X_DEN_ACT_LOW:
+    case 0x00:
       *val = ISM6HG256X_DEN_ACT_LOW;
       break;
 
-    case ISM6HG256X_DEN_ACT_HIGH:
+    case 0x01:
       *val = ISM6HG256X_DEN_ACT_HIGH;
       break;
 
@@ -4484,51 +4041,45 @@ int32_t ism6hg256x_den_polarity_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
-
-/**
-  * @defgroup Electronic Image Stabilization (EIS)
-  * @brief    Electronic Image Stabilization (EIS)
-  * @{/
-  *
-  */
-
-/**
-  * @brief  Gyroscope full-scale selection for EIS channel. WARNING: 4000dps will be available only if also User Interface chain is set to 4000dps[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      250dps, 500dps, 1000dps, 2000dps, 4000dps,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_eis_gy_full_scale_set(const stmdev_ctx_t *ctx,
                                          ism6hg256x_eis_gy_full_scale_t val)
 {
+  ism6hg256x_ctrl2_t ctrl2;
+  ism6hg256x_ctrl2_t prev_ctrl2;
   ism6hg256x_ctrl_eis_t ctrl_eis;
   int32_t ret;
 
   ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL_EIS, (uint8_t *)&ctrl_eis, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+  prev_ctrl2 = ctrl2;
 
-  if (ret == 0)
+  if (ret != 0)
   {
-    ctrl_eis.fs_g_eis = (uint8_t)val & 0x7U;
-    ret = ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL_EIS, (uint8_t *)&ctrl_eis, 1);
+    goto exit;
   }
 
+  // For the correct operation of the device, the user must set a
+  // configuration from 001 to 101 when the gyroscope is in power-down mode.
+  if (ctrl2.odr_g != ISM6HG256X_ODR_OFF)
+  {
+    ctrl2.odr_g = ISM6HG256X_ODR_OFF;
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&ctrl2, 1);
+  }
+
+  ctrl_eis.fs_g_eis = (uint8_t)val & 0x7U;
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL_EIS, (uint8_t *)&ctrl_eis, 1);
+
+  // restore previous odr set
+  if (prev_ctrl2.odr_g != ISM6HG256X_ODR_OFF)
+  {
+    ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL2, (uint8_t *)&prev_ctrl2, 1);
+  }
+
+exit:
   return ret;
 }
 
-/**
-  * @brief  Gyroscope full-scale selection for EIS channel. WARNING: 4000dps will be available only if also User Interface chain is set to 4000dps[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      250dps, 500dps, 1000dps, 2000dps, 4000dps
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_eis_gy_full_scale_get(const stmdev_ctx_t *ctx,
                                          ism6hg256x_eis_gy_full_scale_t *val)
 {
@@ -4543,23 +4094,23 @@ int32_t ism6hg256x_eis_gy_full_scale_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl_eis.fs_g_eis)
   {
-    case 1:
+    case 0x01:
       *val = ISM6HG256X_EIS_250dps;
       break;
 
-    case 2:
+    case 0x02:
       *val = ISM6HG256X_EIS_500dps;
       break;
 
-    case 3:
+    case 0x03:
       *val = ISM6HG256X_EIS_1000dps;
       break;
 
-    case 4:
+    case 0x04:
       *val = ISM6HG256X_EIS_2000dps;
       break;
 
-    case 5:
+    case 0x05:
       *val = ISM6HG256X_EIS_4000dps;
       break;
 
@@ -4570,14 +4121,7 @@ int32_t ism6hg256x_eis_gy_full_scale_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enables routing of gyroscope EIS outputs on IF2 (OIS interface). The gyroscope data on IF2 (OIS interface) cannot be read from User Interface (UI).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables routing of gyroscope EIS outputs on IF2 (OIS interface). The gyroscope data on IF2 (OIS interface) cannot be read from User Interface (UI).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_eis_gy_on_if2_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl_eis_t ctrl_eis;
@@ -4594,14 +4138,6 @@ int32_t ism6hg256x_eis_gy_on_if2_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enables routing of gyroscope EIS outputs on IF2 (OIS interface). The gyroscope data on IF2 (OIS interface) cannot be read from User Interface (UI).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables routing of gyroscope EIS outputs on IF2 (OIS interface). The gyroscope data on IF2 (OIS interface) cannot be read from User Interface (UI).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_eis_gy_on_if2_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl_eis_t ctrl_eis;
@@ -4618,21 +4154,38 @@ int32_t ism6hg256x_eis_gy_on_if2_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Enables and selects the ODR of the gyroscope EIS channel.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      EIS_1920Hz, EIS_960Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_gy_eis_data_rate_set(const stmdev_ctx_t *ctx,
                                         ism6hg256x_gy_eis_data_rate_t val)
 {
   ism6hg256x_ctrl_eis_t ctrl_eis;
+  ism6hg256x_ctrl1_t ctrl1;
+  ism6hg256x_ctrl2_t ctrl2;
   int32_t ret;
+  uint8_t buff[2];
 
   ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL_EIS, (uint8_t *)&ctrl_eis, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL1, buff, 2);
+
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  bytecpy((uint8_t *)&ctrl1, &buff[0]);
+  bytecpy((uint8_t *)&ctrl2, &buff[1]);
+
+  // if xl or gy are ON in odr triggered mode, eis cannot be turned on
+  if (val != ISM6HG256X_EIS_ODR_OFF &&
+      ((ctrl1.odr_xl != ISM6HG256X_ODR_OFF &&
+        ctrl1.op_mode_xl == ISM6HG256X_XL_ODR_TRIGGERED_MD) ||
+       (ctrl2.odr_g != ISM6HG256X_ODR_OFF &&
+        ctrl2.op_mode_g == ISM6HG256X_GY_ODR_TRIGGERED_MD))
+     )
+  {
+    ret = -1;
+    goto exit;
+  }
 
   if (ret == 0)
   {
@@ -4640,17 +4193,11 @@ int32_t ism6hg256x_gy_eis_data_rate_set(const stmdev_ctx_t *ctx,
     ret = ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL_EIS, (uint8_t *)&ctrl_eis, 1);
   }
 
+exit:
   return ret;
 }
 
-/**
-  * @brief  Enables and selects the ODR of the gyroscope EIS channel.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      EIS_1920Hz, EIS_960Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_gy_eis_data_rate_get(const stmdev_ctx_t *ctx,
                                         ism6hg256x_gy_eis_data_rate_t *val)
 {
@@ -4665,15 +4212,15 @@ int32_t ism6hg256x_gy_eis_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl_eis.odr_g_eis)
   {
-    case ISM6HG256X_EIS_ODR_OFF:
+    case 0x00:
       *val = ISM6HG256X_EIS_ODR_OFF;
       break;
 
-    case ISM6HG256X_EIS_1920Hz:
+    case 0x01:
       *val = ISM6HG256X_EIS_1920Hz;
       break;
 
-    case ISM6HG256X_EIS_960Hz:
+    case 0x02:
       *val = ISM6HG256X_EIS_960Hz;
       break;
 
@@ -4685,26 +4232,7 @@ int32_t ism6hg256x_gy_eis_data_rate_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  FIFO
-  * @brief     This section group all the functions concerning the FIFO usage
-  * @{
-  *
-  */
-
-/**
-  * @brief  FIFO watermark threshold (1 LSb = TAG (1 Byte) + 1 sensor (6 Bytes) written in FIFO).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FIFO watermark threshold (1 LSb = TAG (1 Byte) + 1 sensor (6 Bytes) written in FIFO).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fifo_watermark_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_fifo_ctrl1_t fifo_ctrl1;
@@ -4721,14 +4249,7 @@ int32_t ism6hg256x_fifo_watermark_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  FIFO watermark threshold (1 LSb = TAG (1 Byte) + 1 sensor (6 Bytes) written in FIFO).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FIFO watermark threshold (1 LSb = TAG (1 Byte) + 1 sensor (6 Bytes) written in FIFO).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_watermark_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_fifo_ctrl1_t fifo_ctrl1;
@@ -4745,14 +4266,6 @@ int32_t ism6hg256x_fifo_watermark_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  It configures the compression algorithm to write non-compressed data at each rate.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      CMP_DISABLE, CMP_ALWAYS, CMP_8_TO_1, CMP_16_TO_1, CMP_32_TO_1,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fifo_compress_algo_set(const stmdev_ctx_t *ctx,
                                           ism6hg256x_fifo_compress_algo_t val)
 {
@@ -4769,14 +4282,7 @@ int32_t ism6hg256x_fifo_compress_algo_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  It configures the compression algorithm to write non-compressed data at each rate.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      CMP_DISABLE, CMP_ALWAYS, CMP_8_TO_1, CMP_16_TO_1, CMP_32_TO_1,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_compress_algo_get(const stmdev_ctx_t *ctx,
                                           ism6hg256x_fifo_compress_algo_t *val)
 {
@@ -4791,19 +4297,19 @@ int32_t ism6hg256x_fifo_compress_algo_get(const stmdev_ctx_t *ctx,
 
   switch (fifo_ctrl2.uncompr_rate)
   {
-    case ISM6HG256X_CMP_DISABLE:
+    case 0x00:
       *val = ISM6HG256X_CMP_DISABLE;
       break;
 
-    case ISM6HG256X_CMP_8_TO_1:
+    case 0x01:
       *val = ISM6HG256X_CMP_8_TO_1;
       break;
 
-    case ISM6HG256X_CMP_16_TO_1:
+    case 0x02:
       *val = ISM6HG256X_CMP_16_TO_1;
       break;
 
-    case ISM6HG256X_CMP_32_TO_1:
+    case 0x03:
       *val = ISM6HG256X_CMP_32_TO_1;
       break;
 
@@ -4814,14 +4320,7 @@ int32_t ism6hg256x_fifo_compress_algo_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enables ODR CHANGE virtual sensor to be batched in FIFO.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables ODR CHANGE virtual sensor to be batched in FIFO.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_virtual_sens_odr_chg_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_fifo_ctrl2_t fifo_ctrl2;
@@ -4837,14 +4336,7 @@ int32_t ism6hg256x_fifo_virtual_sens_odr_chg_set(const stmdev_ctx_t *ctx, uint8_
   return ret;
 }
 
-/**
-  * @brief  Enables ODR CHANGE virtual sensor to be batched in FIFO.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables ODR CHANGE virtual sensor to be batched in FIFO.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_virtual_sens_odr_chg_get(const stmdev_ctx_t *ctx,
                                                  uint8_t *val)
 {
@@ -4862,14 +4354,7 @@ int32_t ism6hg256x_fifo_virtual_sens_odr_chg_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enables/Disables compression algorithm runtime.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables/Disables compression algorithm runtime.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_compress_algo_real_time_set(const stmdev_ctx_t *ctx,
                                                     uint8_t val)
 {
@@ -4908,14 +4393,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enables/Disables compression algorithm runtime.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables/Disables compression algorithm runtime.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_compress_algo_real_time_get(const stmdev_ctx_t *ctx,
                                                     uint8_t *val)
 {
@@ -4933,14 +4411,7 @@ int32_t ism6hg256x_fifo_compress_algo_real_time_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Sensing chain FIFO stop values memorization at threshold level.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Sensing chain FIFO stop values memorization at threshold level.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_stop_on_wtm_set(const stmdev_ctx_t *ctx, ism6hg256x_fifo_event_t val)
 {
   ism6hg256x_fifo_ctrl2_t fifo_ctrl2;
@@ -4956,14 +4427,7 @@ int32_t ism6hg256x_fifo_stop_on_wtm_set(const stmdev_ctx_t *ctx, ism6hg256x_fifo
   return ret;
 }
 
-/**
-  * @brief  Sensing chain FIFO stop values memorization at threshold level.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Sensing chain FIFO stop values memorization at threshold level.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_stop_on_wtm_get(const stmdev_ctx_t *ctx, ism6hg256x_fifo_event_t *val)
 {
   ism6hg256x_fifo_ctrl2_t fifo_ctrl2;
@@ -4980,14 +4444,7 @@ int32_t ism6hg256x_fifo_stop_on_wtm_get(const stmdev_ctx_t *ctx, ism6hg256x_fifo
   return ret;
 }
 
-/**
-  * @brief  Selects Batch Data Rate (write frequency in FIFO) for accelerometer data.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XL_NOT_BATCHED, XL_BATCHED_AT_1Hz875, XL_BATCHED_AT_7Hz5, XL_BATCHED_AT_15Hz, XL_BATCHED_AT_30Hz, XL_BATCHED_AT_60Hz, XL_BATCHED_AT_120Hz, XL_BATCHED_AT_240Hz, XL_BATCHED_AT_480Hz, XL_BATCHED_AT_960Hz, XL_BATCHED_AT_1920Hz, XL_BATCHED_AT_3840Hz, XL_BATCHED_AT_7680Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_xl_batch_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_fifo_xl_batch_t val)
 {
@@ -5004,14 +4461,6 @@ int32_t ism6hg256x_fifo_xl_batch_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects Batch Data Rate (write frequency in FIFO) for accelerometer data.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XL_NOT_BATCHED, XL_BATCHED_AT_1Hz875, XL_BATCHED_AT_7Hz5, XL_BATCHED_AT_15Hz, XL_BATCHED_AT_30Hz, XL_BATCHED_AT_60Hz, XL_BATCHED_AT_120Hz, XL_BATCHED_AT_240Hz, XL_BATCHED_AT_480Hz, XL_BATCHED_AT_960Hz, XL_BATCHED_AT_1920Hz, XL_BATCHED_AT_3840Hz, XL_BATCHED_AT_7680Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fifo_xl_batch_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_fifo_xl_batch_t *val)
 {
@@ -5026,55 +4475,55 @@ int32_t ism6hg256x_fifo_xl_batch_get(const stmdev_ctx_t *ctx,
 
   switch (fifo_ctrl3.bdr_xl)
   {
-    case ISM6HG256X_XL_NOT_BATCHED:
+    case 0x00:
       *val = ISM6HG256X_XL_NOT_BATCHED;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_1Hz875:
+    case 0x01:
       *val = ISM6HG256X_XL_BATCHED_AT_1Hz875;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_7Hz5:
+    case 0x02:
       *val = ISM6HG256X_XL_BATCHED_AT_7Hz5;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_15Hz:
+    case 0x03:
       *val = ISM6HG256X_XL_BATCHED_AT_15Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_30Hz:
+    case 0x04:
       *val = ISM6HG256X_XL_BATCHED_AT_30Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_60Hz:
+    case 0x05:
       *val = ISM6HG256X_XL_BATCHED_AT_60Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_120Hz:
+    case 0x06:
       *val = ISM6HG256X_XL_BATCHED_AT_120Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_240Hz:
+    case 0x07:
       *val = ISM6HG256X_XL_BATCHED_AT_240Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_480Hz:
+    case 0x08:
       *val = ISM6HG256X_XL_BATCHED_AT_480Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_960Hz:
+    case 0x09:
       *val = ISM6HG256X_XL_BATCHED_AT_960Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_1920Hz:
+    case 0x0A:
       *val = ISM6HG256X_XL_BATCHED_AT_1920Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_3840Hz:
+    case 0x0B:
       *val = ISM6HG256X_XL_BATCHED_AT_3840Hz;
       break;
 
-    case ISM6HG256X_XL_BATCHED_AT_7680Hz:
+    case 0x0C:
       *val = ISM6HG256X_XL_BATCHED_AT_7680Hz;
       break;
 
@@ -5086,14 +4535,7 @@ int32_t ism6hg256x_fifo_xl_batch_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects Batch Data Rate (write frequency in FIFO) for gyroscope data.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GY_NOT_BATCHED, GY_BATCHED_AT_1Hz875, GY_BATCHED_AT_7Hz5, GY_BATCHED_AT_15Hz, GY_BATCHED_AT_30Hz, GY_BATCHED_AT_60Hz, GY_BATCHED_AT_120Hz, GY_BATCHED_AT_240Hz, GY_BATCHED_AT_480Hz, GY_BATCHED_AT_960Hz, GY_BATCHED_AT_1920Hz, GY_BATCHED_AT_3840Hz, GY_BATCHED_AT_7680Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_gy_batch_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_fifo_gy_batch_t val)
 {
@@ -5110,14 +4552,6 @@ int32_t ism6hg256x_fifo_gy_batch_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects Batch Data Rate (write frequency in FIFO) for gyroscope data.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GY_NOT_BATCHED, GY_BATCHED_AT_1Hz875, GY_BATCHED_AT_7Hz5, GY_BATCHED_AT_15Hz, GY_BATCHED_AT_30Hz, GY_BATCHED_AT_60Hz, GY_BATCHED_AT_120Hz, GY_BATCHED_AT_240Hz, GY_BATCHED_AT_480Hz, GY_BATCHED_AT_960Hz, GY_BATCHED_AT_1920Hz, GY_BATCHED_AT_3840Hz, GY_BATCHED_AT_7680Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fifo_gy_batch_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_fifo_gy_batch_t *val)
 {
@@ -5132,55 +4566,55 @@ int32_t ism6hg256x_fifo_gy_batch_get(const stmdev_ctx_t *ctx,
 
   switch (fifo_ctrl3.bdr_gy)
   {
-    case ISM6HG256X_GY_NOT_BATCHED:
+    case 0x00:
       *val = ISM6HG256X_GY_NOT_BATCHED;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_1Hz875:
+    case 0x01:
       *val = ISM6HG256X_GY_BATCHED_AT_1Hz875;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_7Hz5:
+    case 0x02:
       *val = ISM6HG256X_GY_BATCHED_AT_7Hz5;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_15Hz:
+    case 0x03:
       *val = ISM6HG256X_GY_BATCHED_AT_15Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_30Hz:
+    case 0x04:
       *val = ISM6HG256X_GY_BATCHED_AT_30Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_60Hz:
+    case 0x05:
       *val = ISM6HG256X_GY_BATCHED_AT_60Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_120Hz:
+    case 0x06:
       *val = ISM6HG256X_GY_BATCHED_AT_120Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_240Hz:
+    case 0x07:
       *val = ISM6HG256X_GY_BATCHED_AT_240Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_480Hz:
+    case 0x08:
       *val = ISM6HG256X_GY_BATCHED_AT_480Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_960Hz:
+    case 0x09:
       *val = ISM6HG256X_GY_BATCHED_AT_960Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_1920Hz:
+    case 0x0A:
       *val = ISM6HG256X_GY_BATCHED_AT_1920Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_3840Hz:
+    case 0x0B:
       *val = ISM6HG256X_GY_BATCHED_AT_3840Hz;
       break;
 
-    case ISM6HG256X_GY_BATCHED_AT_7680Hz:
+    case 0x0C:
       *val = ISM6HG256X_GY_BATCHED_AT_7680Hz;
       break;
 
@@ -5191,14 +4625,7 @@ int32_t ism6hg256x_fifo_gy_batch_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enable FIFO Batch for hg XL data.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0 (disable) / 1 (enabled)
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_hg_xl_batch_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_counter_bdr_reg1_t cbdr_reg;
@@ -5214,14 +4641,7 @@ int32_t ism6hg256x_fifo_hg_xl_batch_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enable FIFO Batch for hg XL data.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0 (disable) / 1 (enabled)
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_hg_xl_batch_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_counter_bdr_reg1_t cbdr_reg;
@@ -5238,14 +4658,7 @@ int32_t ism6hg256x_fifo_hg_xl_batch_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  FIFO mode selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      BYPASS_MODE, FIFO_MODE, STREAM_WTM_TO_FULL_MODE, STREAM_TO_FIFO_MODE, BYPASS_TO_STREAM_MODE, STREAM_MODE, BYPASS_TO_FIFO_MODE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_fifo_mode_t val)
 {
   ism6hg256x_fifo_ctrl4_t fifo_ctrl4;
@@ -5261,14 +4674,7 @@ int32_t ism6hg256x_fifo_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_fifo_mode_t
   return ret;
 }
 
-/**
-  * @brief  FIFO mode selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      BYPASS_MODE, FIFO_MODE, STREAM_WTM_TO_FULL_MODE, STREAM_TO_FIFO_MODE, BYPASS_TO_STREAM_MODE, STREAM_MODE, BYPASS_TO_FIFO_MODE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_fifo_mode_t *val)
 {
   ism6hg256x_fifo_ctrl4_t fifo_ctrl4;
@@ -5282,31 +4688,31 @@ int32_t ism6hg256x_fifo_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_fifo_mode_t
 
   switch (fifo_ctrl4.fifo_mode)
   {
-    case ISM6HG256X_BYPASS_MODE:
+    case 0x00:
       *val = ISM6HG256X_BYPASS_MODE;
       break;
 
-    case ISM6HG256X_FIFO_MODE:
+    case 0x01:
       *val = ISM6HG256X_FIFO_MODE;
       break;
 
-    case ISM6HG256X_STREAM_WTM_TO_FULL_MODE:
+    case 0x02:
       *val = ISM6HG256X_STREAM_WTM_TO_FULL_MODE;
       break;
 
-    case ISM6HG256X_STREAM_TO_FIFO_MODE:
+    case 0x03:
       *val = ISM6HG256X_STREAM_TO_FIFO_MODE;
       break;
 
-    case ISM6HG256X_BYPASS_TO_STREAM_MODE:
+    case 0x04:
       *val = ISM6HG256X_BYPASS_TO_STREAM_MODE;
       break;
 
-    case ISM6HG256X_STREAM_MODE:
+    case 0x06:
       *val = ISM6HG256X_STREAM_MODE;
       break;
 
-    case ISM6HG256X_BYPASS_TO_FIFO_MODE:
+    case 0x07:
       *val = ISM6HG256X_BYPASS_TO_FIFO_MODE;
       break;
 
@@ -5317,14 +4723,6 @@ int32_t ism6hg256x_fifo_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_fifo_mode_t
   return ret;
 }
 
-/**
-  * @brief  Enables FIFO batching of EIS gyroscope output values.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables FIFO batching of EIS gyroscope output values.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fifo_gy_eis_batch_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_fifo_ctrl4_t fifo_ctrl4;
@@ -5340,14 +4738,7 @@ int32_t ism6hg256x_fifo_gy_eis_batch_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enables FIFO batching of EIS gyroscope output values.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables FIFO batching of EIS gyroscope output values.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_gy_eis_batch_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_fifo_ctrl4_t fifo_ctrl4;
@@ -5364,14 +4755,7 @@ int32_t ism6hg256x_fifo_gy_eis_batch_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Selects batch data rate (write frequency in FIFO) for temperature data.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      TEMP_NOT_BATCHED, TEMP_BATCHED_AT_1Hz875, TEMP_BATCHED_AT_15Hz, TEMP_BATCHED_AT_60Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_temp_batch_set(const stmdev_ctx_t *ctx,
                                        ism6hg256x_fifo_temp_batch_t val)
 {
@@ -5388,14 +4772,7 @@ int32_t ism6hg256x_fifo_temp_batch_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects batch data rate (write frequency in FIFO) for temperature data.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      TEMP_NOT_BATCHED, TEMP_BATCHED_AT_1Hz875, TEMP_BATCHED_AT_15Hz, TEMP_BATCHED_AT_60Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_temp_batch_get(const stmdev_ctx_t *ctx,
                                        ism6hg256x_fifo_temp_batch_t *val)
 {
@@ -5410,19 +4787,19 @@ int32_t ism6hg256x_fifo_temp_batch_get(const stmdev_ctx_t *ctx,
 
   switch (fifo_ctrl4.odr_t_batch)
   {
-    case ISM6HG256X_TEMP_NOT_BATCHED:
+    case 0x00:
       *val = ISM6HG256X_TEMP_NOT_BATCHED;
       break;
 
-    case ISM6HG256X_TEMP_BATCHED_AT_1Hz875:
+    case 0x01:
       *val = ISM6HG256X_TEMP_BATCHED_AT_1Hz875;
       break;
 
-    case ISM6HG256X_TEMP_BATCHED_AT_15Hz:
+    case 0x02:
       *val = ISM6HG256X_TEMP_BATCHED_AT_15Hz;
       break;
 
-    case ISM6HG256X_TEMP_BATCHED_AT_60Hz:
+    case 0x03:
       *val = ISM6HG256X_TEMP_BATCHED_AT_60Hz;
       break;
 
@@ -5433,14 +4810,7 @@ int32_t ism6hg256x_fifo_temp_batch_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects decimation for timestamp batching in FIFO. Write rate will be the maximum rate between XL and GYRO BDR divided by decimation decoder.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      TMSTMP_NOT_BATCHED, TMSTMP_DEC_1, TMSTMP_DEC_8, TMSTMP_DEC_32,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_timestamp_batch_set(const stmdev_ctx_t *ctx,
                                             ism6hg256x_fifo_timestamp_batch_t val)
 {
@@ -5457,14 +4827,7 @@ int32_t ism6hg256x_fifo_timestamp_batch_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects decimation for timestamp batching in FIFO. Write rate will be the maximum rate between XL and GYRO BDR divided by decimation decoder.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      TMSTMP_NOT_BATCHED, TMSTMP_DEC_1, TMSTMP_DEC_8, TMSTMP_DEC_32,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_timestamp_batch_get(const stmdev_ctx_t *ctx,
                                             ism6hg256x_fifo_timestamp_batch_t *val)
 {
@@ -5479,19 +4842,19 @@ int32_t ism6hg256x_fifo_timestamp_batch_get(const stmdev_ctx_t *ctx,
 
   switch (fifo_ctrl4.dec_ts_batch)
   {
-    case ISM6HG256X_TMSTMP_NOT_BATCHED:
+    case 0x00:
       *val = ISM6HG256X_TMSTMP_NOT_BATCHED;
       break;
 
-    case ISM6HG256X_TMSTMP_DEC_1:
+    case 0x01:
       *val = ISM6HG256X_TMSTMP_DEC_1;
       break;
 
-    case ISM6HG256X_TMSTMP_DEC_8:
+    case 0x02:
       *val = ISM6HG256X_TMSTMP_DEC_8;
       break;
 
-    case ISM6HG256X_TMSTMP_DEC_32:
+    case 0x03:
       *val = ISM6HG256X_TMSTMP_DEC_32;
       break;
 
@@ -5503,14 +4866,7 @@ int32_t ism6hg256x_fifo_timestamp_batch_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  The threshold for the internal counter of batch events. When this counter reaches the threshold, the counter is reset and the interrupt flag is set to 1.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      The threshold for the internal counter of batch events. When this counter reaches the threshold, the counter is reset and the interrupt flag is set to 1.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_batch_counter_threshold_set(const stmdev_ctx_t *ctx,
                                                     uint16_t val)
 {
@@ -5532,14 +4888,7 @@ int32_t ism6hg256x_fifo_batch_counter_threshold_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  The threshold for the internal counter of batch events. When this counter reaches the threshold, the counter is reset and the interrupt flag is set to 1.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      The threshold for the internal counter of batch events. When this counter reaches the threshold, the counter is reset and the interrupt flag is set to 1.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_batch_counter_threshold_get(const stmdev_ctx_t *ctx,
                                                     uint16_t *val)
 {
@@ -5558,14 +4907,6 @@ int32_t ism6hg256x_fifo_batch_counter_threshold_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects the trigger for the internal counter of batch events.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_fifo_batch_cnt_event_t struct
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fifo_batch_cnt_event_set(const stmdev_ctx_t *ctx,
                                             ism6hg256x_fifo_batch_cnt_event_t val)
 {
@@ -5582,14 +4923,7 @@ int32_t ism6hg256x_fifo_batch_cnt_event_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects the trigger for the internal counter of batch events.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ism6hg256x_fifo_batch_cnt_event_t struct
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_batch_cnt_event_get(const stmdev_ctx_t *ctx,
                                             ism6hg256x_fifo_batch_cnt_event_t *val)
 {
@@ -5655,14 +4989,7 @@ int32_t ism6hg256x_fifo_status_get(const stmdev_ctx_t *ctx,
 }
 
 
-/**
-  * @brief  FIFO data output[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FIFO tag
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_out_raw_get(const stmdev_ctx_t *ctx,
                                     ism6hg256x_fifo_out_raw_t *val)
 {
@@ -5680,67 +5007,67 @@ int32_t ism6hg256x_fifo_out_raw_get(const stmdev_ctx_t *ctx,
 
   switch (fifo_data_out_tag.tag_sensor)
   {
-    case 0:
+    case 0x00:
       val->tag = ISM6HG256X_FIFO_EMPTY;
       break;
 
-    case 1:
+    case 0x01:
       val->tag = ISM6HG256X_GY_NC_TAG;
       break;
 
-    case 2:
+    case 0x02:
       val->tag = ISM6HG256X_XL_NC_TAG;
       break;
 
-    case 3:
+    case 0x03:
       val->tag = ISM6HG256X_TEMPERATURE_TAG;
       break;
 
-    case 4:
+    case 0x04:
       val->tag = ISM6HG256X_TIMESTAMP_TAG;
       break;
 
-    case 5:
+    case 0x05:
       val->tag = ISM6HG256X_CFG_CHANGE_TAG;
       break;
 
-    case 6:
+    case 0x06:
       val->tag = ISM6HG256X_XL_NC_T_2_TAG;
       break;
 
-    case 7:
+    case 0x07:
       val->tag = ISM6HG256X_XL_NC_T_1_TAG;
       break;
 
-    case 8:
+    case 0x08:
       val->tag = ISM6HG256X_XL_2XC_TAG;
       break;
 
-    case 9:
+    case 0x09:
       val->tag = ISM6HG256X_XL_3XC_TAG;
       break;
 
-    case 0xA:
+    case 0x0A:
       val->tag = ISM6HG256X_GY_NC_T_2_TAG;
       break;
 
-    case 0xB:
+    case 0x0B:
       val->tag = ISM6HG256X_GY_NC_T_1_TAG;
       break;
 
-    case 0xC:
+    case 0x0C:
       val->tag = ISM6HG256X_GY_2XC_TAG;
       break;
 
-    case 0xD:
+    case 0x0D:
       val->tag = ISM6HG256X_GY_3XC_TAG;
       break;
 
-    case 0xE:
+    case 0x0E:
       val->tag = ISM6HG256X_SENSORHUB_TARGET0_TAG;
       break;
 
-    case 0xF:
+    case 0x0F:
       val->tag = ISM6HG256X_SENSORHUB_TARGET1_TAG;
       break;
 
@@ -5817,14 +5144,7 @@ int32_t ism6hg256x_fifo_out_raw_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Batching in FIFO buffer of step counter value.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Batching in FIFO buffer of step counter value.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_stpcnt_batch_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_fifo_en_a_t emb_func_fifo_en_a;
@@ -5850,14 +5170,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Batching in FIFO buffer of step counter value.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Batching in FIFO buffer of step counter value.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_stpcnt_batch_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_fifo_en_a_t emb_func_fifo_en_a;
@@ -5882,14 +5195,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Batching in FIFO buffer of finite state machine results.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Batching in FIFO buffer of finite state machine results.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_fsm_batch_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_fifo_en_b_t emb_func_fifo_en_b;
@@ -5915,14 +5221,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Batching in FIFO buffer of finite state machine results.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Batching in FIFO buffer of finite state machine results.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_fsm_batch_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_fifo_en_b_t emb_func_fifo_en_b;
@@ -5947,14 +5246,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Batching in FIFO buffer of machine learning core results.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Batching in FIFO buffer of machine learning core results.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_mlc_batch_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_fifo_en_a_t emb_func_fifo_en_a;
@@ -5980,14 +5272,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Batching in FIFO buffer of machine learning core results.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Batching in FIFO buffer of machine learning core results.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_mlc_batch_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_fifo_en_a_t emb_func_fifo_en_a;
@@ -6012,14 +5297,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enables batching in FIFO buffer of machine learning core filters and features.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables batching in FIFO buffer of machine learning core filters and features.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_mlc_filt_batch_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_fifo_en_b_t emb_func_fifo_en_b;
@@ -6045,14 +5323,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enables batching in FIFO buffer of machine learning core filters and features.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables batching in FIFO buffer of machine learning core filters and features.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_mlc_filt_batch_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_fifo_en_b_t emb_func_fifo_en_b;
@@ -6077,18 +5348,16 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enable FIFO data batching of target idx.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable FIFO data batching of target idx.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_sh_batch_target_set(const stmdev_ctx_t *ctx, uint8_t idx, uint8_t val)
 {
   ism6hg256x_tgt0_config_t tgt_config;
   int32_t ret;
+
+  if (idx > 3)
+  {
+    return -1;
+  }
 
   ret = ism6hg256x_mem_bank_set(ctx, ISM6HG256X_SENSOR_HUB_MEM_BANK);
   if (ret != 0)
@@ -6110,18 +5379,16 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enable FIFO data batching of target idx.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable FIFO data batching of target idx.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_sh_batch_target_get(const stmdev_ctx_t *ctx, uint8_t idx, uint8_t *val)
 {
   ism6hg256x_tgt0_config_t tgt_config;
   int32_t ret;
+
+  if (idx > 3)
+  {
+    return -1;
+  }
 
   ret = ism6hg256x_mem_bank_set(ctx, ISM6HG256X_SENSOR_HUB_MEM_BANK);
   if (ret != 0)
@@ -6142,14 +5409,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Batching in FIFO buffer of SFLP.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Batching in FIFO buffer of SFLP values.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_sflp_batch_set(const stmdev_ctx_t *ctx,
                                        ism6hg256x_fifo_sflp_raw_t val)
 {
@@ -6179,14 +5439,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Batching in FIFO buffer of SFLP.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Batching in FIFO buffer of SFLP values.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fifo_sflp_batch_get(const stmdev_ctx_t *ctx,
                                        ism6hg256x_fifo_sflp_raw_t *val)
 {
@@ -6214,27 +5467,7 @@ exit:
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Filters
-  * @brief     This section group all the functions concerning the
-  *            filters configuration
-  * @{
-  *
-  */
-
-/**
-  * @brief  Protocol anti-spike filters.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      AUTO, ALWAYS_ACTIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_filt_anti_spike_set(const stmdev_ctx_t *ctx,
                                        ism6hg256x_filt_anti_spike_t val)
 {
@@ -6252,14 +5485,7 @@ int32_t ism6hg256x_filt_anti_spike_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Protocol anti-spike filters.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      AUTO, ALWAYS_ACTIVE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_anti_spike_get(const stmdev_ctx_t *ctx,
                                        ism6hg256x_filt_anti_spike_t *val)
 {
@@ -6274,11 +5500,11 @@ int32_t ism6hg256x_filt_anti_spike_get(const stmdev_ctx_t *ctx,
 
   switch (if_cfg.asf_ctrl)
   {
-    case ISM6HG256X_AUTO:
+    case 0x00:
       *val = ISM6HG256X_AUTO;
       break;
 
-    case ISM6HG256X_ALWAYS_ACTIVE:
+    case 0x01:
       *val = ISM6HG256X_ALWAYS_ACTIVE;
       break;
 
@@ -6290,14 +5516,7 @@ int32_t ism6hg256x_filt_anti_spike_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  It masks DRDY and Interrupts RQ until filter settling ends.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      It masks DRDY and Interrupts RQ until filter settling ends.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_settling_mask_set(const stmdev_ctx_t *ctx,
                                           ism6hg256x_filt_settling_mask_t val)
 {
@@ -6343,14 +5562,7 @@ int32_t ism6hg256x_filt_settling_mask_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  It masks DRDY and Interrupts RQ until filter settling ends.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      It masks DRDY and Interrupts RQ until filter settling ends.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_settling_mask_get(const stmdev_ctx_t *ctx,
                                           ism6hg256x_filt_settling_mask_t *val)
 {
@@ -6375,14 +5587,6 @@ int32_t ism6hg256x_filt_settling_mask_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  It masks DRDY and Interrupts RQ until filter settling ends.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      It masks DRDY and Interrupts RQ until filter settling ends from OIS interface.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_filt_ois_settling_mask_set(const stmdev_ctx_t *ctx,
                                               ism6hg256x_filt_ois_settling_mask_t val)
 {
@@ -6400,14 +5604,7 @@ int32_t ism6hg256x_filt_ois_settling_mask_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  It masks DRDY and Interrupts RQ until filter settling ends.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      It masks DRDY and Interrupts RQ until filter settling ends.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_ois_settling_mask_get(const stmdev_ctx_t *ctx,
                                               ism6hg256x_filt_ois_settling_mask_t *val)
 {
@@ -6426,14 +5623,7 @@ int32_t ism6hg256x_filt_ois_settling_mask_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope low-pass filter (LPF1) bandwidth selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GY_ULTRA_LIGHT, GY_VERY_LIGHT, GY_LIGHT, GY_MEDIUM, GY_STRONG, GY_VERY_STRONG, GY_AGGRESSIVE, GY_XTREME,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_gy_lp1_bandwidth_set(const stmdev_ctx_t *ctx,
                                              ism6hg256x_filt_gy_lp1_bandwidth_t val)
 {
@@ -6450,14 +5640,7 @@ int32_t ism6hg256x_filt_gy_lp1_bandwidth_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope low-pass filter (LPF1) bandwidth selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GY_ULTRA_LIGHT, GY_VERY_LIGHT, GY_LIGHT, GY_MEDIUM, GY_STRONG, GY_VERY_STRONG, GY_AGGRESSIVE, GY_XTREME,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_gy_lp1_bandwidth_get(const stmdev_ctx_t *ctx,
                                              ism6hg256x_filt_gy_lp1_bandwidth_t *val)
 {
@@ -6472,35 +5655,35 @@ int32_t ism6hg256x_filt_gy_lp1_bandwidth_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl6.lpf1_g_bw)
   {
-    case ISM6HG256X_GY_ULTRA_LIGHT:
+    case 0x00:
       *val = ISM6HG256X_GY_ULTRA_LIGHT;
       break;
 
-    case ISM6HG256X_GY_VERY_LIGHT:
+    case 0x01:
       *val = ISM6HG256X_GY_VERY_LIGHT;
       break;
 
-    case ISM6HG256X_GY_LIGHT:
+    case 0x02:
       *val = ISM6HG256X_GY_LIGHT;
       break;
 
-    case ISM6HG256X_GY_MEDIUM:
+    case 0x03:
       *val = ISM6HG256X_GY_MEDIUM;
       break;
 
-    case ISM6HG256X_GY_STRONG:
+    case 0x04:
       *val = ISM6HG256X_GY_STRONG;
       break;
 
-    case ISM6HG256X_GY_VERY_STRONG:
+    case 0x05:
       *val = ISM6HG256X_GY_VERY_STRONG;
       break;
 
-    case ISM6HG256X_GY_AGGRESSIVE:
+    case 0x06:
       *val = ISM6HG256X_GY_AGGRESSIVE;
       break;
 
-    case ISM6HG256X_GY_XTREME:
+    case 0x07:
       *val = ISM6HG256X_GY_XTREME;
       break;
 
@@ -6512,14 +5695,7 @@ int32_t ism6hg256x_filt_gy_lp1_bandwidth_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  It enables gyroscope digital LPF1 filter.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      It enables gyroscope digital LPF1 filter.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_gy_lp1_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl7_t ctrl7;
@@ -6536,14 +5712,7 @@ int32_t ism6hg256x_filt_gy_lp1_set(const stmdev_ctx_t *ctx, uint8_t val)
 }
 
 
-/**
-  * @brief  It enables gyroscope digital LPF1 filter.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      It enables gyroscope digital LPF1 filter.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_gy_lp1_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl7_t ctrl7;
@@ -6560,14 +5729,68 @@ int32_t ism6hg256x_filt_gy_lp1_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Accelerometer LPF2 and high pass filter configuration and cutoff setting.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XL_ULTRA_LIGHT, XL_VERY_LIGHT, XL_LIGHT, XL_MEDIUM, XL_STRONG, XL_VERY_STRONG, XL_AGGRESSIVE, XL_XTREME,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+int32_t ism6hg256x_filt_xl_setup(const stmdev_ctx_t *ctx, ism6hg256x_xl_filter filter,
+                                 ism6hg256x_filt_xl_lp2_bandwidth_t bw, uint8_t hp_ref_mode_xl)
+{
+
+  int32_t ret;
+  ism6hg256x_ctrl8_t ctrl8;
+  ism6hg256x_ctrl9_t ctrl9;
+
+  if ((filter == ISM6HG256X_XL_FILT_HP && bw == ISM6HG256X_XL_ULTRA_LIGHT) ||
+      (hp_ref_mode_xl == 1 && filter != ISM6HG256X_XL_FILT_HP) ||
+      // if bw == 0 slope filter is used instead of digital HP filter
+      (filter == ISM6HG256X_XL_FILT_HP_SLOPE && (uint8_t)bw != 0x0))
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL8, (uint8_t *)&ctrl8, 1);
+  ret += ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL9, (uint8_t *)&ctrl9, 1);
+
+  if (ret != 0)
+  {
+    goto exit;
+  }
+
+  if (filter == ISM6HG256X_XL_FILT_LP_LPF2)
+  {
+    ctrl9.hp_slope_xl_en = 0;
+    ctrl9.lpf2_xl_en = 1;
+  }
+  else if (filter == ISM6HG256X_XL_FILT_LP_LPF1)
+  {
+    ctrl9.hp_slope_xl_en = 0;
+    ctrl9.lpf2_xl_en = 0;
+  }
+  else if (filter == ISM6HG256X_XL_FILT_HP)
+  {
+    ctrl9.hp_slope_xl_en = 1;
+    ctrl9.lpf2_xl_en = 0;
+  }
+  else if (filter == ISM6HG256X_XL_FILT_HP_SLOPE)
+  {
+    ctrl9.hp_slope_xl_en = 1;
+    ctrl9.lpf2_xl_en = 0;
+  }
+  else
+  {
+    ret = -1;
+    goto exit;
+  }
+
+  ctrl8.hp_lpf2_xl_bw = (uint8_t)bw & 0x07U;
+  ctrl9.hp_ref_mode_xl = hp_ref_mode_xl;
+
+  ret = ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL8, (uint8_t *)&ctrl8, 1);
+  ret += ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL9, (uint8_t *)&ctrl9, 1);
+
+exit:
+  return ret;
+}
+
+
 int32_t ism6hg256x_filt_xl_lp2_bandwidth_set(const stmdev_ctx_t *ctx,
                                              ism6hg256x_filt_xl_lp2_bandwidth_t val)
 {
@@ -6584,14 +5807,7 @@ int32_t ism6hg256x_filt_xl_lp2_bandwidth_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Accelerometer LPF2 and high pass filter configuration and cutoff setting.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XL_ULTRA_LIGHT, XL_VERY_LIGHT, XL_LIGHT, XL_MEDIUM, XL_STRONG, XL_VERY_STRONG, XL_AGGRESSIVE, XL_XTREME,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_xl_lp2_bandwidth_get(const stmdev_ctx_t *ctx,
                                              ism6hg256x_filt_xl_lp2_bandwidth_t *val)
 {
@@ -6606,35 +5822,35 @@ int32_t ism6hg256x_filt_xl_lp2_bandwidth_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl8.hp_lpf2_xl_bw)
   {
-    case ISM6HG256X_XL_ULTRA_LIGHT:
+    case 0x00:
       *val = ISM6HG256X_XL_ULTRA_LIGHT;
       break;
 
-    case ISM6HG256X_XL_VERY_LIGHT:
+    case 0x01:
       *val = ISM6HG256X_XL_VERY_LIGHT;
       break;
 
-    case ISM6HG256X_XL_LIGHT:
+    case 0x02:
       *val = ISM6HG256X_XL_LIGHT;
       break;
 
-    case ISM6HG256X_XL_MEDIUM:
+    case 0x03:
       *val = ISM6HG256X_XL_MEDIUM;
       break;
 
-    case ISM6HG256X_XL_STRONG:
+    case 0x04:
       *val = ISM6HG256X_XL_STRONG;
       break;
 
-    case ISM6HG256X_XL_VERY_STRONG:
+    case 0x05:
       *val = ISM6HG256X_XL_VERY_STRONG;
       break;
 
-    case ISM6HG256X_XL_AGGRESSIVE:
+    case 0x06:
       *val = ISM6HG256X_XL_AGGRESSIVE;
       break;
 
-    case ISM6HG256X_XL_XTREME:
+    case 0x07:
       *val = ISM6HG256X_XL_XTREME;
       break;
 
@@ -6646,14 +5862,7 @@ int32_t ism6hg256x_filt_xl_lp2_bandwidth_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enable accelerometer LPS2 (Low Pass Filter 2) filtering stage.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable accelerometer LPS2 (Low Pass Filter 2) filtering stage.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_xl_lp2_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl9_t ctrl9;
@@ -6669,14 +5878,7 @@ int32_t ism6hg256x_filt_xl_lp2_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enable accelerometer LPS2 (Low Pass Filter 2) filtering stage.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable accelerometer LPS2 (Low Pass Filter 2) filtering stage.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_xl_lp2_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl9_t ctrl9;
@@ -6693,14 +5895,6 @@ int32_t ism6hg256x_filt_xl_lp2_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Accelerometer slope filter / high-pass filter selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Accelerometer slope filter / high-pass filter selection.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_filt_xl_hp_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl9_t ctrl9;
@@ -6716,14 +5910,7 @@ int32_t ism6hg256x_filt_xl_hp_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Accelerometer slope filter / high-pass filter selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Accelerometer slope filter / high-pass filter selection.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_xl_hp_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl9_t ctrl9;
@@ -6740,14 +5927,6 @@ int32_t ism6hg256x_filt_xl_hp_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Enables accelerometer LPF2 and HPF fast-settling mode. The filter sets the first sample.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables accelerometer LPF2 and HPF fast-settling mode. The filter sets the first sample.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_filt_xl_fast_settling_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ctrl9_t ctrl9;
@@ -6763,14 +5942,7 @@ int32_t ism6hg256x_filt_xl_fast_settling_set(const stmdev_ctx_t *ctx, uint8_t va
   return ret;
 }
 
-/**
-  * @brief  Enables accelerometer LPF2 and HPF fast-settling mode. The filter sets the first sample.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables accelerometer LPF2 and HPF fast-settling mode. The filter sets the first sample.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_xl_fast_settling_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl9_t ctrl9;
@@ -6787,14 +5959,6 @@ int32_t ism6hg256x_filt_xl_fast_settling_get(const stmdev_ctx_t *ctx, uint8_t *v
   return ret;
 }
 
-/**
-  * @brief  Accelerometer high-pass filter mode.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      HP_MD_NORMAL, HP_MD_REFERENCE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_filt_xl_hp_mode_set(const stmdev_ctx_t *ctx,
                                        ism6hg256x_filt_xl_hp_mode_t val)
 {
@@ -6805,20 +5969,14 @@ int32_t ism6hg256x_filt_xl_hp_mode_set(const stmdev_ctx_t *ctx,
   if (ret == 0)
   {
     ctrl9.hp_ref_mode_xl = (uint8_t)val & 0x01U;
+    ctrl9.hp_slope_xl_en = ((uint8_t)val & 0x02U) >> 1;
     ret = ism6hg256x_write_reg(ctx, ISM6HG256X_CTRL9, (uint8_t *)&ctrl9, 1);
   }
 
   return ret;
 }
 
-/**
-  * @brief  Accelerometer high-pass filter mode.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      HP_MD_NORMAL, HP_MD_REFERENCE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_xl_hp_mode_get(const stmdev_ctx_t *ctx,
                                        ism6hg256x_filt_xl_hp_mode_t *val)
 {
@@ -6826,37 +5984,35 @@ int32_t ism6hg256x_filt_xl_hp_mode_get(const stmdev_ctx_t *ctx,
   int32_t ret;
 
   ret = ism6hg256x_read_reg(ctx, ISM6HG256X_CTRL9, (uint8_t *)&ctrl9, 1);
+
   if (ret != 0)
   {
     return ret;
   }
 
-  switch (ctrl9.hp_ref_mode_xl)
+  switch (ctrl9.hp_ref_mode_xl | (ctrl9.hp_slope_xl_en << 1))
   {
-    case ISM6HG256X_HP_MD_NORMAL:
-      *val = ISM6HG256X_HP_MD_NORMAL;
+    case 0x02:
+      *val = ISM6HG256X_HP_MD_NORMAL_SLOPE_ON;
       break;
 
-    case ISM6HG256X_HP_MD_REFERENCE:
+    case 0x00:
+      *val = ISM6HG256X_HP_MD_NORMAL_SLOPE_OFF;
+      break;
+
+    case 0x03:
       *val = ISM6HG256X_HP_MD_REFERENCE;
       break;
 
     default:
-      *val = ISM6HG256X_HP_MD_NORMAL;
+      *val = ISM6HG256X_HP_MD_NORMAL_SLOPE_OFF;
       break;
   }
 
   return ret;
 }
 
-/**
-  * @brief  HPF or SLOPE filter selection on wake-up and Activity/Inactivity functions.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      WK_FEED_SLOPE, WK_FEED_HIGH_PASS, WK_FEED_LP_WITH_OFFSET,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_wkup_act_feed_set(const stmdev_ctx_t *ctx,
                                           ism6hg256x_filt_wkup_act_feed_t val)
 {
@@ -6884,14 +6040,7 @@ int32_t ism6hg256x_filt_wkup_act_feed_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  HPF or SLOPE filter selection on wake-up and Activity/Inactivity functions.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      WK_FEED_SLOPE, WK_FEED_HIGH_PASS, WK_FEED_LP_WITH_OFFSET,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_wkup_act_feed_get(const stmdev_ctx_t *ctx,
                                           ism6hg256x_filt_wkup_act_feed_t *val)
 {
@@ -6908,15 +6057,15 @@ int32_t ism6hg256x_filt_wkup_act_feed_get(const stmdev_ctx_t *ctx,
 
   switch ((wake_up_ths.usr_off_on_wu << 1) + tap_cfg0.slope_fds)
   {
-    case ISM6HG256X_WK_FEED_SLOPE:
+    case 0x00:
       *val = ISM6HG256X_WK_FEED_SLOPE;
       break;
 
-    case ISM6HG256X_WK_FEED_HIGH_PASS:
+    case 0x01:
       *val = ISM6HG256X_WK_FEED_HIGH_PASS;
       break;
 
-    case ISM6HG256X_WK_FEED_LP_WITH_OFFSET:
+    case 0x03:
       *val = ISM6HG256X_WK_FEED_LP_WITH_OFFSET;
       break;
 
@@ -6928,14 +6077,7 @@ int32_t ism6hg256x_filt_wkup_act_feed_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Mask hw function triggers when xl is settling.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0 or 1,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mask_trigger_xl_settl_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_tap_cfg0_t tap_cfg0;
@@ -6952,14 +6094,7 @@ int32_t ism6hg256x_mask_trigger_xl_settl_set(const stmdev_ctx_t *ctx, uint8_t va
   return ret;
 }
 
-/**
-  * @brief  Mask hw function triggers when xl is settling.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0 or 1,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mask_trigger_xl_settl_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_tap_cfg0_t tap_cfg0;
@@ -6976,14 +6111,7 @@ int32_t ism6hg256x_mask_trigger_xl_settl_get(const stmdev_ctx_t *ctx, uint8_t *v
   return ret;
 }
 
-/**
-  * @brief  LPF2 filter on 6D (sixd) function selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SIXD_FEED_ODR_DIV_2, SIXD_FEED_LOW_PASS,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_sixd_feed_set(const stmdev_ctx_t *ctx,
                                       ism6hg256x_filt_sixd_feed_t val)
 {
@@ -7001,14 +6129,7 @@ int32_t ism6hg256x_filt_sixd_feed_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  LPF2 filter on 6D (sixd) function selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SIXD_FEED_ODR_DIV_2, SIXD_FEED_LOW_PASS,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_sixd_feed_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_filt_sixd_feed_t *val)
 {
@@ -7023,11 +6144,11 @@ int32_t ism6hg256x_filt_sixd_feed_get(const stmdev_ctx_t *ctx,
 
   switch (tap_cfg0.low_pass_on_6d)
   {
-    case ISM6HG256X_SIXD_FEED_ODR_DIV_2:
+    case 0x00:
       *val = ISM6HG256X_SIXD_FEED_ODR_DIV_2;
       break;
 
-    case ISM6HG256X_SIXD_FEED_LOW_PASS:
+    case 0x01:
       *val = ISM6HG256X_SIXD_FEED_LOW_PASS;
       break;
 
@@ -7039,14 +6160,6 @@ int32_t ism6hg256x_filt_sixd_feed_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope digital LPF_EIS filter bandwidth selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      EIS_LP_NORMAL, EIS_LP_LIGHT,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_filt_gy_eis_lp_bandwidth_set(const stmdev_ctx_t *ctx,
                                                 ism6hg256x_filt_gy_eis_lp_bandwidth_t val)
 {
@@ -7064,14 +6177,7 @@ int32_t ism6hg256x_filt_gy_eis_lp_bandwidth_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope digital LPF_EIS filter bandwidth selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      EIS_LP_NORMAL, EIS_LP_LIGHT,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_gy_eis_lp_bandwidth_get(const stmdev_ctx_t *ctx,
                                                 ism6hg256x_filt_gy_eis_lp_bandwidth_t *val)
 {
@@ -7086,11 +6192,11 @@ int32_t ism6hg256x_filt_gy_eis_lp_bandwidth_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl_eis.lpf_g_eis_bw)
   {
-    case ISM6HG256X_EIS_LP_NORMAL:
+    case 0x00:
       *val = ISM6HG256X_EIS_LP_NORMAL;
       break;
 
-    case ISM6HG256X_EIS_LP_LIGHT:
+    case 0x01:
       *val = ISM6HG256X_EIS_LP_LIGHT;
       break;
 
@@ -7102,14 +6208,7 @@ int32_t ism6hg256x_filt_gy_eis_lp_bandwidth_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope OIS digital LPF1 filter bandwidth selection. This function works also on OIS interface (IF2_CTRL2_OIS = UI_CTRL2_OIS).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_GY_LP_NORMAL, OIS_GY_LP_STRONG, OIS_GY_LP_AGGRESSIVE, OIS_GY_LP_LIGHT,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_gy_ois_lp_bandwidth_set(const stmdev_ctx_t *ctx,
                                                 ism6hg256x_filt_gy_ois_lp_bandwidth_t val)
 {
@@ -7127,14 +6226,7 @@ int32_t ism6hg256x_filt_gy_ois_lp_bandwidth_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Gyroscope OIS digital LPF1 filter bandwidth selection. This function works also on OIS interface (IF2_CTRL2_OIS = UI_CTRL2_OIS).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_GY_LP_NORMAL, OIS_GY_LP_STRONG, OIS_GY_LP_AGGRESSIVE, OIS_GY_LP_LIGHT,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_gy_ois_lp_bandwidth_get(const stmdev_ctx_t *ctx,
                                                 ism6hg256x_filt_gy_ois_lp_bandwidth_t *val)
 {
@@ -7150,19 +6242,19 @@ int32_t ism6hg256x_filt_gy_ois_lp_bandwidth_get(const stmdev_ctx_t *ctx,
 
   switch (ui_ctrl2_ois.lpf1_g_ois_bw)
   {
-    case ISM6HG256X_OIS_GY_LP_NORMAL:
+    case 0x00:
       *val = ISM6HG256X_OIS_GY_LP_NORMAL;
       break;
 
-    case ISM6HG256X_OIS_GY_LP_STRONG:
+    case 0x01:
       *val = ISM6HG256X_OIS_GY_LP_STRONG;
       break;
 
-    case ISM6HG256X_OIS_GY_LP_AGGRESSIVE:
+    case 0x02:
       *val = ISM6HG256X_OIS_GY_LP_AGGRESSIVE;
       break;
 
-    case ISM6HG256X_OIS_GY_LP_LIGHT:
+    case 0x03:
       *val = ISM6HG256X_OIS_GY_LP_LIGHT;
       break;
 
@@ -7174,14 +6266,7 @@ int32_t ism6hg256x_filt_gy_ois_lp_bandwidth_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects accelerometer OIS channel bandwidth. This function works also on OIS interface (IF2_CTRL3_OIS = UI_CTRL3_OIS).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_XL_LP_ULTRA_LIGHT, OIS_XL_LP_VERY_LIGHT, OIS_XL_LP_LIGHT, OIS_XL_LP_NORMAL, OIS_XL_LP_STRONG, OIS_XL_LP_VERY_STRONG, OIS_XL_LP_AGGRESSIVE, OIS_XL_LP_XTREME,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_xl_ois_lp_bandwidth_set(const stmdev_ctx_t *ctx,
                                                 ism6hg256x_filt_xl_ois_lp_bandwidth_t val)
 {
@@ -7199,14 +6284,7 @@ int32_t ism6hg256x_filt_xl_ois_lp_bandwidth_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects accelerometer OIS channel bandwidth. This function works also on OIS interface (IF2_CTRL3_OIS = UI_CTRL3_OIS).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_XL_LP_ULTRA_LIGHT, OIS_XL_LP_VERY_LIGHT, OIS_XL_LP_LIGHT, OIS_XL_LP_NORMAL, OIS_XL_LP_STRONG, OIS_XL_LP_VERY_STRONG, OIS_XL_LP_AGGRESSIVE, OIS_XL_LP_XTREME,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_filt_xl_ois_lp_bandwidth_get(const stmdev_ctx_t *ctx,
                                                 ism6hg256x_filt_xl_ois_lp_bandwidth_t *val)
 {
@@ -7221,35 +6299,35 @@ int32_t ism6hg256x_filt_xl_ois_lp_bandwidth_get(const stmdev_ctx_t *ctx,
 
   switch (ui_ctrl3_ois.lpf_xl_ois_bw)
   {
-    case ISM6HG256X_OIS_XL_LP_ULTRA_LIGHT:
+    case 0x00:
       *val = ISM6HG256X_OIS_XL_LP_ULTRA_LIGHT;
       break;
 
-    case ISM6HG256X_OIS_XL_LP_VERY_LIGHT:
+    case 0x01:
       *val = ISM6HG256X_OIS_XL_LP_VERY_LIGHT;
       break;
 
-    case ISM6HG256X_OIS_XL_LP_LIGHT:
+    case 0x02:
       *val = ISM6HG256X_OIS_XL_LP_LIGHT;
       break;
 
-    case ISM6HG256X_OIS_XL_LP_NORMAL:
+    case 0x03:
       *val = ISM6HG256X_OIS_XL_LP_NORMAL;
       break;
 
-    case ISM6HG256X_OIS_XL_LP_STRONG:
+    case 0x04:
       *val = ISM6HG256X_OIS_XL_LP_STRONG;
       break;
 
-    case ISM6HG256X_OIS_XL_LP_VERY_STRONG:
+    case 0x05:
       *val = ISM6HG256X_OIS_XL_LP_VERY_STRONG;
       break;
 
-    case ISM6HG256X_OIS_XL_LP_AGGRESSIVE:
+    case 0x06:
       *val = ISM6HG256X_OIS_XL_LP_AGGRESSIVE;
       break;
 
-    case ISM6HG256X_OIS_XL_LP_XTREME:
+    case 0x07:
       *val = ISM6HG256X_OIS_XL_LP_XTREME;
       break;
 
@@ -7261,27 +6339,7 @@ int32_t ism6hg256x_filt_xl_ois_lp_bandwidth_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Finite State Machine (FSM)
-  * @brief     This section groups all the functions that manage the
-  *            state_machine.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Enables the control of the CTRL registers to FSM (FSM can change some configurations of the device autonomously).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      PROTECT_CTRL_REGS, WRITE_CTRL_REG,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fsm_permission_set(const stmdev_ctx_t *ctx,
                                       ism6hg256x_fsm_permission_t val)
 {
@@ -7299,14 +6357,7 @@ int32_t ism6hg256x_fsm_permission_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enables the control of the CTRL registers to FSM (FSM can change some configurations of the device autonomously).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      PROTECT_CTRL_REGS, WRITE_CTRL_REG,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_permission_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_fsm_permission_t *val)
 {
@@ -7321,11 +6372,11 @@ int32_t ism6hg256x_fsm_permission_get(const stmdev_ctx_t *ctx,
 
   switch (func_cfg_access.fsm_wr_ctrl_en)
   {
-    case ISM6HG256X_PROTECT_CTRL_REGS:
+    case 0x00:
       *val = ISM6HG256X_PROTECT_CTRL_REGS;
       break;
 
-    case ISM6HG256X_WRITE_CTRL_REG:
+    case 0x01:
       *val = ISM6HG256X_WRITE_CTRL_REG;
       break;
 
@@ -7337,14 +6388,7 @@ int32_t ism6hg256x_fsm_permission_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Get the FSM permission status
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0: All reg writable from std if - 1: some regs are under FSM control.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_permission_status(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ctrl_status_t ctrl_status;
@@ -7361,14 +6405,7 @@ int32_t ism6hg256x_fsm_permission_status(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Enable Finite State Machine (FSM) feature.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable Finite State Machine (FSM) feature.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_fsm_mode_t val)
 {
   ism6hg256x_emb_func_en_b_t emb_func_en_b;
@@ -7416,14 +6453,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enable Finite State Machine (FSM) feature.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable Finite State Machine (FSM) feature.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_fsm_mode_t *val)
 {
   ism6hg256x_fsm_enable_t fsm_enable;
@@ -7456,14 +6486,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  FSM long counter status register. Long counter value is an unsigned integer value (16-bit format).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM long counter status register. Long counter value is an unsigned integer value (16-bit format).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_long_cnt_set(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2];
@@ -7486,14 +6509,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  FSM long counter status register. Long counter value is an unsigned integer value (16-bit format).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM long counter status register. Long counter value is an unsigned integer value (16-bit format).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_long_cnt_get(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2];
@@ -7520,14 +6536,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  FSM output registers[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM output registers
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_out_get(const stmdev_ctx_t *ctx, ism6hg256x_fsm_out_t *val)
 {
   int32_t ret;
@@ -7546,14 +6555,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Finite State Machine Output Data Rate (ODR) configuration.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM_15Hz, FSM_30Hz, FSM_60Hz, FSM_120Hz, FSM_240Hz, FSM_480Hz, FSM_960Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_data_rate_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_fsm_data_rate_t val)
 {
@@ -7580,14 +6582,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Finite State Machine Output Data Rate (ODR) configuration.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM_15Hz, FSM_30Hz, FSM_60Hz, FSM_120Hz, FSM_240Hz, FSM_480Hz, FSM_960Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_data_rate_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_fsm_data_rate_t *val)
 {
@@ -7611,31 +6606,31 @@ exit:
 
   switch (fsm_odr.fsm_odr)
   {
-    case ISM6HG256X_FSM_15Hz:
+    case 0x00:
       *val = ISM6HG256X_FSM_15Hz;
       break;
 
-    case ISM6HG256X_FSM_30Hz:
+    case 0x01:
       *val = ISM6HG256X_FSM_30Hz;
       break;
 
-    case ISM6HG256X_FSM_60Hz:
+    case 0x02:
       *val = ISM6HG256X_FSM_60Hz;
       break;
 
-    case ISM6HG256X_FSM_120Hz:
+    case 0x03:
       *val = ISM6HG256X_FSM_120Hz;
       break;
 
-    case ISM6HG256X_FSM_240Hz:
+    case 0x04:
       *val = ISM6HG256X_FSM_240Hz;
       break;
 
-    case ISM6HG256X_FSM_480Hz:
+    case 0x05:
       *val = ISM6HG256X_FSM_480Hz;
       break;
 
-    case ISM6HG256X_FSM_960Hz:
+    case 0x06:
       *val = ISM6HG256X_FSM_960Hz;
       break;
 
@@ -7657,6 +6652,17 @@ exit:
  *
  * Released under BSD-3-Clause License
  */
+
+#ifndef NPY_HALF_GENERATE_OVERFLOW
+#define NPY_HALF_GENERATE_OVERFLOW  0 /* do not trigger FP overflow */
+#endif
+#ifndef NPY_HALF_GENERATE_UNDERFLOW
+#define NPY_HALF_GENERATE_UNDERFLOW 0 /* do not trigger FP underflow */
+#endif
+#ifndef NPY_HALF_ROUND_TIES_TO_EVEN
+#define NPY_HALF_ROUND_TIES_TO_EVEN 1
+#endif
+
 typedef union
 {
   float_t f;
@@ -7813,15 +6819,18 @@ static uint32_t npy_halfbits_to_floatbits(uint16_t h)
 {
   uint16_t h_exp = (h & 0x7c00u);
   uint32_t f_sgn = ((uint32_t)h & 0x8000u) << 16;
+  uint32_t result = 0u;
+
   switch (h_exp)
   {
     case 0x0000u:   // 0 or subnormal
     {
-      uint16_t h_sig = (h & 0x03ffu);
+      uint16_t h_sig = (uint16_t)(h & 0x03ffu);
       // Signed zero
       if (h_sig == 0)
       {
-        return f_sgn;
+        result = f_sgn;
+        break;
       }
       // Subnormal
       h_sig <<= 1;
@@ -7831,16 +6840,21 @@ static uint32_t npy_halfbits_to_floatbits(uint16_t h)
         h_exp++;
       }
       uint32_t f_exp = ((uint32_t)(127 - 15 - h_exp)) << 23;
-      uint32_t f_sig = ((uint32_t)(h_sig & 0x03ffu)) << 13;
-      return f_sgn + f_exp + f_sig;
+      uint32_t f_sig = ((uint32_t)h_sig & 0x03ffu) << 13;
+      result = f_sgn + f_exp + f_sig;
+      break;
     }
     case 0x7c00u: // inf or NaN
       // All-ones exponent and a copy of the significand
-      return f_sgn + 0x7f800000u + (((uint32_t)(h & 0x03ffu)) << 13);
+      result = f_sgn + 0x7f800000u + (((uint32_t)h & 0x03ffu) << 13);
+      break;
     default: // normalized
       // Just need to adjust the exponent and shift
-      return f_sgn + (((uint32_t)(h & 0x7fffu) + 0x1c000u) << 13);
+      result = f_sgn + ((((uint32_t)h & 0x7fffu) + 0x1c000u) << 13);
+      break;
   }
+
+  return result;
 }
 
 static float_t npy_half_to_float(uint16_t h)
@@ -7852,18 +6866,9 @@ static float_t npy_half_to_float(uint16_t h)
   return conv.f;
 }
 
-/**
-  * @brief  SFLP GBIAS value. The register value is expressed as half-precision
-  *         floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent
-  *          bits; F: 10 fraction bits).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      GBIAS x/y/z val.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_game_gbias_set(const stmdev_ctx_t *ctx,
-                                       ism6hg256x_sflp_gbias_t *val)
+                                       const ism6hg256x_sflp_gbias_t *val)
 {
   ism6hg256x_sflp_data_rate_t sflp_odr;
   uint16_t gbias_hf[3];
@@ -7919,14 +6924,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  External sensor sensitivity value register for the Finite State Machine (r/w). This register corresponds to the conversion value of the external sensor. The register value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits). Default value is 0x1624 (when using an external magnetometer this value corresponds to 0.0015 gauss/LSB).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      External sensor sensitivity value register for the Finite State Machine (r/w). This register corresponds to the conversion value of the external sensor. The register value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits). Default value is 0x1624 (when using an external magnetometer this value corresponds to 0.0015 gauss/LSB).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_sensitivity_set(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2];
@@ -7939,14 +6937,6 @@ int32_t ism6hg256x_fsm_ext_sens_sensitivity_set(const stmdev_ctx_t *ctx, uint16_
   return ret;
 }
 
-/**
-  * @brief  External sensor sensitivity value register for the Finite State Machine (r/w). This register corresponds to the conversion value of the external sensor. The register value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits). Default value is 0x1624 (when using an external magnetometer this value corresponds to 0.0015 gauss/LSB).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      External sensor sensitivity value register for the Finite State Machine (r/w). This register corresponds to the conversion value of the external sensor. The register value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits). Default value is 0x1624 (when using an external magnetometer this value corresponds to 0.0015 gauss/LSB).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fsm_ext_sens_sensitivity_get(const stmdev_ctx_t *ctx,
                                                 uint16_t *val)
 {
@@ -7965,14 +6955,7 @@ int32_t ism6hg256x_fsm_ext_sens_sensitivity_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor offsets (X,Y,Z). The values are expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      External sensor offsets (X,Y,Z). The values are expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_offset_set(const stmdev_ctx_t *ctx,
                                            ism6hg256x_xl_fsm_ext_sens_offset_t val)
 {
@@ -7990,14 +6973,7 @@ int32_t ism6hg256x_fsm_ext_sens_offset_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor offsets (X,Y,Z). The values are expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      External sensor offsets (X,Y,Z). The values are expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_offset_get(const stmdev_ctx_t *ctx,
                                            ism6hg256x_xl_fsm_ext_sens_offset_t *val)
 {
@@ -8020,14 +6996,6 @@ int32_t ism6hg256x_fsm_ext_sens_offset_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor transformation matrix. The value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      External sensor transformation matrix. The value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fsm_ext_sens_matrix_set(const stmdev_ctx_t *ctx,
                                            ism6hg256x_xl_fsm_ext_sens_matrix_t val)
 {
@@ -8051,14 +7019,7 @@ int32_t ism6hg256x_fsm_ext_sens_matrix_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor transformation matrix. The value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      External sensor transformation matrix. The value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_matrix_get(const stmdev_ctx_t *ctx,
                                            ism6hg256x_xl_fsm_ext_sens_matrix_t *val)
 {
@@ -8087,14 +7048,7 @@ int32_t ism6hg256x_fsm_ext_sens_matrix_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor z-axis coordinates rotation.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Z_EQ_Y, Z_EQ_MIN_Y, Z_EQ_X, Z_EQ_MIN_X, Z_EQ_MIN_Z, Z_EQ_Z,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_z_orient_set(const stmdev_ctx_t *ctx,
                                              ism6hg256x_fsm_ext_sens_z_orient_t val)
 {
@@ -8112,14 +7066,7 @@ int32_t ism6hg256x_fsm_ext_sens_z_orient_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor z-axis coordinates rotation.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Z_EQ_Y, Z_EQ_MIN_Y, Z_EQ_X, Z_EQ_MIN_X, Z_EQ_MIN_Z, Z_EQ_Z,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_z_orient_get(const stmdev_ctx_t *ctx,
                                              ism6hg256x_fsm_ext_sens_z_orient_t *val)
 {
@@ -8134,27 +7081,27 @@ int32_t ism6hg256x_fsm_ext_sens_z_orient_get(const stmdev_ctx_t *ctx,
 
   switch (ext_cfg_a.ext_z_axis)
   {
-    case ISM6HG256X_Z_EQ_Y:
+    case 0x00:
       *val = ISM6HG256X_Z_EQ_Y;
       break;
 
-    case ISM6HG256X_Z_EQ_MIN_Y:
+    case 0x01:
       *val = ISM6HG256X_Z_EQ_MIN_Y;
       break;
 
-    case ISM6HG256X_Z_EQ_X:
+    case 0x02:
       *val = ISM6HG256X_Z_EQ_X;
       break;
 
-    case ISM6HG256X_Z_EQ_MIN_X:
+    case 0x03:
       *val = ISM6HG256X_Z_EQ_MIN_X;
       break;
 
-    case ISM6HG256X_Z_EQ_MIN_Z:
+    case 0x04:
       *val = ISM6HG256X_Z_EQ_MIN_Z;
       break;
 
-    case ISM6HG256X_Z_EQ_Z:
+    case 0x05:
       *val = ISM6HG256X_Z_EQ_Z;
       break;
 
@@ -8166,14 +7113,7 @@ int32_t ism6hg256x_fsm_ext_sens_z_orient_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor Y-axis coordinates rotation.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Y_EQ_Y, Y_EQ_MIN_Y, Y_EQ_X, Y_EQ_MIN_X, Y_EQ_MIN_Z, Y_EQ_Z,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_y_orient_set(const stmdev_ctx_t *ctx,
                                              ism6hg256x_fsm_ext_sens_y_orient_t val)
 {
@@ -8190,14 +7130,7 @@ int32_t ism6hg256x_fsm_ext_sens_y_orient_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor Y-axis coordinates rotation.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Y_EQ_Y, Y_EQ_MIN_Y, Y_EQ_X, Y_EQ_MIN_X, Y_EQ_MIN_Z, Y_EQ_Z,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_y_orient_get(const stmdev_ctx_t *ctx,
                                              ism6hg256x_fsm_ext_sens_y_orient_t *val)
 {
@@ -8212,27 +7145,27 @@ int32_t ism6hg256x_fsm_ext_sens_y_orient_get(const stmdev_ctx_t *ctx,
 
   switch (ext_cfg_a.ext_y_axis)
   {
-    case ISM6HG256X_Y_EQ_Y:
+    case 0x00:
       *val = ISM6HG256X_Y_EQ_Y;
       break;
 
-    case ISM6HG256X_Y_EQ_MIN_Y:
+    case 0x01:
       *val = ISM6HG256X_Y_EQ_MIN_Y;
       break;
 
-    case ISM6HG256X_Y_EQ_X:
+    case 0x02:
       *val = ISM6HG256X_Y_EQ_X;
       break;
 
-    case ISM6HG256X_Y_EQ_MIN_X:
+    case 0x03:
       *val = ISM6HG256X_Y_EQ_MIN_X;
       break;
 
-    case ISM6HG256X_Y_EQ_MIN_Z:
+    case 0x04:
       *val = ISM6HG256X_Y_EQ_MIN_Z;
       break;
 
-    case ISM6HG256X_Y_EQ_Z:
+    case 0x05:
       *val = ISM6HG256X_Y_EQ_Z;
       break;
 
@@ -8244,14 +7177,7 @@ int32_t ism6hg256x_fsm_ext_sens_y_orient_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor X-axis coordinates rotation.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      X_EQ_Y, X_EQ_MIN_Y, X_EQ_X, X_EQ_MIN_X, X_EQ_MIN_Z, X_EQ_Z,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_x_orient_set(const stmdev_ctx_t *ctx,
                                              ism6hg256x_fsm_ext_sens_x_orient_t val)
 {
@@ -8268,14 +7194,7 @@ int32_t ism6hg256x_fsm_ext_sens_x_orient_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  External sensor X-axis coordinates rotation.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      X_EQ_Y, X_EQ_MIN_Y, X_EQ_X, X_EQ_MIN_X, X_EQ_MIN_Z, X_EQ_Z,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_ext_sens_x_orient_get(const stmdev_ctx_t *ctx,
                                              ism6hg256x_fsm_ext_sens_x_orient_t *val)
 {
@@ -8290,27 +7209,27 @@ int32_t ism6hg256x_fsm_ext_sens_x_orient_get(const stmdev_ctx_t *ctx,
 
   switch (ext_cfg_b.ext_x_axis)
   {
-    case ISM6HG256X_X_EQ_Y:
+    case 0x00:
       *val = ISM6HG256X_X_EQ_Y;
       break;
 
-    case ISM6HG256X_X_EQ_MIN_Y:
+    case 0x01:
       *val = ISM6HG256X_X_EQ_MIN_Y;
       break;
 
-    case ISM6HG256X_X_EQ_X:
+    case 0x02:
       *val = ISM6HG256X_X_EQ_X;
       break;
 
-    case ISM6HG256X_X_EQ_MIN_X:
+    case 0x03:
       *val = ISM6HG256X_X_EQ_MIN_X;
       break;
 
-    case ISM6HG256X_X_EQ_MIN_Z:
+    case 0x04:
       *val = ISM6HG256X_X_EQ_MIN_Z;
       break;
 
-    case ISM6HG256X_X_EQ_Z:
+    case 0x05:
       *val = ISM6HG256X_X_EQ_Z;
       break;
 
@@ -8322,14 +7241,7 @@ int32_t ism6hg256x_fsm_ext_sens_x_orient_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  High-g accelerometer peak tracking enable.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0: disable, 1: enable
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_hg_peak_tracking_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_init_b_t emb_func_init_b;
@@ -8355,14 +7267,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  High-g accelerometer peak tracking enable.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      0: disable, 1: enable
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_hg_peak_tracking_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_init_b_t emb_func_init_b;
@@ -8387,14 +7292,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Hihg-g accelerometer sensitivity value register for FSM and MLC.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Hihg-g accelerometer sensitivity value
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_hg_sensitivity_set(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2];
@@ -8408,14 +7306,7 @@ int32_t ism6hg256x_xl_hg_sensitivity_set(const stmdev_ctx_t *ctx, uint16_t val)
   return ret;
 }
 
-/**
-  * @brief  Hihg-g accelerometer sensitivity value register for FSM and MLC.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Hihg-g accelerometer sensitivity value
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_xl_hg_sensitivity_get(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2];
@@ -8434,14 +7325,7 @@ int32_t ism6hg256x_xl_hg_sensitivity_get(const stmdev_ctx_t *ctx, uint16_t *val)
   return ret;
 }
 
-/**
-  * @brief  FSM long counter timeout. The long counter timeout value is an unsigned integer value (16-bit format). When the long counter value reached this value, the FSM generates an interrupt.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM long counter timeout. The long counter timeout value is an unsigned integer value (16-bit format). When the long counter value reached this value, the FSM generates an interrupt.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_long_cnt_timeout_set(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2];
@@ -8455,14 +7339,6 @@ int32_t ism6hg256x_fsm_long_cnt_timeout_set(const stmdev_ctx_t *ctx, uint16_t va
   return ret;
 }
 
-/**
-  * @brief  FSM long counter timeout. The long counter timeout value is an unsigned integer value (16-bit format). When the long counter value reached this value, the FSM generates an interrupt.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM long counter timeout. The long counter timeout value is an unsigned integer value (16-bit format). When the long counter value reached this value, the FSM generates an interrupt.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_fsm_long_cnt_timeout_get(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2];
@@ -8481,14 +7357,7 @@ int32_t ism6hg256x_fsm_long_cnt_timeout_get(const stmdev_ctx_t *ctx, uint16_t *v
   return ret;
 }
 
-/**
-  * @brief  FSM number of programs.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM number of programs.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_number_of_programs_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_fsm_programs_t fsm_programs;
@@ -8506,14 +7375,7 @@ int32_t ism6hg256x_fsm_number_of_programs_set(const stmdev_ctx_t *ctx, uint8_t v
   return ret;
 }
 
-/**
-  * @brief  FSM number of programs.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM number of programs.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_number_of_programs_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_fsm_programs_t fsm_programs;
@@ -8529,14 +7391,7 @@ int32_t ism6hg256x_fsm_number_of_programs_get(const stmdev_ctx_t *ctx, uint8_t *
   return ret;
 }
 
-/**
-  * @brief  FSM start address. First available address is 0x35C.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM start address. First available address is 0x35C.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_start_address_set(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2];
@@ -8550,14 +7405,7 @@ int32_t ism6hg256x_fsm_start_address_set(const stmdev_ctx_t *ctx, uint16_t val)
   return ret;
 }
 
-/**
-  * @brief  FSM start address. First available address is 0x35C.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      FSM start address. First available address is 0x35C.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_fsm_start_address_get(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2];
@@ -8575,27 +7423,7 @@ int32_t ism6hg256x_fsm_start_address_get(const stmdev_ctx_t *ctx, uint16_t *val)
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Free fall
-  * @brief     This section group all the functions concerning the free
-  *            fall detection.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Time windows configuration for Free Fall detection 1 LSB = 1/ODR_XL time[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Time windows configuration for Free Fall detection 1 LSB = 1/ODR_XL time
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ff_time_windows_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_wake_up_dur_t wake_up_dur;
@@ -8625,14 +7453,7 @@ int32_t ism6hg256x_ff_time_windows_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Time windows configuration for Free Fall detection 1 LSB = 1/ODR_XL time[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Time windows configuration for Free Fall detection 1 LSB = 1/ODR_XL time
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ff_time_windows_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_wake_up_dur_t wake_up_dur;
@@ -8651,14 +7472,7 @@ int32_t ism6hg256x_ff_time_windows_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Free fall threshold setting.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      156_mg, 219_mg, 250_mg, 312_mg, 344_mg, 406_mg, 469_mg, 500_mg,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ff_thresholds_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_ff_thresholds_t val)
 {
@@ -8675,14 +7489,7 @@ int32_t ism6hg256x_ff_thresholds_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Free fall threshold setting.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      156_mg, 219_mg, 250_mg, 312_mg, 344_mg, 406_mg, 469_mg, 500_mg,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ff_thresholds_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_ff_thresholds_t *val)
 {
@@ -8697,35 +7504,35 @@ int32_t ism6hg256x_ff_thresholds_get(const stmdev_ctx_t *ctx,
 
   switch (free_fall.ff_ths)
   {
-    case ISM6HG256X_156_mg:
+    case 0x00:
       *val = ISM6HG256X_156_mg;
       break;
 
-    case ISM6HG256X_219_mg:
+    case 0x01:
       *val = ISM6HG256X_219_mg;
       break;
 
-    case ISM6HG256X_250_mg:
+    case 0x02:
       *val = ISM6HG256X_250_mg;
       break;
 
-    case ISM6HG256X_312_mg:
+    case 0x03:
       *val = ISM6HG256X_312_mg;
       break;
 
-    case ISM6HG256X_344_mg:
+    case 0x04:
       *val = ISM6HG256X_344_mg;
       break;
 
-    case ISM6HG256X_406_mg:
+    case 0x05:
       *val = ISM6HG256X_406_mg;
       break;
 
-    case ISM6HG256X_469_mg:
+    case 0x06:
       *val = ISM6HG256X_469_mg;
       break;
 
-    case ISM6HG256X_500_mg:
+    case 0x07:
       *val = ISM6HG256X_500_mg;
       break;
 
@@ -8737,27 +7544,7 @@ int32_t ism6hg256x_ff_thresholds_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Machine Learning Core (MLC)
-  * @brief      This section group all the functions concerning the
-  *             usage of Machine Learning Core
-  * @{
-  *
-  */
-
-/**
-  * @brief  It enables Machine Learning Core feature (MLC). When the Machine Learning Core is enabled the Finite State Machine (FSM) programs are executed before executing the MLC algorithms.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      MLC_OFF, MLC_ON, MLC_BEFORE_FSM,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_mlc_set(const stmdev_ctx_t *ctx, ism6hg256x_mlc_mode_t val)
 {
   ism6hg256x_emb_func_en_b_t emb_en_b;
@@ -8803,14 +7590,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  It enables Machine Learning Core feature (MLC). When the Machine Learning Core is enabled the Finite State Machine (FSM) programs are executed before executing the MLC algorithms.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      MLC_OFF, MLC_ON, MLC_BEFORE_FSM,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mlc_get(const stmdev_ctx_t *ctx, ism6hg256x_mlc_mode_t *val)
 {
   ism6hg256x_emb_func_en_b_t emb_en_b;
@@ -8852,14 +7632,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Machine Learning Core Output Data Rate (ODR) configuration.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      MLC_15Hz, MLC_30Hz, MLC_60Hz, MLC_120Hz, MLC_240Hz, MLC_480Hz, MLC_960Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mlc_data_rate_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_mlc_data_rate_t val)
 {
@@ -8886,14 +7659,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Machine Learning Core Output Data Rate (ODR) configuration.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      MLC_15Hz, MLC_30Hz, MLC_60Hz, MLC_120Hz, MLC_240Hz, MLC_480Hz, MLC_960Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mlc_data_rate_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_mlc_data_rate_t *val)
 {
@@ -8910,31 +7676,31 @@ int32_t ism6hg256x_mlc_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch (mlc_odr.mlc_odr)
   {
-    case 0:
+    case 0x00:
       *val = ISM6HG256X_MLC_15Hz;
       break;
 
-    case 1:
+    case 0x01:
       *val = ISM6HG256X_MLC_30Hz;
       break;
 
-    case 2:
+    case 0x02:
       *val = ISM6HG256X_MLC_60Hz;
       break;
 
-    case 3:
+    case 0x03:
       *val = ISM6HG256X_MLC_120Hz;
       break;
 
-    case 4:
+    case 0x04:
       *val = ISM6HG256X_MLC_240Hz;
       break;
 
-    case 5:
+    case 0x05:
       *val = ISM6HG256X_MLC_480Hz;
       break;
 
-    case 6:
+    case 0x06:
       *val = ISM6HG256X_MLC_960Hz;
       break;
 
@@ -8946,14 +7712,7 @@ int32_t ism6hg256x_mlc_data_rate_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Output value of all MLC decision trees.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Output value of all MLC decision trees.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mlc_out_get(const stmdev_ctx_t *ctx, ism6hg256x_mlc_out_t *val)
 {
   int32_t ret;
@@ -8968,14 +7727,7 @@ int32_t ism6hg256x_mlc_out_get(const stmdev_ctx_t *ctx, ism6hg256x_mlc_out_t *va
   return ret;
 }
 
-/**
-  * @brief  External sensor sensitivity value register for the Machine Learning Core. This register corresponds to the conversion value of the external sensor. The register value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).Default value is 0x3C00 (when using an external magnetometer this value corresponds to 1 gauss/LSB).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      External sensor sensitivity value register for the Machine Learning Core. This register corresponds to the conversion value of the external sensor. The register value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).Default value is 0x3C00 (when using an external magnetometer this value corresponds to 1 gauss/LSB).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_mlc_ext_sens_sensitivity_set(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2];
@@ -8990,14 +7742,6 @@ int32_t ism6hg256x_mlc_ext_sens_sensitivity_set(const stmdev_ctx_t *ctx, uint16_
   return ret;
 }
 
-/**
-  * @brief  External sensor sensitivity value register for the Machine Learning Core. This register corresponds to the conversion value of the external sensor. The register value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).Default value is 0x3C00 (when using an external magnetometer this value corresponds to 1 gauss/LSB).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      External sensor sensitivity value register for the Machine Learning Core. This register corresponds to the conversion value of the external sensor. The register value is expressed as half-precision floating-point format: SEEEEEFFFFFFFFFF (S: 1 sign bit; E: 5 exponent bits; F: 10 fraction bits).Default value is 0x3C00 (when using an external magnetometer this value corresponds to 1 gauss/LSB).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_mlc_ext_sens_sensitivity_get(const stmdev_ctx_t *ctx,
                                                 uint16_t *val)
 {
@@ -9017,27 +7761,6 @@ int32_t ism6hg256x_mlc_ext_sens_sensitivity_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
-
-/**
-  * @defgroup  Optical Image Stabilization (OIS)
-  * @brief     This section groups all the functions concerning
-  *            Optical Image Stabilization (OIS).
-  * @{
-  *
-  */
-
-/**
-  * @brief  Enable the full control of OIS configurations from the UI (User Interface).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_CTRL_FROM_OIS, OIS_CTRL_FROM_UI,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ois_ctrl_mode_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_ois_ctrl_mode_t val)
 {
@@ -9054,14 +7777,7 @@ int32_t ism6hg256x_ois_ctrl_mode_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enable the full control of OIS configurations from the UI (User Interface).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_CTRL_FROM_OIS, OIS_CTRL_FROM_UI,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_ctrl_mode_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_ois_ctrl_mode_t *val)
 {
@@ -9076,11 +7792,11 @@ int32_t ism6hg256x_ois_ctrl_mode_get(const stmdev_ctx_t *ctx,
 
   switch (func_cfg_access.ois_ctrl_from_ui)
   {
-    case ISM6HG256X_OIS_CTRL_FROM_OIS:
+    case 0x00:
       *val = ISM6HG256X_OIS_CTRL_FROM_OIS;
       break;
 
-    case ISM6HG256X_OIS_CTRL_FROM_UI:
+    case 0x01:
       *val = ISM6HG256X_OIS_CTRL_FROM_UI;
       break;
 
@@ -9092,14 +7808,7 @@ int32_t ism6hg256x_ois_ctrl_mode_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Resets the control registers of OIS from the UI (User Interface)[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Resets the control registers of OIS from the UI (User Interface)
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_reset_set(const stmdev_ctx_t *ctx, int8_t val)
 {
   ism6hg256x_func_cfg_access_t func_cfg_access;
@@ -9115,14 +7824,7 @@ int32_t ism6hg256x_ois_reset_set(const stmdev_ctx_t *ctx, int8_t val)
   return ret;
 }
 
-/**
-  * @brief  Resets the control registers of OIS from the UI (User Interface)[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Resets the control registers of OIS from the UI (User Interface)
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_reset_get(const stmdev_ctx_t *ctx, int8_t *val)
 {
   ism6hg256x_func_cfg_access_t func_cfg_access;
@@ -9138,14 +7840,7 @@ int32_t ism6hg256x_ois_reset_get(const stmdev_ctx_t *ctx, int8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Enable/disable pull up on OIS interface.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable/disable pull up on OIS interface.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_interface_pull_up_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_pin_ctrl_t pin_ctrl;
@@ -9161,14 +7856,7 @@ int32_t ism6hg256x_ois_interface_pull_up_set(const stmdev_ctx_t *ctx, uint8_t va
   return ret;
 }
 
-/**
-  * @brief  Enable/disable pull up on OIS interface.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable/disable pull up on OIS interface.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_interface_pull_up_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_pin_ctrl_t pin_ctrl;
@@ -9184,14 +7872,7 @@ int32_t ism6hg256x_ois_interface_pull_up_get(const stmdev_ctx_t *ctx, uint8_t *v
   return ret;
 }
 
-/**
-  * @brief  Handshake for (User Interface) UI / (OIS interface) IF2 shared registers. ACK: This bit acknowledges the handshake. If the secondary interface is not accessing the shared registers, this bit is set to 1 by the device and the R/W operation on the UI_IF2_SHARED registers is allowed on the primary interface. REQ: This bit is used by the primary interface controller to request access to the UI_IF2_SHARED registers. When the R/W operation is finished, the controller must reset this bit.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Handshake for (User Interface) UI / (OIS interface) IF2 shared registers. ACK: This bit acknowledges the handshake. If the secondary interface is not accessing the shared registers, this bit is set to 1 by the device and the R/W operation on the UI_IF2_SHARED registers is allowed on the primary interface. REQ: This bit is used by the primary interface controller to request access to the UI_IF2_SHARED registers. When the R/W operation is finished, the controller must reset this bit.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_handshake_from_ui_set(const stmdev_ctx_t *ctx,
                                              ism6hg256x_ois_handshake_t val)
 {
@@ -9209,14 +7890,6 @@ int32_t ism6hg256x_ois_handshake_from_ui_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Handshake for (User Interface) UI / (OIS interface) IF2 shared registers. ACK: This bit acknowledges the handshake. If the secondary interface is not accessing the shared registers, this bit is set to 1 by the device and the R/W operation on the UI_IF2_SHARED registers is allowed on the primary interface. REQ: This bit is used by the primary interface controller to request access to the UI_IF2_SHARED registers. When the R/W operation is finished, the controller must reset this bit.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Handshake for (User Interface) UI / (OIS interface) IF2 shared registers. ACK: This bit acknowledges the handshake. If the secondary interface is not accessing the shared registers, this bit is set to 1 by the device and the R/W operation on the UI_IF2_SHARED registers is allowed on the primary interface. REQ: This bit is used by the primary interface controller to request access to the UI_IF2_SHARED registers. When the R/W operation is finished, the controller must reset this bit.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ois_handshake_from_ui_get(const stmdev_ctx_t *ctx,
                                              ism6hg256x_ois_handshake_t *val)
 {
@@ -9235,14 +7908,7 @@ int32_t ism6hg256x_ois_handshake_from_ui_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Handshake for (User Interface) UI / (OIS interface) IF2 shared registers. ACK: This bit acknowledges the handshake. If the secondary interface is not accessing the shared registers, this bit is set to 1 by the device and the R/W operation on the UI_IF2_SHARED registers is allowed on the primary interface. REQ: This bit is used by the primary interface controller to request access to the UI_IF2_SHARED registers. When the R/W operation is finished, the controller must reset this bit.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Handshake for (User Interface) UI / (OIS interface) IF2 shared registers. ACK: This bit acknowledges the handshake. If the secondary interface is not accessing the shared registers, this bit is set to 1 by the device and the R/W operation on the UI_IF2_SHARED registers is allowed on the primary interface. REQ: This bit is used by the primary interface controller to request access to the UI_IF2_SHARED registers. When the R/W operation is finished, the controller must reset this bit.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_handshake_from_ois_set(const stmdev_ctx_t *ctx,
                                               ism6hg256x_ois_handshake_t val)
 {
@@ -9260,14 +7926,6 @@ int32_t ism6hg256x_ois_handshake_from_ois_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Handshake for (User Interface) UI / (OIS interface) IF2 shared registers. ACK: This bit acknowledges the handshake. If the secondary interface is not accessing the shared registers, this bit is set to 1 by the device and the R/W operation on the UI_IF2_SHARED registers is allowed on the primary interface. REQ: This bit is used by the primary interface controller to request access to the UI_IF2_SHARED registers. When the R/W operation is finished, the controller must reset this bit.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Handshake for (User Interface) UI / (OIS interface) IF2 shared registers. ACK: This bit acknowledges the handshake. If the secondary interface is not accessing the shared registers, this bit is set to 1 by the device and the R/W operation on the UI_IF2_SHARED registers is allowed on the primary interface. REQ: This bit is used by the primary interface controller to request access to the UI_IF2_SHARED registers. When the R/W operation is finished, the controller must reset this bit.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ois_handshake_from_ois_get(const stmdev_ctx_t *ctx,
                                               ism6hg256x_ois_handshake_t *val)
 {
@@ -9286,14 +7944,7 @@ int32_t ism6hg256x_ois_handshake_from_ois_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  User interface (UI) / IF2 (OIS) shared registers[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      User interface (UI) / IF2 (OIS) shared registers
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_shared_set(const stmdev_ctx_t *ctx, uint8_t val[6])
 {
   int32_t ret;
@@ -9303,14 +7954,6 @@ int32_t ism6hg256x_ois_shared_set(const stmdev_ctx_t *ctx, uint8_t val[6])
   return ret;
 }
 
-/**
-  * @brief  User interface (UI) / IF2 (OIS) shared registers[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      User interface (UI) / IF2 (OIS) shared registers
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ois_shared_get(const stmdev_ctx_t *ctx, uint8_t val[6])
 {
   int32_t ret;
@@ -9320,14 +7963,7 @@ int32_t ism6hg256x_ois_shared_get(const stmdev_ctx_t *ctx, uint8_t val[6])
   return ret;
 }
 
-/**
-  * @brief  In User Interface (UI) full control mode, enables IF2 (OIS Interface) for reading OIS data. This function works also on OIS (UI_CTRL1_OIS = IF2_CTRL1_OIS).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      In User Interface (UI) full control mode, enables IF2 (OIS Interface) for reading OIS data.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_on_if2_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_ui_ctrl1_ois_t ui_ctrl1_ois;
@@ -9343,14 +7979,6 @@ int32_t ism6hg256x_ois_on_if2_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  In User Interface (UI) full control mode, enables IF2 (OIS Interface) for reading OIS data. This function works also on OIS (UI_CTRL1_OIS = IF2_CTRL1_OIS).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      In User Interface (UI) full control mode, enables IF2 (OIS Interface) for reading OIS data.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ois_on_if2_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_ui_ctrl1_ois_t ui_ctrl1_ois;
@@ -9366,14 +7994,7 @@ int32_t ism6hg256x_ois_on_if2_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Enables gyroscope/accelerometer OIS chain. This function works also on OIS (UI_CTRL1_OIS = IF2_CTRL1_OIS).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables gyroscope/accelerometer OIS chain.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_chain_set(const stmdev_ctx_t *ctx, ism6hg256x_ois_chain_t val)
 {
   ism6hg256x_ui_ctrl1_ois_t ui_ctrl1_ois;
@@ -9390,14 +8011,7 @@ int32_t ism6hg256x_ois_chain_set(const stmdev_ctx_t *ctx, ism6hg256x_ois_chain_t
   return ret;
 }
 
-/**
-  * @brief  Enables gyroscope/accelerometer OIS chain.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables gyroscope/accelerometer OIS chain.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_chain_get(const stmdev_ctx_t *ctx, ism6hg256x_ois_chain_t *val)
 {
   ism6hg256x_ui_ctrl1_ois_t ui_ctrl1_ois;
@@ -9415,14 +8029,7 @@ int32_t ism6hg256x_ois_chain_get(const stmdev_ctx_t *ctx, ism6hg256x_ois_chain_t
   return ret;
 }
 
-/**
-  * @brief  Gyroscope OIS full-scale selection[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_250dps, OIS_500dps, OIS_1000dps, OIS_2000dps,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_gy_full_scale_set(const stmdev_ctx_t *ctx,
                                          ism6hg256x_ois_gy_full_scale_t val)
 {
@@ -9432,21 +8039,14 @@ int32_t ism6hg256x_ois_gy_full_scale_set(const stmdev_ctx_t *ctx,
   ret = ism6hg256x_read_reg(ctx, ISM6HG256X_UI_CTRL2_OIS, (uint8_t *)&ui_ctrl2_ois, 1);
   if (ret == 0)
   {
-    ui_ctrl2_ois.fs_g_ois = (uint8_t)val & 0x03U;
+    ui_ctrl2_ois.fs_g_ois = (uint8_t)val & 0x07U;
     ret = ism6hg256x_write_reg(ctx, ISM6HG256X_UI_CTRL2_OIS, (uint8_t *)&ui_ctrl2_ois, 1);
   }
 
   return ret;
 }
 
-/**
-  * @brief  Gyroscope OIS full-scale selection[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_250dps, OIS_500dps, OIS_1000dps, OIS_2000dps,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_gy_full_scale_get(const stmdev_ctx_t *ctx,
                                          ism6hg256x_ois_gy_full_scale_t *val)
 {
@@ -9461,19 +8061,19 @@ int32_t ism6hg256x_ois_gy_full_scale_get(const stmdev_ctx_t *ctx,
 
   switch (ui_ctrl2_ois.fs_g_ois)
   {
-    case ISM6HG256X_OIS_250dps:
+    case 0x01:
       *val = ISM6HG256X_OIS_250dps;
       break;
 
-    case ISM6HG256X_OIS_500dps:
+    case 0x02:
       *val = ISM6HG256X_OIS_500dps;
       break;
 
-    case ISM6HG256X_OIS_1000dps:
+    case 0x03:
       *val = ISM6HG256X_OIS_1000dps;
       break;
 
-    case ISM6HG256X_OIS_2000dps:
+    case 0x04:
       *val = ISM6HG256X_OIS_2000dps;
       break;
 
@@ -9485,14 +8085,7 @@ int32_t ism6hg256x_ois_gy_full_scale_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects accelerometer OIS channel full-scale.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_2g, OIS_4g, OIS_8g, OIS_16g,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_xl_full_scale_set(const stmdev_ctx_t *ctx,
                                          ism6hg256x_ois_xl_full_scale_t val)
 {
@@ -9509,14 +8102,7 @@ int32_t ism6hg256x_ois_xl_full_scale_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects accelerometer OIS channel full-scale.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      OIS_2g, OIS_4g, OIS_8g, OIS_16g,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ois_xl_full_scale_get(const stmdev_ctx_t *ctx,
                                          ism6hg256x_ois_xl_full_scale_t *val)
 {
@@ -9531,19 +8117,19 @@ int32_t ism6hg256x_ois_xl_full_scale_get(const stmdev_ctx_t *ctx,
 
   switch (ui_ctrl3_ois.fs_xl_ois)
   {
-    case ISM6HG256X_OIS_2g:
+    case 0x00:
       *val = ISM6HG256X_OIS_2g;
       break;
 
-    case ISM6HG256X_OIS_4g:
+    case 0x01:
       *val = ISM6HG256X_OIS_4g;
       break;
 
-    case ISM6HG256X_OIS_8g:
+    case 0x02:
       *val = ISM6HG256X_OIS_8g;
       break;
 
-    case ISM6HG256X_OIS_16g:
+    case 0x03:
       *val = ISM6HG256X_OIS_16g;
       break;
 
@@ -9555,27 +8141,7 @@ int32_t ism6hg256x_ois_xl_full_scale_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Orientation 6D (and 4D)
-  * @brief     This section groups all the functions concerning six position
-  *            detection (6D).
-  * @{
-  *
-  */
-
-/**
-  * @brief  Threshold for 4D/6D function.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      DEG_80, DEG_70, DEG_60, DEG_50,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_6d_threshold_set(const stmdev_ctx_t *ctx,
                                     ism6hg256x_6d_threshold_t val)
 {
@@ -9592,14 +8158,7 @@ int32_t ism6hg256x_6d_threshold_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Threshold for 4D/6D function.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      DEG_80, DEG_70, DEG_60, DEG_50,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_6d_threshold_get(const stmdev_ctx_t *ctx,
                                     ism6hg256x_6d_threshold_t *val)
 {
@@ -9614,19 +8173,19 @@ int32_t ism6hg256x_6d_threshold_get(const stmdev_ctx_t *ctx,
 
   switch (tap_ths_6d.sixd_ths)
   {
-    case ISM6HG256X_DEG_80:
+    case 0x00:
       *val = ISM6HG256X_DEG_80;
       break;
 
-    case ISM6HG256X_DEG_70:
+    case 0x01:
       *val = ISM6HG256X_DEG_70;
       break;
 
-    case ISM6HG256X_DEG_60:
+    case 0x02:
       *val = ISM6HG256X_DEG_60;
       break;
 
-    case ISM6HG256X_DEG_50:
+    case 0x03:
       *val = ISM6HG256X_DEG_50;
       break;
 
@@ -9638,14 +8197,7 @@ int32_t ism6hg256x_6d_threshold_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  4D orientation detection enable. Z-axis position detection is disabled.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      4D orientation detection enable. Z-axis position detection is disabled.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_4d_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_tap_ths_6d_t tap_ths_6d;
@@ -9661,14 +8213,7 @@ int32_t ism6hg256x_4d_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  4D orientation detection enable. Z-axis position detection is disabled.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      4D orientation detection enable. Z-axis position detection is disabled.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_4d_mode_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_tap_ths_6d_t tap_ths_6d;
@@ -9685,27 +8230,7 @@ int32_t ism6hg256x_4d_mode_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  SenseWire (I3C)
-  * @brief     This section group all the functions concerning the
-  *            usage of SenseWire (I3C)
-  * @{
-  *
-  */
-
-/**
-  * @brief  I3C configuration.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      rst_mode, ibi_time, if2_ta0_pid
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_i3c_config_set(const stmdev_ctx_t *ctx,
                                   ism6hg256x_i3c_config_t val)
 {
@@ -9728,14 +8253,7 @@ int32_t ism6hg256x_i3c_config_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  I3C configuration.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      rst_mode, ibi_time, if2_ta0_pid
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_i3c_config_get(const stmdev_ctx_t *ctx,
                                   ism6hg256x_i3c_config_t *val)
 {
@@ -9751,11 +8269,11 @@ int32_t ism6hg256x_i3c_config_get(const stmdev_ctx_t *ctx,
 
   switch (pin_ctrl.ibhr_por_en)
   {
-    case ISM6HG256X_SW_RST_DYN_ADDRESS_RST:
+    case 0x00:
       val->rst_mode = ISM6HG256X_SW_RST_DYN_ADDRESS_RST;
       break;
 
-    case ISM6HG256X_I3C_GLOBAL_RST:
+    case 0x01:
       val->rst_mode = ISM6HG256X_I3C_GLOBAL_RST;
       break;
 
@@ -9772,19 +8290,19 @@ int32_t ism6hg256x_i3c_config_get(const stmdev_ctx_t *ctx,
 
   switch (ctrl5.bus_act_sel)
   {
-    case 0:
+    case 0x00:
       val->ibi_time = ISM6HG256X_IBI_50us;
       break;
 
-    case 1:
+    case 0x01:
       val->ibi_time = ISM6HG256X_IBI_2us;
       break;
 
-    case 2:
+    case 0x02:
       val->ibi_time = ISM6HG256X_IBI_1ms;
       break;
 
-    case 3:
+    case 0x03:
       val->ibi_time = ISM6HG256X_IBI_50ms;
       break;
 
@@ -9798,27 +8316,7 @@ int32_t ism6hg256x_i3c_config_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Sensor hub
-  * @brief     This section groups all the functions that manage the
-  *            sensor hub.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Sensor Hub controller I2C pull-up enable.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Sensor Hub controller I2C pull-up enable.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_sh_controller_interface_pull_up_set(const stmdev_ctx_t *ctx,
                                                        uint8_t val)
 {
@@ -9835,14 +8333,7 @@ int32_t ism6hg256x_sh_controller_interface_pull_up_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Sensor Hub controller I2C pull-up enable.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Sensor Hub controller I2C pull-up enable.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_controller_interface_pull_up_get(const stmdev_ctx_t *ctx,
                                                        uint8_t *val)
 {
@@ -9860,14 +8351,7 @@ int32_t ism6hg256x_sh_controller_interface_pull_up_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Sensor hub output registers.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Sensor hub output registers.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_read_data_raw_get(const stmdev_ctx_t *ctx, uint8_t *val,
                                         uint8_t len)
 {
@@ -9885,14 +8369,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Number of external sensors to be read by the sensor hub.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      TGT_0, TGT_0_1, TGT_0_1_2, TGT_0_1_2_3,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_target_connected_set(const stmdev_ctx_t *ctx,
                                            ism6hg256x_sh_target_connected_t val)
 {
@@ -9919,14 +8396,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Number of external sensors to be read by the sensor hub.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      TGT_0, TGT_0_1, TGT_0_1_2, TGT_0_1_2_3,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_target_connected_get(const stmdev_ctx_t *ctx,
                                            ism6hg256x_sh_target_connected_t *val)
 {
@@ -9943,19 +8413,19 @@ int32_t ism6hg256x_sh_target_connected_get(const stmdev_ctx_t *ctx,
 
   switch (controller_config.aux_sens_on)
   {
-    case ISM6HG256X_TGT_0:
+    case 0x00:
       *val = ISM6HG256X_TGT_0;
       break;
 
-    case ISM6HG256X_TGT_0_1:
+    case 0x01:
       *val = ISM6HG256X_TGT_0_1;
       break;
 
-    case ISM6HG256X_TGT_0_1_2:
+    case 0x02:
       *val = ISM6HG256X_TGT_0_1_2;
       break;
 
-    case ISM6HG256X_TGT_0_1_2_3:
+    case 0x03:
       *val = ISM6HG256X_TGT_0_1_2_3;
       break;
 
@@ -9967,14 +8437,7 @@ int32_t ism6hg256x_sh_target_connected_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Sensor hub I2C controller enable.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Sensor hub I2C controller enable.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_controller_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_controller_config_t controller_config;
@@ -9996,14 +8459,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Sensor hub I2C controller enable.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Sensor hub I2C controller enable.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_controller_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_controller_config_t controller_config;
@@ -10028,14 +8484,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  I2C interface pass-through.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      I2C interface pass-through.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_pass_through_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_controller_config_t controller_config;
@@ -10057,14 +8506,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  I2C interface pass-through.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      I2C interface pass-through.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_pass_through_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_controller_config_t controller_config;
@@ -10086,14 +8528,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Sensor hub trigger signal selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SH_TRG_XL_GY_DRDY, SH_TRIG_INT2,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_syncro_mode_set(const stmdev_ctx_t *ctx,
                                       ism6hg256x_sh_syncro_mode_t val)
 {
@@ -10117,14 +8552,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Sensor hub trigger signal selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SH_TRG_XL_GY_DRDY, SH_TRIG_INT2,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_syncro_mode_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_sh_syncro_mode_t *val)
 {
@@ -10141,11 +8569,11 @@ int32_t ism6hg256x_sh_syncro_mode_get(const stmdev_ctx_t *ctx,
 
   switch (controller_config.start_config)
   {
-    case ISM6HG256X_SH_TRG_XL_GY_DRDY:
+    case 0x00:
       *val = ISM6HG256X_SH_TRG_XL_GY_DRDY;
       break;
 
-    case ISM6HG256X_SH_TRIG_INT2:
+    case 0x01:
       *val = ISM6HG256X_SH_TRIG_INT2;
       break;
 
@@ -10157,14 +8585,7 @@ int32_t ism6hg256x_sh_syncro_mode_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Target 0 write operation is performed only at the first sensor hub cycle.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      EACH_SH_CYCLE, ONLY_FIRST_CYCLE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_write_mode_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_sh_write_mode_t val)
 {
@@ -10187,14 +8608,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Target 0 write operation is performed only at the first sensor hub cycle.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      EACH_SH_CYCLE, ONLY_FIRST_CYCLE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_write_mode_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_sh_write_mode_t *val)
 {
@@ -10211,11 +8625,11 @@ int32_t ism6hg256x_sh_write_mode_get(const stmdev_ctx_t *ctx,
 
   switch (controller_config.write_once)
   {
-    case ISM6HG256X_EACH_SH_CYCLE:
+    case 0x00:
       *val = ISM6HG256X_EACH_SH_CYCLE;
       break;
 
-    case ISM6HG256X_ONLY_FIRST_CYCLE:
+    case 0x01:
       *val = ISM6HG256X_ONLY_FIRST_CYCLE;
       break;
 
@@ -10227,14 +8641,7 @@ int32_t ism6hg256x_sh_write_mode_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Reset Controller logic and output registers. Must be set to ‘1’ and then set it to ‘0’.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Reset Controller logic and output registers. Must be set to ‘1’ and then set it to ‘0’.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_reset_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_controller_config_t controller_config;
@@ -10256,14 +8663,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Reset Controller logic and output registers. Must be set to ‘1’ and then set it to ‘0’.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Reset Controller logic and output registers. Must be set to ‘1’ and then set it to ‘0’.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_reset_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_controller_config_t controller_config;
@@ -10284,17 +8684,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Configure target 0 for perform a write.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      a structure that contain
-  *                      - uint8_t tgt1_add;    8 bit i2c device address
-  *                      - uint8_t tgt1_subadd; 8 bit register device address
-  *                      - uint8_t tgt1_data;   8 bit data to write
-  * @retval             interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_cfg_write(const stmdev_ctx_t *ctx,
                                 ism6hg256x_sh_cfg_write_t *val)
 {
@@ -10307,7 +8697,7 @@ int32_t ism6hg256x_sh_cfg_write(const stmdev_ctx_t *ctx,
     goto exit;
   }
 
-  reg.target0_add = val->tgt0_add;
+  reg.target0_add = (uint8_t)(val->tgt0_add >> 1);
   reg.rw_0 = 0;
   ret = ism6hg256x_write_reg(ctx, ISM6HG256X_TGT0_ADD, (uint8_t *)&reg, 1);
   if (ret != 0)
@@ -10331,14 +8721,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Rate at which the controller communicates.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SH_15Hz, SH_30Hz, SH_60Hz, SH_120Hz, SH_240Hz, SH_480Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_data_rate_set(const stmdev_ctx_t *ctx,
                                     ism6hg256x_sh_data_rate_t val)
 {
@@ -10361,14 +8744,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Rate at which the controller communicates.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SH_15Hz, SH_30Hz, SH_60Hz, SH_120Hz, SH_240Hz, SH_480Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_data_rate_get(const stmdev_ctx_t *ctx,
                                     ism6hg256x_sh_data_rate_t *val)
 {
@@ -10385,27 +8761,30 @@ int32_t ism6hg256x_sh_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch (tgt0_config.shub_odr)
   {
-    case ISM6HG256X_SH_15Hz:
+    case 0x00:
+      *val = ISM6HG256X_SH_1Hz875;
+      break;
+    case 0x01:
       *val = ISM6HG256X_SH_15Hz;
       break;
 
-    case ISM6HG256X_SH_30Hz:
+    case 0x02:
       *val = ISM6HG256X_SH_30Hz;
       break;
 
-    case ISM6HG256X_SH_60Hz:
+    case 0x03:
       *val = ISM6HG256X_SH_60Hz;
       break;
 
-    case ISM6HG256X_SH_120Hz:
+    case 0x04:
       *val = ISM6HG256X_SH_120Hz;
       break;
 
-    case ISM6HG256X_SH_240Hz:
+    case 0x05:
       *val = ISM6HG256X_SH_240Hz;
       break;
 
-    case ISM6HG256X_SH_480Hz:
+    case 0x06:
       *val = ISM6HG256X_SH_480Hz;
       break;
 
@@ -10417,17 +8796,7 @@ int32_t ism6hg256x_sh_data_rate_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Configure target idx for perform a read.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Structure that contain
-  *                      - uint8_t tgt_add;    8 bit i2c device address
-  *                      - uint8_t tgt_subadd; 8 bit register device address
-  *                      - uint8_t tgt_len;    num of bit to read
-  * @retval             interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_tgt_cfg_read(const stmdev_ctx_t *ctx, uint8_t idx,
                                    ism6hg256x_sh_cfg_read_t *val)
 {
@@ -10435,13 +8804,18 @@ int32_t ism6hg256x_sh_tgt_cfg_read(const stmdev_ctx_t *ctx, uint8_t idx,
   ism6hg256x_tgt0_config_t tgt_config;
   int32_t ret;
 
+  if (idx > 3)
+  {
+    return -1;
+  }
+
   ret = ism6hg256x_mem_bank_set(ctx, ISM6HG256X_SENSOR_HUB_MEM_BANK);
   if (ret != 0)
   {
     return ret;
   }
 
-  tgt_add.target0_add = val->tgt_add;
+  tgt_add.target0_add = (uint8_t)(val->tgt_add >> 1);
   tgt_add.rw_0 = 1;
   ret = ism6hg256x_write_reg(ctx, ISM6HG256X_TGT0_ADD + idx * 3U,
                              (uint8_t *)&tgt_add, 1);
@@ -10474,14 +8848,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Sensor hub source register.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      union of registers from STATUS_CONTROLLER to
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sh_status_get(const stmdev_ctx_t *ctx,
                                  ism6hg256x_status_controller_t *val)
 {
@@ -10492,27 +8859,7 @@ int32_t ism6hg256x_sh_status_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Serial interfaces
-  * @brief     This section groups all the functions concerning
-  *            serial interfaces management (not auxiliary)
-  * @{
-  *
-  */
-
-/**
-  * @brief  Enables pull-up on SDO pin of UI (User Interface).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables pull-up on SDO pin of UI (User Interface).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_ui_sdo_pull_up_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_pin_ctrl_t pin_ctrl;
@@ -10528,14 +8875,7 @@ int32_t ism6hg256x_ui_sdo_pull_up_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enables pull-up on SDO pin of UI (User Interface).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables pull-up on SDO pin of UI (User Interface).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ui_sdo_pull_up_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_pin_ctrl_t pin_ctrl;
@@ -10552,14 +8892,6 @@ int32_t ism6hg256x_ui_sdo_pull_up_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Pad strength.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Pad strength
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_pad_strength_set(const stmdev_ctx_t *ctx, ism6hg256x_pad_strength_t val)
 {
   ism6hg256x_pin_ctrl_t pin_ctrl;
@@ -10575,14 +8907,7 @@ int32_t ism6hg256x_pad_strength_set(const stmdev_ctx_t *ctx, ism6hg256x_pad_stre
   return ret;
 }
 
-/**
-  * @brief  Pad strength.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Pad strength
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_pad_strength_get(const stmdev_ctx_t *ctx, ism6hg256x_pad_strength_t *val)
 {
   ism6hg256x_pin_ctrl_t pin_ctrl;
@@ -10596,15 +8921,15 @@ int32_t ism6hg256x_pad_strength_get(const stmdev_ctx_t *ctx, ism6hg256x_pad_stre
 
   switch (pin_ctrl.io_pad_strength)
   {
-    case 0:
+    case 0x00:
       *val = ISM6HG256X_PAD_LOW_STRENGTH;
       break;
 
-    case 1:
+    case 0x01:
       *val = ISM6HG256X_PAD_MIDDLE_STRENGTH;
       break;
 
-    case 2:
+    case 0x02:
     default:
       *val = ISM6HG256X_PAD_HIGH_STRENGTH;
       break;
@@ -10613,14 +8938,7 @@ int32_t ism6hg256x_pad_strength_get(const stmdev_ctx_t *ctx, ism6hg256x_pad_stre
   return ret;
 }
 
-/**
-  * @brief  Disables I2C and I3C on UI (User Interface).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      I2C_I3C_ENABLE, I2C_I3C_DISABLE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ui_i2c_i3c_mode_set(const stmdev_ctx_t *ctx,
                                        ism6hg256x_ui_i2c_i3c_mode_t val)
 {
@@ -10637,14 +8955,7 @@ int32_t ism6hg256x_ui_i2c_i3c_mode_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Disables I2C and I3C on UI (User Interface).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      I2C_I3C_ENABLE, I2C_I3C_DISABLE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ui_i2c_i3c_mode_get(const stmdev_ctx_t *ctx,
                                        ism6hg256x_ui_i2c_i3c_mode_t *val)
 {
@@ -10659,11 +8970,11 @@ int32_t ism6hg256x_ui_i2c_i3c_mode_get(const stmdev_ctx_t *ctx,
 
   switch (if_cfg.i2c_i3c_disable)
   {
-    case ISM6HG256X_I2C_I3C_ENABLE:
+    case 0x00:
       *val = ISM6HG256X_I2C_I3C_ENABLE;
       break;
 
-    case ISM6HG256X_I2C_I3C_DISABLE:
+    case 0x01:
       *val = ISM6HG256X_I2C_I3C_DISABLE;
       break;
 
@@ -10675,14 +8986,7 @@ int32_t ism6hg256x_ui_i2c_i3c_mode_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  SPI Serial Interface Mode selection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SPI_4_WIRE, SPI_3_WIRE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_spi_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode_t val)
 {
   ism6hg256x_if_cfg_t if_cfg;
@@ -10698,14 +9002,7 @@ int32_t ism6hg256x_spi_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode_t v
   return ret;
 }
 
-/**
-  * @brief  SPI Serial Interface Mode selection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SPI_4_WIRE, SPI_3_WIRE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_spi_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode_t *val)
 {
   ism6hg256x_if_cfg_t if_cfg;
@@ -10719,11 +9016,11 @@ int32_t ism6hg256x_spi_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode_t *
 
   switch (if_cfg.sim)
   {
-    case ISM6HG256X_SPI_4_WIRE:
+    case 0x00:
       *val = ISM6HG256X_SPI_4_WIRE;
       break;
 
-    case ISM6HG256X_SPI_3_WIRE:
+    case 0x01:
       *val = ISM6HG256X_SPI_3_WIRE;
       break;
 
@@ -10735,14 +9032,7 @@ int32_t ism6hg256x_spi_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode_t *
   return ret;
 }
 
-/**
-  * @brief  Enables pull-up on SDA pin.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables pull-up on SDA pin.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ui_sda_pull_up_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_if_cfg_t if_cfg;
@@ -10758,14 +9048,7 @@ int32_t ism6hg256x_ui_sda_pull_up_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enables pull-up on SDA pin.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables pull-up on SDA pin.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_ui_sda_pull_up_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_if_cfg_t if_cfg;
@@ -10782,14 +9065,6 @@ int32_t ism6hg256x_ui_sda_pull_up_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  IF2 (OIS Inteface) Serial Interface Mode selection. This function works also on OIS (UI_CTRL1_OIS = IF2_CTRL1_OIS).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SPI_4_WIRE, SPI_3_WIRE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_if2_spi_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode_t val)
 {
   ism6hg256x_ui_ctrl1_ois_t ui_ctrl1_ois;
@@ -10805,14 +9080,7 @@ int32_t ism6hg256x_if2_spi_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode
   return ret;
 }
 
-/**
-  * @brief  IF2 (OIS Inteface) Serial Interface Mode selection. This function works also on OIS (UI_CTRL1_OIS = IF2_CTRL1_OIS).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SPI_4_WIRE, SPI_3_WIRE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_if2_spi_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode_t *val)
 {
   ism6hg256x_ui_ctrl1_ois_t ui_ctrl1_ois;
@@ -10826,11 +9094,11 @@ int32_t ism6hg256x_if2_spi_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode
 
   switch (ui_ctrl1_ois.sim_ois)
   {
-    case ISM6HG256X_SPI_4_WIRE:
+    case 0x00:
       *val = ISM6HG256X_SPI_4_WIRE;
       break;
 
-    case ISM6HG256X_SPI_3_WIRE:
+    case 0x01:
       *val = ISM6HG256X_SPI_3_WIRE;
       break;
 
@@ -10842,28 +9110,7 @@ int32_t ism6hg256x_if2_spi_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_spi_mode
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Significant motion detection
-  * @brief     This section groups all the functions that manage the
-  *            significant motion detection.
-  * @{
-  *
-  */
-
-
-/**
-  * @brief  Enables significant motion detection function.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables significant motion detection function.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_sigmot_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_en_a_t emb_func_en_a;
@@ -10889,14 +9136,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enables significant motion detection function.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables significant motion detection function.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sigmot_mode_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_en_a_t emb_func_en_a;
@@ -10921,26 +9161,7 @@ exit:
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Step Counter (Pedometer)
-  * @brief     This section groups all the functions that manage pedometer.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Step counter mode[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Step counter mode
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_stpcnt_mode_set(const stmdev_ctx_t *ctx,
                                    ism6hg256x_stpcnt_mode_t val)
 {
@@ -10991,14 +9212,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Step counter mode[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      false_step_rej, step_counter, step_detector,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_stpcnt_mode_get(const stmdev_ctx_t *ctx,
                                    ism6hg256x_stpcnt_mode_t *val)
 {
@@ -11027,14 +9241,7 @@ int32_t ism6hg256x_stpcnt_mode_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Step counter output, number of detected steps.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Step counter output, number of detected steps.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_stpcnt_steps_get(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2];
@@ -11054,14 +9261,7 @@ int32_t ism6hg256x_stpcnt_steps_get(const stmdev_ctx_t *ctx, uint16_t *val)
   return ret;
 }
 
-/**
-  * @brief  Reset step counter.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Reset step counter.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_stpcnt_rst_step_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_src_t emb_func_src;
@@ -11088,14 +9288,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Reset step counter.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Reset step counter.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_stpcnt_rst_step_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_src_t emb_func_src;
@@ -11120,14 +9313,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Pedometer debounce configuration.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Pedometer debounce configuration.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_stpcnt_debounce_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_pedo_deb_steps_conf_t pedo_deb_steps_conf;
@@ -11145,14 +9331,7 @@ int32_t ism6hg256x_stpcnt_debounce_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Pedometer debounce configuration.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Pedometer debounce configuration.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_stpcnt_debounce_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_pedo_deb_steps_conf_t pedo_deb_steps_conf;
@@ -11169,14 +9348,7 @@ int32_t ism6hg256x_stpcnt_debounce_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @brief  Time period register for step detection on delta time.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Time period register for step detection on delta time.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_stpcnt_period_set(const stmdev_ctx_t *ctx, uint16_t val)
 {
   uint8_t buff[2];
@@ -11190,14 +9362,7 @@ int32_t ism6hg256x_stpcnt_period_set(const stmdev_ctx_t *ctx, uint16_t val)
   return ret;
 }
 
-/**
-  * @brief  Time period register for step detection on delta time.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Time period register for step detection on delta time.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_stpcnt_period_get(const stmdev_ctx_t *ctx, uint16_t *val)
 {
   uint8_t buff[2];
@@ -11216,26 +9381,7 @@ int32_t ism6hg256x_stpcnt_period_get(const stmdev_ctx_t *ctx, uint16_t *val)
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Sensor Fusion Low Power (SFLP)
-  * @brief     This section groups all the functions that manage pedometer.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Enable SFLP Game Rotation Vector (6x).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable/Disable game rotation value (0/1).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_sflp_game_rotation_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_en_a_t emb_func_en_a;
@@ -11263,14 +9409,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Enable SFLP Game Rotation Vector (6x).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable/Disable game rotation value (0/1).
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_game_rotation_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_en_a_t emb_func_en_a;
@@ -11295,14 +9434,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  Reset SFLP Game Rotation Vector logic (6x).
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      1: reset, 0: stop reset procedure
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_game_rotation_reset(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_init_a_t emb_func_init_a;
@@ -11328,14 +9460,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  SFLP Data Rate (ODR) configuration.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SFLP_15Hz, SFLP_30Hz, SFLP_60Hz, SFLP_120Hz, SFLP_240Hz, SFLP_480Hz
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_data_rate_set(const stmdev_ctx_t *ctx,
                                       ism6hg256x_sflp_data_rate_t val)
 {
@@ -11363,14 +9488,7 @@ exit:
   return ret;
 }
 
-/**
-  * @brief  SFLP Data Rate (ODR) configuration.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SFLP_15Hz, SFLP_30Hz, SFLP_60Hz, SFLP_120Hz, SFLP_240Hz, SFLP_480Hz
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_sflp_data_rate_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_sflp_data_rate_t *val)
 {
@@ -11387,27 +9505,27 @@ int32_t ism6hg256x_sflp_data_rate_get(const stmdev_ctx_t *ctx,
 
   switch (sflp_odr.sflp_game_odr)
   {
-    case ISM6HG256X_SFLP_15Hz:
+    case 0x00:
       *val = ISM6HG256X_SFLP_15Hz;
       break;
 
-    case ISM6HG256X_SFLP_30Hz:
+    case 0x01:
       *val = ISM6HG256X_SFLP_30Hz;
       break;
 
-    case ISM6HG256X_SFLP_60Hz:
+    case 0x02:
       *val = ISM6HG256X_SFLP_60Hz;
       break;
 
-    case ISM6HG256X_SFLP_120Hz:
+    case 0x03:
       *val = ISM6HG256X_SFLP_120Hz;
       break;
 
-    case ISM6HG256X_SFLP_240Hz:
+    case 0x04:
       *val = ISM6HG256X_SFLP_240Hz;
       break;
 
-    case ISM6HG256X_SFLP_480Hz:
+    case 0x05:
       *val = ISM6HG256X_SFLP_480Hz;
       break;
 
@@ -11419,27 +9537,7 @@ int32_t ism6hg256x_sflp_data_rate_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Tap - Double Tap
-  * @brief     This section groups all the functions that manage the
-  *            tap and double tap event generation.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Enable axis for Tap - Double Tap detection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable axis for Tap - Double Tap detection.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_tap_detection_set(const stmdev_ctx_t *ctx,
                                      ism6hg256x_tap_detection_t val)
 {
@@ -11458,14 +9556,7 @@ int32_t ism6hg256x_tap_detection_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Enable axis for Tap - Double Tap detection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enable axis for Tap - Double Tap detection.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tap_detection_get(const stmdev_ctx_t *ctx,
                                      ism6hg256x_tap_detection_t *val)
 {
@@ -11485,14 +9576,7 @@ int32_t ism6hg256x_tap_detection_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  axis Tap - Double Tap recognition thresholds.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      axis Tap - Double Tap recognition thresholds.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tap_thresholds_set(const stmdev_ctx_t *ctx,
                                       ism6hg256x_tap_thresholds_t val)
 {
@@ -11520,14 +9604,7 @@ int32_t ism6hg256x_tap_thresholds_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  axis Tap - Double Tap recognition thresholds.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      axis Tap - Double Tap recognition thresholds.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tap_thresholds_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_tap_thresholds_t *val)
 {
@@ -11551,14 +9628,7 @@ int32_t ism6hg256x_tap_thresholds_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selection of axis priority for TAP detection.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XYZ , YXZ , XZY, ZYX , YZX , ZXY ,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tap_axis_priority_set(const stmdev_ctx_t *ctx,
                                          ism6hg256x_tap_axis_priority_t val)
 {
@@ -11575,14 +9645,7 @@ int32_t ism6hg256x_tap_axis_priority_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selection of axis priority for TAP detection.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XYZ , YXZ , XZY, ZYX , YZX , ZXY ,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tap_axis_priority_get(const stmdev_ctx_t *ctx,
                                          ism6hg256x_tap_axis_priority_t *val)
 {
@@ -11597,27 +9660,27 @@ int32_t ism6hg256x_tap_axis_priority_get(const stmdev_ctx_t *ctx,
 
   switch (tap_cfg1.tap_priority)
   {
-    case ISM6HG256X_XYZ :
+    case 0x00 :
       *val = ISM6HG256X_XYZ ;
       break;
 
-    case ISM6HG256X_YXZ :
+    case 0x01 :
       *val = ISM6HG256X_YXZ ;
       break;
 
-    case ISM6HG256X_XZY:
+    case 0x02:
       *val = ISM6HG256X_XZY;
       break;
 
-    case ISM6HG256X_ZYX :
+    case 0x03 :
       *val = ISM6HG256X_ZYX ;
       break;
 
-    case ISM6HG256X_YZX :
+    case 0x05 :
       *val = ISM6HG256X_YZX ;
       break;
 
-    case ISM6HG256X_ZXY :
+    case 0x06 :
       *val = ISM6HG256X_ZXY ;
       break;
 
@@ -11629,14 +9692,7 @@ int32_t ism6hg256x_tap_axis_priority_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Time windows configuration for Tap - Double Tap SHOCK, QUIET, DUR : SHOCK Maximum duration is the maximum time of an overthreshold signal detection to be recognized as a tap event. The default value of these bits is 00b which corresponds to 4/ODR_XL time. If the SHOCK bits are set to a different value, 1LSB corresponds to 8/ODR_XL time. QUIET Expected quiet time after a tap detection. Quiet time is the time after the first detected tap in which there must not be any overthreshold event. The default value of these bits is 00b which corresponds to 2/ODR_XL time. If the QUIET bits are set to a different value, 1LSB corresponds to 4/ODR_XL time. DUR Duration of maximum time gap for double tap recognition. When double tap recognition is enabled, this register expresses the maximum time between two consecutive detected taps to determine a double tap event. The default value of these bits is 0000b which corresponds to 16/ODR_XL time. If the DUR_[3:0] bits are set to a different value, 1LSB corresponds to 32/ODR_XL time.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Time windows configuration for Tap - Double Tap SHOCK, QUIET, DUR : SHOCK Maximum duration is the maximum time of an overthreshold signal detection to be recognized as a tap event. The default value of these bits is 00b which corresponds to 4/ODR_XL time. If the SHOCK bits are set to a different value, 1LSB corresponds to 8/ODR_XL time. QUIET Expected quiet time after a tap detection. Quiet time is the time after the first detected tap in which there must not be any overthreshold event. The default value of these bits is 00b which corresponds to 2/ODR_XL time. If the QUIET bits are set to a different value, 1LSB corresponds to 4/ODR_XL time. DUR Duration of maximum time gap for double tap recognition. When double tap recognition is enabled, this register expresses the maximum time between two consecutive detected taps to determine a double tap event. The default value of these bits is 0000b which corresponds to 16/ODR_XL time. If the DUR_[3:0] bits are set to a different value, 1LSB corresponds to 32/ODR_XL time.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tap_time_windows_set(const stmdev_ctx_t *ctx,
                                         ism6hg256x_tap_time_windows_t val)
 {
@@ -11655,14 +9711,6 @@ int32_t ism6hg256x_tap_time_windows_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Time windows configuration for Tap - Double Tap SHOCK, QUIET, DUR : SHOCK Maximum duration is the maximum time of an overthreshold signal detection to be recognized as a tap event. The default value of these bits is 00b which corresponds to 4/ODR_XL time. If the SHOCK bits are set to a different value, 1LSB corresponds to 8/ODR_XL time. QUIET Expected quiet time after a tap detection. Quiet time is the time after the first detected tap in which there must not be any overthreshold event. The default value of these bits is 00b which corresponds to 2/ODR_XL time. If the QUIET bits are set to a different value, 1LSB corresponds to 4/ODR_XL time. DUR Duration of maximum time gap for double tap recognition. When double tap recognition is enabled, this register expresses the maximum time between two consecutive detected taps to determine a double tap event. The default value of these bits is 0000b which corresponds to 16/ODR_XL time. If the DUR_[3:0] bits are set to a different value, 1LSB corresponds to 32/ODR_XL time.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Time windows configuration for Tap - Double Tap SHOCK, QUIET, DUR : SHOCK Maximum duration is the maximum time of an overthreshold signal detection to be recognized as a tap event. The default value of these bits is 00b which corresponds to 4/ODR_XL time. If the SHOCK bits are set to a different value, 1LSB corresponds to 8/ODR_XL time. QUIET Expected quiet time after a tap detection. Quiet time is the time after the first detected tap in which there must not be any overthreshold event. The default value of these bits is 00b which corresponds to 2/ODR_XL time. If the QUIET bits are set to a different value, 1LSB corresponds to 4/ODR_XL time. DUR Duration of maximum time gap for double tap recognition. When double tap recognition is enabled, this register expresses the maximum time between two consecutive detected taps to determine a double tap event. The default value of these bits is 0000b which corresponds to 16/ODR_XL time. If the DUR_[3:0] bits are set to a different value, 1LSB corresponds to 32/ODR_XL time.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_tap_time_windows_get(const stmdev_ctx_t *ctx,
                                         ism6hg256x_tap_time_windows_t *val)
 {
@@ -11682,14 +9730,7 @@ int32_t ism6hg256x_tap_time_windows_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Single/double-tap event enable.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ONLY_SINGLE, BOTH_SINGLE_DOUBLE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tap_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_tap_mode_t val)
 {
   ism6hg256x_wake_up_ths_t wake_up_ths;
@@ -11705,14 +9746,7 @@ int32_t ism6hg256x_tap_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_tap_mode_t v
   return ret;
 }
 
-/**
-  * @brief  Single/double-tap event enable.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      ONLY_SINGLE, BOTH_SINGLE_DOUBLE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tap_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_tap_mode_t *val)
 {
   ism6hg256x_wake_up_ths_t wake_up_ths;
@@ -11726,11 +9760,11 @@ int32_t ism6hg256x_tap_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_tap_mode_t *
 
   switch (wake_up_ths.single_double_tap)
   {
-    case ISM6HG256X_ONLY_SINGLE:
+    case 0x00:
       *val = ISM6HG256X_ONLY_SINGLE;
       break;
 
-    case ISM6HG256X_BOTH_SINGLE_DOUBLE:
+    case 0x01:
       *val = ISM6HG256X_BOTH_SINGLE_DOUBLE;
       break;
 
@@ -11742,27 +9776,7 @@ int32_t ism6hg256x_tap_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_tap_mode_t *
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Tilt detection
-  * @brief     This section groups all the functions that manage the tilt
-  *            event detection.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Tilt calculation.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Tilt calculation.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_tilt_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_emb_func_en_a_t emb_func_en_a;
@@ -11783,14 +9797,7 @@ int32_t ism6hg256x_tilt_mode_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Tilt calculation.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Tilt calculation.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_tilt_mode_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_emb_func_en_a_t emb_func_en_a;
@@ -11810,27 +9817,7 @@ int32_t ism6hg256x_tilt_mode_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Timestamp
-  * @brief     This section groups all the functions that manage the
-  *            timestamp generation.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Timestamp data output.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Timestamp data output.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_timestamp_raw_get(const stmdev_ctx_t *ctx, uint32_t *val)
 {
   uint8_t buff[4];
@@ -11850,14 +9837,7 @@ int32_t ism6hg256x_timestamp_raw_get(const stmdev_ctx_t *ctx, uint32_t *val)
   return ret;
 }
 
-/**
-  * @brief  Enables timestamp counter.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables timestamp counter.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_timestamp_set(const stmdev_ctx_t *ctx, uint8_t val)
 {
   ism6hg256x_functions_enable_t functions_enable;
@@ -11873,14 +9853,7 @@ int32_t ism6hg256x_timestamp_set(const stmdev_ctx_t *ctx, uint8_t val)
   return ret;
 }
 
-/**
-  * @brief  Enables timestamp counter.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Enables timestamp counter.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_timestamp_get(const stmdev_ctx_t *ctx, uint8_t *val)
 {
   ism6hg256x_functions_enable_t functions_enable;
@@ -11897,27 +9870,7 @@ int32_t ism6hg256x_timestamp_get(const stmdev_ctx_t *ctx, uint8_t *val)
   return ret;
 }
 
-/**
-  * @}
-  *
-  */
 
-/**
-  * @defgroup  Wake Up - Activity - Inactivity (Sleep)
-  * @brief     This section groups all the functions that manage the Wake Up
-  *            event generation.
-  * @{
-  *
-  */
-
-/**
-  * @brief  Enable activity/inactivity (sleep) function.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XL_AND_GY_NOT_AFFECTED, XL_LOW_POWER_GY_NOT_AFFECTED, XL_LOW_POWER_GY_SLEEP, XL_LOW_POWER_GY_POWER_DOWN,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
 int32_t ism6hg256x_act_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_act_mode_t val)
 {
   ism6hg256x_functions_enable_t functions_enable;
@@ -11933,14 +9886,7 @@ int32_t ism6hg256x_act_mode_set(const stmdev_ctx_t *ctx, ism6hg256x_act_mode_t v
   return ret;
 }
 
-/**
-  * @brief  Enable activity/inactivity (sleep) function.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      XL_AND_GY_NOT_AFFECTED, XL_LOW_POWER_GY_NOT_AFFECTED, XL_LOW_POWER_GY_SLEEP, XL_LOW_POWER_GY_POWER_DOWN,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_act_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_act_mode_t *val)
 {
   ism6hg256x_functions_enable_t functions_enable;
@@ -11954,19 +9900,19 @@ int32_t ism6hg256x_act_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_act_mode_t *
 
   switch (functions_enable.inact_en)
   {
-    case ISM6HG256X_XL_AND_GY_NOT_AFFECTED:
+    case 0x00:
       *val = ISM6HG256X_XL_AND_GY_NOT_AFFECTED;
       break;
 
-    case ISM6HG256X_XL_LOW_POWER_GY_NOT_AFFECTED:
+    case 0x01:
       *val = ISM6HG256X_XL_LOW_POWER_GY_NOT_AFFECTED;
       break;
 
-    case ISM6HG256X_XL_LOW_POWER_GY_SLEEP:
+    case 0x02:
       *val = ISM6HG256X_XL_LOW_POWER_GY_SLEEP;
       break;
 
-    case ISM6HG256X_XL_LOW_POWER_GY_POWER_DOWN:
+    case 0x03:
       *val = ISM6HG256X_XL_LOW_POWER_GY_POWER_DOWN;
       break;
 
@@ -11978,14 +9924,7 @@ int32_t ism6hg256x_act_mode_get(const stmdev_ctx_t *ctx, ism6hg256x_act_mode_t *
   return ret;
 }
 
-/**
-  * @brief  Duration in the transition from Stationary to Motion (from Inactivity to Activity).[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SLEEP_TO_ACT_AT_1ST_SAMPLE, SLEEP_TO_ACT_AT_2ND_SAMPLE, SLEEP_TO_ACT_AT_3RD_SAMPLE, SLEEP_TO_ACT_AT_4th_SAMPLE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_act_from_sleep_to_act_dur_set(const stmdev_ctx_t *ctx,
                                                  ism6hg256x_act_from_sleep_to_act_dur_t val)
 {
@@ -12002,14 +9941,7 @@ int32_t ism6hg256x_act_from_sleep_to_act_dur_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Duration in the transition from Stationary to Motion (from Inactivity to Activity).[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      SLEEP_TO_ACT_AT_1ST_SAMPLE, SLEEP_TO_ACT_AT_2ND_SAMPLE, SLEEP_TO_ACT_AT_3RD_SAMPLE, SLEEP_TO_ACT_AT_4th_SAMPLE,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_act_from_sleep_to_act_dur_get(const stmdev_ctx_t *ctx,
                                                  ism6hg256x_act_from_sleep_to_act_dur_t *val)
 {
@@ -12024,19 +9956,19 @@ int32_t ism6hg256x_act_from_sleep_to_act_dur_get(const stmdev_ctx_t *ctx,
 
   switch (inactivity_dur.inact_dur)
   {
-    case ISM6HG256X_SLEEP_TO_ACT_AT_1ST_SAMPLE:
+    case 0x00:
       *val = ISM6HG256X_SLEEP_TO_ACT_AT_1ST_SAMPLE;
       break;
 
-    case ISM6HG256X_SLEEP_TO_ACT_AT_2ND_SAMPLE:
+    case 0x01:
       *val = ISM6HG256X_SLEEP_TO_ACT_AT_2ND_SAMPLE;
       break;
 
-    case ISM6HG256X_SLEEP_TO_ACT_AT_3RD_SAMPLE:
+    case 0x02:
       *val = ISM6HG256X_SLEEP_TO_ACT_AT_3RD_SAMPLE;
       break;
 
-    case ISM6HG256X_SLEEP_TO_ACT_AT_4th_SAMPLE:
+    case 0x03:
       *val = ISM6HG256X_SLEEP_TO_ACT_AT_4th_SAMPLE;
       break;
 
@@ -12048,14 +9980,7 @@ int32_t ism6hg256x_act_from_sleep_to_act_dur_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects the accelerometer data rate during Inactivity.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      1Hz875, 15Hz, 30Hz, 60Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_act_sleep_xl_odr_set(const stmdev_ctx_t *ctx,
                                         ism6hg256x_act_sleep_xl_odr_t val)
 {
@@ -12072,14 +9997,7 @@ int32_t ism6hg256x_act_sleep_xl_odr_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Selects the accelerometer data rate during Inactivity.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      1Hz875, 15Hz, 30Hz, 60Hz,
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_act_sleep_xl_odr_get(const stmdev_ctx_t *ctx,
                                         ism6hg256x_act_sleep_xl_odr_t *val)
 {
@@ -12094,19 +10012,19 @@ int32_t ism6hg256x_act_sleep_xl_odr_get(const stmdev_ctx_t *ctx,
 
   switch (inactivity_dur.xl_inact_odr)
   {
-    case ISM6HG256X_1Hz875:
+    case 0x00:
       *val = ISM6HG256X_1Hz875;
       break;
 
-    case ISM6HG256X_15Hz:
+    case 0x01:
       *val = ISM6HG256X_15Hz;
       break;
 
-    case ISM6HG256X_30Hz:
+    case 0x02:
       *val = ISM6HG256X_30Hz;
       break;
 
-    case ISM6HG256X_60Hz:
+    case 0x03:
       *val = ISM6HG256X_60Hz;
       break;
 
@@ -12118,16 +10036,9 @@ int32_t ism6hg256x_act_sleep_xl_odr_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Wakeup and activity/inactivity threshold.[set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Wakeup and activity/inactivity threshold.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_act_thresholds_set(const stmdev_ctx_t *ctx,
-                                      ism6hg256x_act_thresholds_t *val)
+                                      const ism6hg256x_act_thresholds_t *val)
 {
   ism6hg256x_inactivity_ths_t inactivity_ths;
   ism6hg256x_inactivity_dur_t inactivity_dur;
@@ -12160,14 +10071,7 @@ int32_t ism6hg256x_act_thresholds_set(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Wakeup and activity/inactivity threshold.[get]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Wakeup and activity/inactivity threshold.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_act_thresholds_get(const stmdev_ctx_t *ctx,
                                       ism6hg256x_act_thresholds_t *val)
 {
@@ -12197,14 +10101,7 @@ int32_t ism6hg256x_act_thresholds_get(const stmdev_ctx_t *ctx,
   return ret;
 }
 
-/**
-  * @brief  Time windows configuration for Wake Up - Activity - Inactivity (SLEEP, WAKE). Duration to go in sleep mode. Default value: 0000 (this corresponds to 16 ODR) 1 LSB = 512/ODR_XL time. Wake up duration event. 1 LSB = 1/ODR_XL time. [set]
-  *
-  * @param  ctx      read / write interface definitions
-  * @param  val      Time windows configuration for Wake Up - Activity - Inactivity (SLEEP, WAKE). Duration to go in sleep mode. Default value: 0000 (this corresponds to 16 ODR) 1 LSB = 512/ODR_XL time. Wake up duration event. 1 LSB = 1/ODR_XL time.
-  * @retval          interface status (MANDATORY: return 0 -> no Error)
-  *
-  */
+
 int32_t ism6hg256x_act_wkup_time_windows_set(const stmdev_ctx_t *ctx,
                                              ism6hg256x_act_wkup_time_windows_t val)
 {
@@ -12247,8 +10144,3 @@ int32_t ism6hg256x_act_wkup_time_windows_get(const stmdev_ctx_t *ctx,
 
   return ret;
 }
-
-/**
-  * @}
-  *
-  */
